@@ -71,41 +71,6 @@ export function createQuizSessionUI({ state, els, maplibregl, deps }) {
     formatItemShortPlace,
   } = createStateHelpers(state);
 
-  let quizPointerInside = false;
-  let quizPointerX = 0;
-  let quizPointerY = 0;
-
-  function syncQuizCursorTag() {
-    const tag = els.quizCursorTag;
-    if (!tag) return;
-    const qs = state.quizState;
-    const current = qs?.queue?.[qs.index] || null;
-    const show =
-      quizPointerInside &&
-      state.tab === 'learn' &&
-      !isMillionaireActive() &&
-      !state.quizPeeking &&
-      current &&
-      current.direction !== 'map-to-code' &&
-      !state.speedrun?.ended &&
-      qs?.finishedMs === null;
-
-    if (!show) {
-      tag.classList.add('hidden');
-      return;
-    }
-
-    tag.textContent = current.label;
-    tag.classList.remove('hidden');
-
-    const host = els.learnMapViewport;
-    const maxW = host ? host.clientWidth - tag.offsetWidth - 8 : 9999;
-    const maxH = host ? host.clientHeight - tag.offsetHeight - 8 : 9999;
-    const x = Math.max(8, Math.min(maxW, quizPointerX + 16));
-    const y = Math.max(8, Math.min(maxH, quizPointerY + 18));
-    tag.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
-  }
-
   function toggleQuizHardMode() {
     state.quizHardMode = !state.quizHardMode;
     try {
@@ -531,12 +496,10 @@ export function createQuizSessionUI({ state, els, maplibregl, deps }) {
   function renderQuizHUD() {
     const qs = state.quizState;
     if (!qs) {
-      syncQuizCursorTag();
       return;
     }
     renderSpeedrunBar();
     syncQuizControlsUi();
-    syncQuizCursorTag();
 
     const total = qs.queue.length;
     const done = qs.solvedIds.size;
@@ -1502,19 +1465,6 @@ export function createQuizSessionUI({ state, els, maplibregl, deps }) {
     });
 
     els.quizHardBtn?.addEventListener('click', toggleQuizHardMode);
-    els.learnMapViewport?.addEventListener('mousemove', (e) => {
-      const host = els.learnMapViewport;
-      if (!host) return;
-      const rect = host.getBoundingClientRect();
-      quizPointerInside = true;
-      quizPointerX = e.clientX - rect.left;
-      quizPointerY = e.clientY - rect.top;
-      syncQuizCursorTag();
-    });
-    els.learnMapViewport?.addEventListener('mouseleave', () => {
-      quizPointerInside = false;
-      syncQuizCursorTag();
-    });
 
     els.quizPeekBtn?.addEventListener('click', () => {
       const qs = state.quizState;
@@ -1590,7 +1540,6 @@ export function createQuizSessionUI({ state, els, maplibregl, deps }) {
   }
 
   return {
-    syncQuizCursorTag,
     toggleQuizHardMode,
     stopQuizTimer,
     startQuizTimer,

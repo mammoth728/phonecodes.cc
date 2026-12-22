@@ -238,7 +238,6 @@ const els = {
   learnSheet: document.getElementById('learnSheet'),
   learnSheetHandle: document.getElementById('learnSheetHandle'),
   sidebarContent: document.getElementById('sidebarContent'),
-  quizCursorTag: document.getElementById('quizCursorTag'),
   quizCountryFlag: document.getElementById('quizCountryFlag'),
   quizTargetCode: document.getElementById('quizTargetCode'),
   quizTargetGroup: document.getElementById('quizTargetGroup'),
@@ -503,7 +502,6 @@ const trainUi = createTrainUI({
   },
 });
 const {
-  syncQuizCursorTag,
   toggleQuizHardMode,
   stopQuizTimer,
   startQuizTimer,
@@ -717,11 +715,20 @@ async function setTab(tab, { updateUrl = true } = {}) {
   }
   if (targetTab === 'learn' && (!state.countryEntry || !state.quizState) && state.decks.length) {
     const hasScopedCountry = Boolean(state.countryEntry && state.countryEntry.slug !== 'world');
+    const topCoreDeck = state.decks
+      .filter((d) => d.evTierBadge === 'core' && d.selector?.type !== 'world-calling-codes')
+      .sort(
+        (a, b) =>
+          (a.episode === 6 ? 1.5 : a.episode) - (b.episode === 6 ? 1.5 : b.episode) ||
+          (b.deckEvScore || 0) - (a.deckEvScore || 0) ||
+          a.levelNum - b.levelNum
+      )[0];
     const preferredDeck =
       (state.countryEntry &&
         (state.decks.find((d) => d.id === `${state.countryEntry.slug}:blitz`) ||
           state.decks.find((d) => d.id === `${state.countryEntry.slug}:d1`))) ||
-      state.decks.find((d) => d.evTierBadge === 'core') ||
+      topCoreDeck ||
+      state.decks.find((d) => d.selector?.type !== 'world-calling-codes') ||
       state.decks[0];
     await startDeck(preferredDeck.id, {
       updateUrl,
@@ -792,7 +799,6 @@ async function setTab(tab, { updateUrl = true } = {}) {
   if (!isMillTab) {
     stopMillionaireTimers();
   }
-  syncQuizCursorTag();
 
   if (updateUrl) {
     setRoute({

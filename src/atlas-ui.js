@@ -26,10 +26,6 @@ import {
   getWorldCamera,
   getZoneLabelPositions,
   isMobileViewport,
-  loadCustomCountryOrder,
-  moveCountryInOrder,
-  resolveCountryOrder,
-  saveCustomCountryOrder,
 } from './app-helpers.js';
 
 export function createAtlasUI({ state, els, maplibregl, deps }) {
@@ -1147,46 +1143,23 @@ export function createAtlasUI({ state, els, maplibregl, deps }) {
     `;
   }
 
-  function renderWorldSidebar({ preserveScroll = false, flashSlug = '' } = {}) {
-    const prevScrollTop = preserveScroll && els.sidebarContent ? els.sidebarContent.scrollTop : 0;
-    const isCustomSort = state.worldSort === 'custom';
-    const fullCustomList = isCustomSort
-      ? resolveCountryOrder(state.countries, loadCustomCountryOrder())
-      : [];
-    const globalRankBySlug = new Map(fullCustomList.map((c, idx) => [c.slug, idx + 1]));
+  function renderWorldSidebar() {
+    const baseList =
+      state.continentFilter === 'All'
+        ? [...state.countries]
+        : state.countries.filter((c) => getCountryContinent(c.slug) === state.continentFilter);
 
-    let baseList;
-    if (isCustomSort) {
-      baseList =
-        state.continentFilter === 'All'
-          ? fullCustomList
-          : fullCustomList.filter((c) => getCountryContinent(c.slug) === state.continentFilter);
+    if (state.worldSort === 'alpha') {
+      baseList.sort((a, b) => a.country.localeCompare(b.country));
     } else {
-      baseList =
-        state.continentFilter === 'All'
-          ? [...state.countries]
-          : state.countries.filter((c) => getCountryContinent(c.slug) === state.continentFilter);
-      if (state.worldSort === 'ev') {
-        baseList.sort(
-          (a, b) =>
-            (b.evKnapsack ?? b.evValue ?? 0) - (a.evKnapsack ?? a.evValue ?? 0) ||
-            a.country.localeCompare(b.country)
-        );
-      } else {
-        baseList.sort((a, b) => a.country.localeCompare(b.country));
-      }
+      baseList.sort(
+        (a, b) =>
+          (b.evKnapsack ?? b.evValue ?? 0) - (a.evKnapsack ?? a.evValue ?? 0) ||
+          a.country.localeCompare(b.country)
+      );
     }
 
-    const customToolbarHtml = isCustomSort
-      ? `
-      <div class="world-rank-bar">
-        <span class="muted small-text">Drag or ▲▼ to sort</span>
-        <div class="world-rank-bar-actions">
-          <button type="button" id="copyCustomOrderBtn" class="btn btn-xs btn-secondary" title="Copy your ranked slug list as JSON">Copy JSON</button>
-          <button type="button" id="resetCustomOrderBtn" class="btn btn-xs" title="Reset back to Top Value order">Reset</button>
-        </div>
-      </div>`
-      : '';
+    const activeSort = state.worldSort === 'alpha' ? 'alpha' : 'ev';
 
     els.sidebarContent.innerHTML = `
       <div class="panel-head-row">
@@ -1198,9 +1171,8 @@ export function createAtlasUI({ state, els, maplibregl, deps }) {
       <div class="world-sort-row">
         <span class="muted small-text">Sort:</span>
         <div class="world-sort-pills" role="group" aria-label="Sort countries">
-          <button type="button" class="world-sort-pill ${state.worldSort === 'ev' ? 'active' : ''}" data-world-sort="ev">🔥 Top Value</button>
-          <button type="button" class="world-sort-pill ${state.worldSort === 'custom' ? 'active' : ''}" data-world-sort="custom">↕ My Rank</button>
-          <button type="button" class="world-sort-pill ${state.worldSort === 'alpha' ? 'active' : ''}" data-world-sort="alpha">A–Z</button>
+          <button type="button" class="world-sort-pill ${activeSort === 'ev' ? 'active' : ''}" data-world-sort="ev">🔥 Top Value</button>
+          <button type="button" class="world-sort-pill ${activeSort === 'alpha' ? 'active' : ''}" data-world-sort="alpha">A–Z</button>
         </div>
       </div>
 
@@ -1214,27 +1186,14 @@ export function createAtlasUI({ state, els, maplibregl, deps }) {
         ).join('')}
       </div>
 
-      ${customToolbarHtml}
-
       <div class="world-country-list">
         ${baseList
-          .map((c, idx) => {
+          .map((c) => {
             const evMeta = c.evTier === 1 ? '🔥 T1' : c.evTier === 2 ? 'T2' : 'T3';
-            const rankNum = globalRankBySlug.get(c.slug) || idx + 1;
-            const isFlashed = flashSlug && flashSlug === c.slug;
-            const rankControlsHtml = isCustomSort
-              ? `
-            <div class="world-rank-controls">
-              <button type="button" class="world-rank-btn" data-rank-up="${c.slug}" ${idx === 0 ? 'disabled' : ''} title="Move ${c.shortName || c.country} up" aria-label="Move ${c.shortName || c.country} up">▲</button>
-              <button type="button" class="world-rank-btn" data-rank-down="${c.slug}" ${idx === baseList.length - 1 ? 'disabled' : ''} title="Move ${c.shortName || c.country} down" aria-label="Move ${c.shortName || c.country} down">▼</button>
-            </div>`
-              : '';
             return `
-          <div class="world-list-row${isCustomSort ? ' is-rankable' : ''}${isFlashed ? ' is-rank-moved' : ''}"${isCustomSort ? ` draggable="true" data-rank-slug="${c.slug}"` : ''}>
-            ${isCustomSort ? `<span class="world-rank-handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span>` : ''}
+          <div class="world-list-row">
             <button type="button" class="world-list-item" data-pick-country="${c.slug}">
               <span class="world-list-left">
-                ${isCustomSort ? `<span class="world-rank-num">#${rankNum}</span>` : ''}
                 <span class="world-list-flag">${c.flag || ''}</span>
                 <span class="world-list-name">${c.country}</span>
               </span>
@@ -1244,7 +1203,6 @@ export function createAtlasUI({ state, els, maplibregl, deps }) {
                 <span>${c.featureCount}</span>
               </span>
             </button>
-            ${rankControlsHtml}
             <button type="button" class="world-quick-train" data-quick-train="${c.slug}" title="Drill ${c.shortName || c.country} in Train" aria-label="Train ${c.shortName || c.country}">▶</button>
           </div>
         `;
@@ -1261,101 +1219,6 @@ export function createAtlasUI({ state, els, maplibregl, deps }) {
       </div>
       <div class="credits-note">Data: geo.emily.bz · HelloQuiz · GADM · GeoNames · libphonenumber · OpenFreeMap</div>
     `;
-
-    if (preserveScroll && els.sidebarContent) {
-      els.sidebarContent.scrollTop = prevScrollTop;
-    }
-
-    if (isCustomSort) {
-      const fullSlugs = fullCustomList.map((c) => c.slug);
-      const visibleSlugs = baseList.map((c) => c.slug);
-
-      const commitOrder = (nextSlugs, movedSlug) => {
-        saveCustomCountryOrder(nextSlugs);
-        renderWorldSidebar({ preserveScroll: true, flashSlug: movedSlug });
-      };
-
-      els.sidebarContent.querySelectorAll('[data-rank-up]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const slug = btn.dataset.rankUp;
-          const vIdx = visibleSlugs.indexOf(slug);
-          if (vIdx <= 0) return;
-          const prevVisibleSlug = visibleSlugs[vIdx - 1];
-          commitOrder(moveCountryInOrder(fullSlugs, slug, prevVisibleSlug, 'before'), slug);
-        });
-      });
-
-      els.sidebarContent.querySelectorAll('[data-rank-down]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const slug = btn.dataset.rankDown;
-          const vIdx = visibleSlugs.indexOf(slug);
-          if (vIdx < 0 || vIdx >= visibleSlugs.length - 1) return;
-          const nextVisibleSlug = visibleSlugs[vIdx + 1];
-          commitOrder(moveCountryInOrder(fullSlugs, slug, nextVisibleSlug, 'after'), slug);
-        });
-      });
-
-      let dragSlug = null;
-      els.sidebarContent.querySelectorAll('.world-list-row[data-rank-slug]').forEach((row) => {
-        const rowSlug = row.dataset.rankSlug;
-        row.addEventListener('dragstart', (e) => {
-          dragSlug = rowSlug;
-          row.classList.add('is-dragging');
-          if (e.dataTransfer) {
-            e.dataTransfer.effectAllowed = 'move';
-            e.dataTransfer.setData('text/plain', rowSlug);
-          }
-        });
-        row.addEventListener('dragover', (e) => {
-          if (!dragSlug || dragSlug === rowSlug) return;
-          e.preventDefault();
-          row.classList.add('drag-over');
-        });
-        row.addEventListener('dragleave', () => {
-          row.classList.remove('drag-over');
-        });
-        row.addEventListener('drop', (e) => {
-          e.preventDefault();
-          row.classList.remove('drag-over');
-          if (!dragSlug || dragSlug === rowSlug) return;
-          const rect = row.getBoundingClientRect();
-          const pos = e.clientY > rect.top + rect.height / 2 ? 'after' : 'before';
-          const moved = dragSlug;
-          dragSlug = null;
-          commitOrder(moveCountryInOrder(fullSlugs, moved, rowSlug, pos), moved);
-        });
-        row.addEventListener('dragend', () => {
-          dragSlug = null;
-          row.classList.remove('is-dragging');
-          els.sidebarContent.querySelectorAll('.drag-over').forEach((el) => el.classList.remove('drag-over'));
-        });
-      });
-
-      const copyBtn = document.getElementById('copyCustomOrderBtn');
-      copyBtn?.addEventListener('click', async () => {
-        const json = JSON.stringify(fullSlugs);
-        try {
-          if (navigator.clipboard?.writeText) {
-            await navigator.clipboard.writeText(json);
-          } else {
-            window.prompt('Copy your ranked country order (JSON):', json);
-          }
-          copyBtn.textContent = '✓ Copied!';
-          setTimeout(() => {
-            copyBtn.textContent = 'Copy JSON';
-          }, 1800);
-        } catch {
-          window.prompt('Copy your ranked country order (JSON):', json);
-        }
-      });
-
-      document.getElementById('resetCustomOrderBtn')?.addEventListener('click', () => {
-        saveCustomCountryOrder([]);
-        renderWorldSidebar({ preserveScroll: true });
-      });
-    }
 
     els.sidebarContent.querySelectorAll('[data-open-credits]').forEach((btn) => {
       btn.addEventListener('click', () => openCreditsModal({ tab: btn.dataset.openCredits === 'hood' ? 'hood' : 'credits' }));

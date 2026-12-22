@@ -32,7 +32,7 @@ let millEnginePromise = null;
 async function ensureMillionaireEngine() {
   if (millEngineMod) return millEngineMod;
   if (!millEnginePromise) {
-    millEnginePromise = import('./millionaire.js?v=20261222o').then((m) => {
+    millEnginePromise = import('./millionaire.js?v=20261222p').then((m) => {
       millEngineMod = m;
       return m;
     });
@@ -45,7 +45,7 @@ let geoMillEnginePromise = null;
 async function ensureGeoMillionaireEngine() {
   if (geoMillEngineMod) return geoMillEngineMod;
   if (!geoMillEnginePromise) {
-    geoMillEnginePromise = import('./geo-millionaire.js?v=20261222o').then((m) => {
+    geoMillEnginePromise = import('./geo-millionaire.js?v=20261222p').then((m) => {
       geoMillEngineMod = m;
       return m;
     });

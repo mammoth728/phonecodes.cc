@@ -80,7 +80,6 @@ export function createTrainUI({ state, els, maplibregl, deps }) {
   });
 
   return {
-    syncQuizCursorTag: quizSession.syncQuizCursorTag,
     toggleQuizHardMode: quizSession.toggleQuizHardMode,
     stopQuizTimer: quizSession.stopQuizTimer,
     startQuizTimer: quizSession.startQuizTimer,

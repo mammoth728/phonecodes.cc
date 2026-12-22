@@ -20,11 +20,7 @@ import {
   escapeHtml,
   formatDurationMs,
   getDefaultPreset,
-  loadCustomCountryOrder,
   loadProgress,
-  moveCountryInOrder,
-  resolveCountryOrder,
-  saveCustomCountryOrder,
   saveProgress,
 } from '../src/app-helpers.js';
 import { renderPollStandingsMarkup } from '../src/poll.js';
@@ -1734,31 +1730,7 @@ function testAppHelpers() {
   assert.equal(helpers.getGroupName('1'), 'North');
   assert.deepEqual(helpers.getExploreRoutePath(), ['1']);
 
-  // Custom country ranker helpers
-  const sampleCountries = [
-    { slug: 'br', country: 'Brazil', evKnapsack: 90 },
-    { slug: 'za', country: 'South Africa', evKnapsack: 80 },
-    { slug: 'jp', country: 'Japan', evKnapsack: 70 },
-    { slug: 'ru', country: 'Russia', evKnapsack: 60 },
-  ];
-  assert.deepEqual(
-    resolveCountryOrder(sampleCountries, []).map((c) => c.slug),
-    ['br', 'za', 'jp', 'ru'],
-    'Empty saved order should fall back to EV sort'
-  );
-  saveCustomCountryOrder(['jp', 'br', 'jp', 'unknown'], mockStorage);
-  assert.deepEqual(loadCustomCountryOrder(mockStorage), ['jp', 'br', 'unknown']);
-  assert.deepEqual(
-    resolveCountryOrder(sampleCountries, loadCustomCountryOrder(mockStorage)).map((c) => c.slug),
-    ['jp', 'br', 'za', 'ru'],
-    'Custom order should lead and append remaining countries in default EV order'
-  );
-  assert.deepEqual(moveCountryInOrder(['jp', 'br', 'za', 'ru'], 'ru', 'jp', 'before'), ['ru', 'jp', 'br', 'za']);
-  assert.deepEqual(moveCountryInOrder(['jp', 'br', 'za', 'ru'], 'jp', 'za', 'after'), ['br', 'za', 'jp', 'ru']);
-  saveCustomCountryOrder([], mockStorage);
-  assert.deepEqual(loadCustomCountryOrder(mockStorage), []);
-
-  console.log('✓ app-helpers unit tests (escaping, duration, safe saveProgress, custom order, presets, state helpers)');
+  console.log('✓ app-helpers unit tests (escaping, duration, safe saveProgress, presets, state helpers)');
 }
 
 async function main() {
