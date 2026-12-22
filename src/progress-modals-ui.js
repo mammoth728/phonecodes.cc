@@ -32,7 +32,7 @@ export function createProgressModalsUI({
 
   const pollUiState = {
     skippedKeys: new Set(),
-    standingsOpen: false,
+    standingsOpen: true,
     source: 'modal',
     votesThisSession: 0,
   };
@@ -71,6 +71,7 @@ export function createProgressModalsUI({
         : 'Pick whichever country is easier to find useful area codes in.'
     );
     els.pollModal?.classList.remove('hidden');
+    els.pollStandingsBox?.classList.toggle('hidden', !pollUiState.standingsOpen);
     if (pollUiState.standingsOpen) modalPollController.refreshStandings();
   }
 

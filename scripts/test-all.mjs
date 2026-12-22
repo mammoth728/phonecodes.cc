@@ -20,9 +20,14 @@ import {
   escapeHtml,
   formatDurationMs,
   getDefaultPreset,
+  loadCustomCountryOrder,
   loadProgress,
+  moveCountryInOrder,
+  resolveCountryOrder,
+  saveCustomCountryOrder,
   saveProgress,
 } from '../src/app-helpers.js';
+import { renderPollStandingsMarkup } from '../src/poll.js';
 import { searchDecks } from '../src/deck-search.js';
 import { formatRouteHash, parseRoute } from '../src/router.js';
 import {
@@ -914,6 +919,26 @@ async function testPollStats() {
   const newSlugVote = normalizeVotePayload({ voterId: 'v-123456789', slugA: 'in', slugB: 'bw', choice: 'a_easier', source: 'improve' });
   assert.equal(newSlugVote.ok, true, 'Newly added country slugs (in vs bw) must be accepted by /api/poll');
 
+  // Verify live standings markup surfaces ties and highlights last-voted countries even in the middle
+  const syntheticStandings = Array.from({ length: 18 }, (_, i) => ({
+    slug: i === 9 ? 'br' : i === 10 ? 'co' : `c${i}`,
+    wins: 18 - i,
+    losses: i,
+    ties: i === 9 || i === 10 ? 2 : 0,
+    appearances: 20,
+    btScore: 90 - i * 3,
+  }));
+  const tieHtml = renderPollStandingsMarkup(
+    { totalVotes: 42, uniqueVoters: 9, totalTies: 2, countries: syntheticStandings },
+    countriesData,
+    { slugA: 'br', slugB: 'co', choice: 'tie', deltas: new Map([['br', 1], ['co', -1]]) }
+  );
+  assert.ok(tieHtml.includes('42 community votes (2 ties)'), 'Standings header should show tie count');
+  assert.ok(tieHtml.includes('9W–9L–2T'), 'Standings row should show W-L-T when ties > 0');
+  assert.ok(tieHtml.includes('is-just-voted'), 'Middle-ranked just-voted countries should be surfaced & highlighted');
+  assert.ok(tieHtml.includes('≈ tie (+1)'), 'Tie badge should show ≈ tie with delta');
+  assert.ok(tieHtml.includes('≈ tie (-1)'), 'Tie badge should show negative delta on tie');
+
   console.log(`✓ poll stats (${countriesData.length}/${VALID_SLUGS.size} slugs synced + canonicalization + Bradley-Terry: br=${bySlug.get('br').btScore} > tr=${bySlug.get('tr-3digit').btScore} > co=${bySlug.get('co').btScore})`);
 }
 
@@ -1709,7 +1734,31 @@ function testAppHelpers() {
   assert.equal(helpers.getGroupName('1'), 'North');
   assert.deepEqual(helpers.getExploreRoutePath(), ['1']);
 
-  console.log('✓ app-helpers unit tests (escaping, duration, safe saveProgress, presets, state helpers)');
+  // Custom country ranker helpers
+  const sampleCountries = [
+    { slug: 'br', country: 'Brazil', evKnapsack: 90 },
+    { slug: 'za', country: 'South Africa', evKnapsack: 80 },
+    { slug: 'jp', country: 'Japan', evKnapsack: 70 },
+    { slug: 'ru', country: 'Russia', evKnapsack: 60 },
+  ];
+  assert.deepEqual(
+    resolveCountryOrder(sampleCountries, []).map((c) => c.slug),
+    ['br', 'za', 'jp', 'ru'],
+    'Empty saved order should fall back to EV sort'
+  );
+  saveCustomCountryOrder(['jp', 'br', 'jp', 'unknown'], mockStorage);
+  assert.deepEqual(loadCustomCountryOrder(mockStorage), ['jp', 'br', 'unknown']);
+  assert.deepEqual(
+    resolveCountryOrder(sampleCountries, loadCustomCountryOrder(mockStorage)).map((c) => c.slug),
+    ['jp', 'br', 'za', 'ru'],
+    'Custom order should lead and append remaining countries in default EV order'
+  );
+  assert.deepEqual(moveCountryInOrder(['jp', 'br', 'za', 'ru'], 'ru', 'jp', 'before'), ['ru', 'jp', 'br', 'za']);
+  assert.deepEqual(moveCountryInOrder(['jp', 'br', 'za', 'ru'], 'jp', 'za', 'after'), ['br', 'za', 'jp', 'ru']);
+  saveCustomCountryOrder([], mockStorage);
+  assert.deepEqual(loadCustomCountryOrder(mockStorage), []);
+
+  console.log('✓ app-helpers unit tests (escaping, duration, safe saveProgress, custom order, presets, state helpers)');
 }
 
 async function main() {

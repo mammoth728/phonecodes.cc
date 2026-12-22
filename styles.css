@@ -4258,7 +4258,65 @@ button.maplibregl-ctrl-fit svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   font-size: 12px;
+  padding: 2px 6px;
+  margin: 0 -6px;
+  border-radius: 6px;
+  transition: background 180ms ease;
+}
+
+.poll-standings-row.is-just-voted {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.poll-standings-country {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.poll-standings-rank {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  min-width: 22px;
+}
+
+.poll-delta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+.poll-delta-pill.is-up {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(129, 182, 76, 0.35);
+}
+
+.poll-delta-pill.is-down {
+  background: rgba(248, 113, 113, 0.14);
+  color: #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+[data-theme="light"] .poll-delta-pill.is-down {
+  color: #dc2626;
+}
+
+.poll-delta-pill.is-tie {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+  border: 1px solid rgba(213, 144, 32, 0.4);
 }
 
 .poll-standings-sep {
@@ -4342,6 +4400,112 @@ button.maplibregl-ctrl-fit svg {
 .world-quick-train:hover {
   border-color: var(--accent);
   background: var(--accent-soft);
+}
+
+/* Atlas Custom Country Ranker ("My Rank") */
+.world-rank-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-2);
+}
+
+.world-rank-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.world-rank-bar .btn-xs {
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  min-height: 24px;
+}
+
+.world-list-row.is-rankable {
+  align-items: center;
+  border-radius: 9px;
+  transition: opacity 120ms ease, box-shadow 120ms ease, background 200ms ease;
+}
+
+.world-list-row.is-rankable.is-dragging {
+  opacity: 0.42;
+}
+
+.world-list-row.is-rankable.drag-over {
+  box-shadow: 0 -2px 0 0 var(--accent);
+}
+
+.world-list-row.is-rankable.is-rank-moved .world-list-item {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.world-rank-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1;
+  cursor: grab;
+  user-select: none;
+  opacity: 0.65;
+}
+
+.world-rank-handle:active {
+  cursor: grabbing;
+}
+
+.world-rank-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 24px;
+  flex-shrink: 0;
+}
+
+.world-rank-controls {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.world-rank-btn {
+  width: 24px;
+  height: 17px;
+  padding: 0;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 8.5px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.world-rank-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.world-rank-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
 }
 
 /* Country +EV Cheat-Sheet */

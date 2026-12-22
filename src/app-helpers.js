@@ -4,6 +4,7 @@ import { getCountryContinent } from './regions.js';
 
 export const STORAGE_PROGRESS_KEY = 'lpc_progress';
 export const STORAGE_DECK_RATINGS_KEY = 'lpc_deck_ratings';
+export const STORAGE_CUSTOM_ORDER_KEY = 'lpc_custom_country_order';
 export const CREATOR_PROFILE_URL = 'https://www.geoguessr.com/user/6a14984e0f49baf293f42303';
 
 export const WORLD_CALLING_CODES_ENTRY = {
@@ -76,6 +77,95 @@ export function saveMyDeckRatings(
   } catch {
     // ignore quota errors
   }
+}
+
+/**
+ * @param {StorageLike | null} [storage]
+ * @returns {string[]}
+ */
+export function loadCustomCountryOrder(storage = typeof localStorage !== 'undefined' ? localStorage : null) {
+  if (!storage) return [];
+  try {
+    const parsed = JSON.parse(storage.getItem(STORAGE_CUSTOM_ORDER_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed.filter((s) => typeof s === 'string' && s.trim()) : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * @param {string[] | null | undefined} slugs
+ * @param {StorageLike | null} [storage]
+ */
+export function saveCustomCountryOrder(
+  slugs,
+  storage = typeof localStorage !== 'undefined' ? localStorage : null
+) {
+  if (!storage) return;
+  try {
+    if (!Array.isArray(slugs) || slugs.length === 0) {
+      if (typeof storage.removeItem === 'function') {
+        storage.removeItem(STORAGE_CUSTOM_ORDER_KEY);
+      } else {
+        storage.setItem(STORAGE_CUSTOM_ORDER_KEY, '[]');
+      }
+      return;
+    }
+    const clean = [...new Set(slugs.filter((s) => typeof s === 'string' && s.length > 0))];
+    storage.setItem(STORAGE_CUSTOM_ORDER_KEY, JSON.stringify(clean));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+/**
+ * Resolves a custom slug order over the full country catalog, preserving default EV order for any unlisted slugs.
+ * @param {CountryEntry[]} countries
+ * @param {string[]} [savedOrder]
+ * @returns {CountryEntry[]}
+ */
+export function resolveCountryOrder(countries, savedOrder = []) {
+  const defaultSorted = [...(countries || [])].sort(
+    (a, b) =>
+      (b.evKnapsack ?? b.evValue ?? 0) - (a.evKnapsack ?? a.evValue ?? 0) ||
+      a.country.localeCompare(b.country)
+  );
+  if (!Array.isArray(savedOrder) || !savedOrder.length) return defaultSorted;
+  const bySlug = new Map(defaultSorted.map((c) => [c.slug, c]));
+  const ordered = [];
+  const seen = new Set();
+  for (const slug of savedOrder) {
+    const c = bySlug.get(slug);
+    if (c && !seen.has(slug)) {
+      ordered.push(c);
+      seen.add(slug);
+    }
+  }
+  for (const c of defaultSorted) {
+    if (!seen.has(c.slug)) {
+      ordered.push(c);
+      seen.add(c.slug);
+    }
+  }
+  return ordered;
+}
+
+/**
+ * Moves `slug` before or after `targetSlug` in `orderSlugs` without mutating the input array.
+ * @param {string[]} orderSlugs
+ * @param {string} slug
+ * @param {string} targetSlug
+ * @param {'before' | 'after'} [position]
+ * @returns {string[]}
+ */
+export function moveCountryInOrder(orderSlugs, slug, targetSlug, position = 'before') {
+  if (!slug || !targetSlug || slug === targetSlug) return [...orderSlugs];
+  const next = orderSlugs.filter((s) => s !== slug);
+  const targetIdx = next.indexOf(targetSlug);
+  if (targetIdx === -1) return [...orderSlugs];
+  const insertIdx = position === 'after' ? targetIdx + 1 : targetIdx;
+  next.splice(insertIdx, 0, slug);
+  return next;
 }
 
 /**

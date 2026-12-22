@@ -135,7 +135,7 @@ export async function submitPollVote({ slugA, slugB, choice, source = 'modal' })
 }
 
 export async function fetchPollStandings() {
-  const res = await fetch('/api/poll');
+  const res = await fetch(`/api/poll?_=${Date.now()}`, { cache: 'no-store' });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.ok) {
     throw new Error(data.error || `HTTP ${res.status}`);
@@ -143,27 +143,70 @@ export async function fetchPollStandings() {
   return data;
 }
 
-export function renderPollStandingsMarkup(data, countries = []) {
+export function renderPollStandingsMarkup(data, countries = [], lastVote = null) {
   const bySlug = new Map(countries.map((c) => [c.slug, c]));
   const rows = (data.countries || []).filter((c) => c.appearances > 0);
-  const header = `<div class="poll-standings-head"><span>${data.totalVotes} community vote${data.totalVotes === 1 ? '' : 's'} · ${data.uniqueVoters} voter${data.uniqueVoters === 1 ? '' : 's'}</span><span class="muted">Findability (0–100)</span></div>`;
+  const totalTies =
+    Number.isFinite(data.totalTies)
+      ? data.totalTies
+      : Math.round(rows.reduce((sum, r) => sum + (Number(r.ties) || 0), 0) / 2);
+  const tieSummary = totalTies > 0 ? ` (${totalTies} tie${totalTies === 1 ? '' : 's'})` : '';
+  const header = `<div class="poll-standings-head"><span>${data.totalVotes} community vote${data.totalVotes === 1 ? '' : 's'}${tieSummary} · ${data.uniqueVoters} voter${data.uniqueVoters === 1 ? '' : 's'}</span><span class="muted">W–L–T · Score</span></div>`;
   if (!rows.length) {
     return `${header}<p class="muted small-text" style="margin:6px 0 0;">No votes yet — cast the first one!</p>`;
   }
-  const showList = rows.length <= 14 ? rows : [...rows.slice(0, 7), null, ...rows.slice(-7)];
-  const items = showList
-    .map((r) => {
-      if (!r) return '<div class="poll-standings-sep">· · ·</div>';
-      const meta = bySlug.get(r.slug);
-      return `
-        <div class="poll-standings-row">
-          <span>${meta?.flag || ''} ${meta?.shortName || meta?.country || r.slug}</span>
-          <span class="muted small-text">${r.wins}W–${r.losses}L · <strong>${r.btScore}</strong></span>
-        </div>
-      `;
-    })
-    .join('');
-  return `${header}<div class="poll-standings-list">${items}</div>`;
+
+  const votedSet = new Set(lastVote ? [lastVote.slugA, lastVote.slugB].filter(Boolean) : []);
+  const keepIndices = new Set();
+  if (rows.length <= 14) {
+    rows.forEach((_, idx) => keepIndices.add(idx));
+  } else {
+    for (let i = 0; i < 7; i++) keepIndices.add(i);
+    for (let i = rows.length - 7; i < rows.length; i++) keepIndices.add(i);
+    // Always surface the two countries that were just voted on even if they rank in the middle
+    rows.forEach((r, idx) => {
+      if (votedSet.has(r.slug)) keepIndices.add(idx);
+    });
+  }
+
+  const orderedIndices = [...keepIndices].sort((a, b) => a - b);
+  const items = [];
+  for (let i = 0; i < orderedIndices.length; i++) {
+    const idx = orderedIndices[i];
+    if (i > 0 && idx > orderedIndices[i - 1] + 1) {
+      items.push('<div class="poll-standings-sep">· · ·</div>');
+    }
+    const r = rows[idx];
+    const meta = bySlug.get(r.slug);
+    const isVoted = votedSet.has(r.slug);
+    const tieCount = Number(r.ties) || 0;
+    const recordStr = tieCount > 0 ? `${r.wins}W–${r.losses}L–${tieCount}T` : `${r.wins}W–${r.losses}L`;
+
+    let badgeHtml = '';
+    if (isVoted && lastVote) {
+      const delta = lastVote.deltas?.get(r.slug) ?? 0;
+      const deltaTxt = delta > 0 ? `+${delta}` : delta < 0 ? `${delta}` : '0';
+      if (lastVote.choice === 'tie') {
+        badgeHtml = `<span class="poll-delta-pill is-tie" title="Roughly equal tie recorded (each gets +0.5 win)">≈ tie${delta !== 0 ? ` (${deltaTxt})` : ''}</span>`;
+      } else {
+        const won =
+          (lastVote.choice === 'a_easier' && r.slug === lastVote.slugA) ||
+          (lastVote.choice === 'b_easier' && r.slug === lastVote.slugB);
+        badgeHtml = won
+          ? `<span class="poll-delta-pill is-up">▲ ${delta > 0 ? `+${delta}` : 'won'}</span>`
+          : `<span class="poll-delta-pill is-down">▼ ${delta < 0 ? `${delta}` : 'lost'}</span>`;
+      }
+    }
+
+    items.push(`
+      <div class="poll-standings-row${isVoted ? ' is-just-voted' : ''}">
+        <span class="poll-standings-country"><span class="poll-standings-rank">#${idx + 1}</span> ${meta?.flag || ''} ${meta?.shortName || meta?.country || r.slug} ${badgeHtml}</span>
+        <span class="muted small-text">${recordStr} · <strong>${r.btScore}</strong></span>
+      </div>
+    `);
+  }
+
+  return `${header}<div class="poll-standings-list">${items.join('')}</div>`;
 }
 
 /**
@@ -179,6 +222,22 @@ export function createPollWidgetController({
 }) {
   let pair = null;
   let submitting = false;
+  let lastScoresBySlug = new Map();
+  let lastVoteSummary = null;
+
+  const snapshotScores = (data) => {
+    const m = new Map();
+    for (const c of data?.countries || []) {
+      if (c?.slug && Number.isFinite(c.btScore)) m.set(c.slug, c.btScore);
+    }
+    return m;
+  };
+
+  const renderStandingsData = (data, voteMeta = lastVoteSummary) => {
+    lastScoresBySlug = snapshotScores(data);
+    if (!elements.standingsEl || !shouldRefreshStandings()) return;
+    elements.standingsEl.innerHTML = renderPollStandingsMarkup(data, getCountries(), voteMeta);
+  };
 
   const setStatus = (text, tone = '') => {
     if (!elements.statusEl) return;
@@ -206,12 +265,14 @@ export function createPollWidgetController({
     if (elements.codeB) elements.codeB.textContent = b.callingCode || '';
   };
 
-  const refreshStandings = async () => {
+  const refreshStandings = async ({ silent = false } = {}) => {
     if (!elements.standingsEl || !shouldRefreshStandings()) return;
-    elements.standingsEl.innerHTML = '<span class="muted small-text">Loading live community standings…</span>';
+    if (!silent) {
+      elements.standingsEl.innerHTML = '<span class="muted small-text">Loading live community standings…</span>';
+    }
     try {
       const data = await fetchPollStandings();
-      elements.standingsEl.innerHTML = renderPollStandingsMarkup(data, getCountries());
+      renderStandingsData(data, lastVoteSummary);
     } catch (err) {
       elements.standingsEl.innerHTML = `<span class="muted small-text">Could not load standings (${err.message}).</span>`;
     }
@@ -220,6 +281,8 @@ export function createPollWidgetController({
   const submitChoice = async (choice) => {
     if (submitting || !pair) return;
     const [a, b] = pair;
+    const prevA = lastScoresBySlug.get(a.slug);
+    const prevB = lastScoresBySlug.get(b.slug);
     submitting = true;
     setButtonsDisabled(true);
     setStatus('Saving vote…');
@@ -231,9 +294,48 @@ export function createPollWidgetController({
         source: getSource() || 'modal',
       });
       if (typeof onVoted === 'function') onVoted(res);
-      setStatus(`✓ Saved (${res.totalVotes} community vote${res.totalVotes === 1 ? '' : 's'} total) — next matchup!`, 'ok');
+
+      const newScores = snapshotScores(res);
+      const nextA = newScores.get(a.slug);
+      const nextB = newScores.get(b.slug);
+      const deltas = new Map();
+      if (Number.isFinite(prevA) && Number.isFinite(nextA)) deltas.set(a.slug, nextA - prevA);
+      if (Number.isFinite(prevB) && Number.isFinite(nextB)) deltas.set(b.slug, nextB - prevB);
+      lastVoteSummary = { slugA: a.slug, slugB: b.slug, choice, deltas };
+
+      const nameA = `${a.flag || ''} ${a.shortName || a.country}`.trim();
+      const nameB = `${b.flag || ''} ${b.shortName || b.country}`.trim();
+      const fmtScoreShift = (prev, next) =>
+        Number.isFinite(next)
+          ? Number.isFinite(prev) && prev !== next
+            ? `${prev}→${next}`
+            : `${next}`
+          : '';
+      const scoreInfo =
+        Number.isFinite(nextA) && Number.isFinite(nextB)
+          ? ` (${fmtScoreShift(prevA, nextA)} / ${fmtScoreShift(prevB, nextB)})`
+          : '';
+
+      if (choice === 'tie') {
+        setStatus(
+          `✓ Tie saved: ${nameA} ≈ ${nameB}${scoreInfo} · ${res.totalVotes} vote${res.totalVotes === 1 ? '' : 's'} total`,
+          'ok'
+        );
+      } else {
+        const winner = choice === 'a_easier' ? nameA : nameB;
+        const loser = choice === 'a_easier' ? nameB : nameA;
+        setStatus(
+          `✓ Saved: ${winner} > ${loser}${scoreInfo} · ${res.totalVotes} vote${res.totalVotes === 1 ? '' : 's'} total`,
+          'ok'
+        );
+      }
+
+      if (Array.isArray(res.countries)) {
+        renderStandingsData(res, lastVoteSummary);
+      } else if (shouldRefreshStandings()) {
+        refreshStandings({ silent: true });
+      }
       loadPair();
-      if (shouldRefreshStandings()) refreshStandings();
     } catch (err) {
       setStatus(`Could not save vote: ${err.message}`, 'err');
     } finally {

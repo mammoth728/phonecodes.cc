@@ -7,37 +7,44 @@
 import { computePollStandings, normalizeVotePayload } from '../../lib/poll-stats.js';
 import { getClientIpHash, jsonResponse, readJsonBody, sha256Short } from '../../lib/api-utils.js';
 
+async function queryPollSummary(env) {
+  const [pairRes, totalsRow] = await Promise.all([
+    env.DB.prepare(
+      `SELECT slug_a, slug_b,
+              SUM(CASE WHEN outcome = 'a_easier' THEN 1 ELSE 0 END) AS a_easier,
+              SUM(CASE WHEN outcome = 'b_easier' THEN 1 ELSE 0 END) AS b_easier,
+              SUM(CASE WHEN outcome = 'tie' THEN 1 ELSE 0 END) AS ties,
+              COUNT(*) AS total
+       FROM findability_votes
+       GROUP BY slug_a, slug_b
+       ORDER BY total DESC`
+    ).all(),
+    env.DB.prepare(
+      `SELECT COUNT(*) AS total_votes,
+              COUNT(DISTINCT voter_hash) AS unique_voters,
+              SUM(CASE WHEN outcome = 'tie' THEN 1 ELSE 0 END) AS total_ties
+       FROM findability_votes`
+    ).first(),
+  ]);
+
+  const pairs = pairRes?.results || [];
+  const countries = computePollStandings(pairs);
+  return {
+    totalVotes: Number(totalsRow?.total_votes) || 0,
+    uniqueVoters: Number(totalsRow?.unique_voters) || 0,
+    totalTies: Number(totalsRow?.total_ties) || 0,
+    countries,
+    pairs,
+  };
+}
+
 export async function onRequestGet({ env }) {
   try {
-    const [pairRes, totalsRow] = await Promise.all([
-      env.DB.prepare(
-        `SELECT slug_a, slug_b,
-                SUM(CASE WHEN outcome = 'a_easier' THEN 1 ELSE 0 END) AS a_easier,
-                SUM(CASE WHEN outcome = 'b_easier' THEN 1 ELSE 0 END) AS b_easier,
-                SUM(CASE WHEN outcome = 'tie' THEN 1 ELSE 0 END) AS ties,
-                COUNT(*) AS total
-         FROM findability_votes
-         GROUP BY slug_a, slug_b
-         ORDER BY total DESC`
-      ).all(),
-      env.DB.prepare(
-        `SELECT COUNT(*) AS total_votes, COUNT(DISTINCT voter_hash) AS unique_voters
-         FROM findability_votes`
-      ).first(),
-    ]);
-
-    const pairs = pairRes?.results || [];
-    const countries = computePollStandings(pairs);
+    const summary = await queryPollSummary(env);
     return jsonResponse(
-      {
-        ok: true,
-        totalVotes: Number(totalsRow?.total_votes) || 0,
-        uniqueVoters: Number(totalsRow?.unique_voters) || 0,
-        countries,
-        pairs,
-      },
+      { ok: true, ...summary },
       200,
-      { 'Cache-Control': 'public, max-age=10' }
+      { 'Cache-Control': 'no-store' }
     );
   } catch (err) {
     console.error(JSON.stringify({ event: 'poll_get_error', error: String(err?.message || err) }));
@@ -85,8 +92,7 @@ export async function onRequestPost({ request, env }) {
       .bind(voterHash, ipHash, parsed.slug_a, parsed.slug_b, parsed.outcome, parsed.source)
       .run();
 
-    const totalsRow = await env.DB.prepare(`SELECT COUNT(*) AS total_votes FROM findability_votes`).first();
-    const totalVotes = Number(totalsRow?.total_votes) || 0;
+    const summary = await queryPollSummary(env);
 
     console.log(
       JSON.stringify({
@@ -98,7 +104,7 @@ export async function onRequestPost({ request, env }) {
       })
     );
 
-    return jsonResponse({ ok: true, totalVotes }, 200);
+    return jsonResponse({ ok: true, ...summary }, 200, { 'Cache-Control': 'no-store' });
   } catch (err) {
     console.error(JSON.stringify({ event: 'poll_post_error', error: String(err?.message || err) }));
     return jsonResponse({ ok: false, error: 'Failed to record vote' }, 500);
