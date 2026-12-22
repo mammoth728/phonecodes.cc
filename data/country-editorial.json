@@ -1,0 +1,384 @@
+{
+  "_note": "Editorial layer for the value model (scripts/compute-code-ev.mjs). These are estimates, edit freely and re-run `node scripts/compute-code-ev.mjs && node scripts/build-decks.mjs`.\n\nmapWeight: relative share of rounds that land in the country on a typical world map (roughly a percent). Drives how much a country matters at all.\n\nfindability (0-1): how often a legible phone number WITH its area code is actually visible in a moving game and not drowned out by mobile / toll-free / no-area-code numbers. 1.0 = always (US), 0.3 = rarely useful.",
+  "defaults": {
+    "mapWeight": 1,
+    "findability": 0.6
+  },
+  "countries": {
+    "us": {
+      "mapWeight": 9,
+      "findability": 1
+    },
+    "ca": {
+      "mapWeight": 2.5,
+      "findability": 0.95
+    },
+    "mx-3digit": {
+      "mapWeight": 3,
+      "findability": 0.95
+    },
+    "br": {
+      "mapWeight": 5.5,
+      "findability": 0.95
+    },
+    "ar-3digit": {
+      "mapWeight": 3,
+      "findability": 0.55
+    },
+    "cl": {
+      "mapWeight": 1.5,
+      "findability": 0.7
+    },
+    "co": {
+      "mapWeight": 1.3,
+      "findability": 0.12
+    },
+    "pe": {
+      "mapWeight": 1.3,
+      "findability": 0.16
+    },
+    "ec": {
+      "mapWeight": 0.8,
+      "findability": 0.18
+    },
+    "bo": {
+      "mapWeight": 0.8,
+      "findability": 0.16
+    },
+    "uy": {
+      "mapWeight": 0.5,
+      "findability": 0.5
+    },
+    "ru-3digit": {
+      "mapWeight": 6,
+      "findability": 0.65
+    },
+    "ua": {
+      "mapWeight": 1.3,
+      "findability": 0.7
+    },
+    "kz": {
+      "mapWeight": 1,
+      "findability": 0.6
+    },
+    "tr-3digit": {
+      "mapWeight": 1.8,
+      "findability": 0.68
+    },
+    "fr": {
+      "mapWeight": 2.5,
+      "findability": 0.85
+    },
+    "de": {
+      "mapWeight": 1.6,
+      "findability": 0.82
+    },
+    "gb": {
+      "mapWeight": 2,
+      "findability": 0.7
+    },
+    "it-3digit": {
+      "mapWeight": 1.8,
+      "findability": 0.92
+    },
+    "es-3digit": {
+      "mapWeight": 2,
+      "findability": 0.82
+    },
+    "pt": {
+      "mapWeight": 1,
+      "findability": 0.6
+    },
+    "pl": {
+      "mapWeight": 1.5,
+      "findability": 0.76
+    },
+    "ro": {
+      "mapWeight": 1.2,
+      "findability": 0.6
+    },
+    "bg": {
+      "mapWeight": 1,
+      "findability": 0.24
+    },
+    "gr-3digit": {
+      "mapWeight": 0.9,
+      "findability": 0.88
+    },
+    "hu": {
+      "mapWeight": 0.9,
+      "findability": 0.6
+    },
+    "cz": {
+      "mapWeight": 1,
+      "findability": 0.4
+    },
+    "sk": {
+      "mapWeight": 0.7,
+      "findability": 0.4
+    },
+    "at": {
+      "mapWeight": 0.9,
+      "findability": 0.75
+    },
+    "ch": {
+      "mapWeight": 0.8,
+      "findability": 0.7
+    },
+    "nl": {
+      "mapWeight": 0.8,
+      "findability": 0.7
+    },
+    "be": {
+      "mapWeight": 0.8,
+      "findability": 0.6
+    },
+    "ie": {
+      "mapWeight": 0.8,
+      "findability": 0.6
+    },
+    "se": {
+      "mapWeight": 1.2,
+      "findability": 0.6
+    },
+    "no": {
+      "mapWeight": 1,
+      "findability": 0.2
+    },
+    "fi": {
+      "mapWeight": 0.9,
+      "findability": 0.6
+    },
+    "hr": {
+      "mapWeight": 0.6,
+      "findability": 0.5
+    },
+    "rs": {
+      "mapWeight": 0.6,
+      "findability": 0.5
+    },
+    "si": {
+      "mapWeight": 0.4,
+      "findability": 0.3
+    },
+    "cy": {
+      "mapWeight": 0.3,
+      "findability": 0.65
+    },
+    "ae": {
+      "mapWeight": 0.7,
+      "findability": 0.65
+    },
+    "lt": {
+      "mapWeight": 0.6,
+      "findability": 0.45
+    },
+    "ba": {
+      "mapWeight": 0.45,
+      "findability": 0.35
+    },
+    "mk": {
+      "mapWeight": 0.35,
+      "findability": 0.3
+    },
+    "me": {
+      "mapWeight": 0.3,
+      "findability": 0.3
+    },
+    "xk": {
+      "mapWeight": 0.25,
+      "findability": 0.25
+    },
+    "al": {
+      "mapWeight": 0.4,
+      "findability": 0.15
+    },
+    "jp": {
+      "mapWeight": 3,
+      "findability": 0.85
+    },
+    "kr": {
+      "mapWeight": 1.5,
+      "findability": 0.75
+    },
+    "tw": {
+      "mapWeight": 1.3,
+      "findability": 0.7
+    },
+    "cn": {
+      "mapWeight": 0.35,
+      "mapWeightFloor": 0.35,
+      "findability": 0.7
+    },
+    "th": {
+      "mapWeight": 1.5,
+      "findability": 0.75
+    },
+    "id": {
+      "mapWeight": 2.5,
+      "findability": 0.18
+    },
+    "in": {
+      "mapWeight": 2.2,
+      "findability": 0.22
+    },
+    "my": {
+      "mapWeight": 1,
+      "findability": 0.6
+    },
+    "ph": {
+      "mapWeight": 1.2,
+      "findability": 0.18
+    },
+    "kh": {
+      "mapWeight": 0.6,
+      "findability": 0.15
+    },
+    "lk": {
+      "mapWeight": 0.8,
+      "findability": 0.6
+    },
+    "za": {
+      "mapWeight": 2.5,
+      "findability": 0.8
+    },
+    "au": {
+      "mapWeight": 4,
+      "findability": 0.7
+    },
+    "nz": {
+      "mapWeight": 1.3,
+      "findability": 0.75
+    },
+    "vn": {
+      "mapWeight": 1.2,
+      "findability": 0.22
+    },
+    "na": {
+      "mapWeight": 0.8,
+      "findability": 0.25
+    },
+    "il": {
+      "mapWeight": 0.7,
+      "findability": 0.72
+    },
+    "py": {
+      "mapWeight": 0.65,
+      "findability": 0.25
+    },
+    "tn": {
+      "mapWeight": 0.7,
+      "findability": 0.3
+    },
+    "bw": {
+      "mapWeight": 0.75,
+      "findability": 0.25
+    },
+    "om": {
+      "mapWeight": 0.6,
+      "findability": 0.28
+    },
+    "jo": {
+      "mapWeight": 0.55,
+      "findability": 0.38
+    },
+    "ke": {
+      "mapWeight": 1.4,
+      "findability": 0.16,
+      "pattern": "020 Nairobi; 04x Coast & SE; 05x Rift Valley & Lake Victoria; 06x Central Highlands & North.",
+      "signNote": "020 Nairobi, 041 Mombasa, 051 Nakuru, 053 Eldoret, 057 Kisumu, 067/066 Thika.",
+      "ignoreNote": "07xx and 01xx nationwide mobile numbers dominate Street View signs."
+    },
+    "bd": {
+      "mapWeight": 1.2,
+      "findability": 0.14,
+      "pattern": "02 Dhaka Metro surrounded by 06 ring; 03 SE Chittagong; 04 SW Khulna/Barisal; 05 North; 07 West; 08 NE Sylhet/Comilla; 09 Mymensingh.",
+      "signNote": "02 Dhaka, 03 Chittagong, 04 Khulna/Barisal, 05 Rangpur/Bogra, 07 Rajshahi, 08 Sylhet.",
+      "ignoreNote": "013–019 11-digit mobile prefixes dominate shopfronts."
+    },
+    "np": {
+      "mapWeight": 0.9,
+      "findability": 0.2,
+      "pattern": "01 Kathmandu Valley, then clean East-to-West progression: 02 Far East through 09 Far West.",
+      "signNote": "01 Kathmandu, 02 Biratnagar, 04 Janakpur, 05 Birgunj/Chitwan, 06 Pokhara, 07 Butwal, 08 Nepalgunj, 09 Dhangadhi.",
+      "ignoreNote": "98x and 97x 10-digit mobile numbers dominate signs."
+    },
+    "ge": {
+      "mapWeight": 0.8,
+      "findability": 0.24,
+      "pattern": "East vs West split: 3x East Georgia (Tbilisi, Rustavi, Kakheti, Gori) vs 4x West Georgia (Batumi, Kutaisi, Samegrelo, Abkhazia).",
+      "signNote": "32 Tbilisi, 341 Rustavi, 35 Kakheti, 37 Gori, 42 Batumi, 43 Kutaisi, 41 Zugdidi.",
+      "ignoreNote": "5xx mobile prefixes (555, 577, 595, 599) dominate Street View signs."
+    },
+    "ng": {
+      "mapWeight": 1.5,
+      "findability": 0.12,
+      "pattern": "01 Lagos, 02 Ibadan, 03x SW, 04x SE/Middle Belt, 05x Edo/Delta/Kogi, 06x NW, 07x NE/Plateau, 08x Niger Delta, 09 Abuja.",
+      "signNote": "01 Lagos, 02 Ibadan, 064 Kano, 062 Kaduna, 084 Port Harcourt, 09 Abuja (modern format inserts 20xx).",
+      "ignoreNote": "080x, 081x, 070x, 090x, and 091x 11-digit GSM mobiles appear on almost every sign."
+    },
+    "gh": {
+      "mapWeight": 1,
+      "findability": 0.16,
+      "pattern": "Clean 030–039 regional numbering: 030 Accra, 031 Western, 032 Ashanti/Kumasi, 033 Central, 034 Eastern, 035 Bono, 036 Volta, 037 North, 038 Upper East, 039 Upper West.",
+      "signNote": "030 Accra/Tema, 031 Takoradi, 032 Kumasi, 033 Cape Coast, 037 Tamale.",
+      "ignoreNote": "02x and 05x nationwide mobile numbers dominate signs."
+    },
+    "ug": {
+      "mapWeight": 0.85,
+      "findability": 0.12,
+      "pattern": "041 Kampala/Entebbe, 043 Jinja, 045 Mbale/East, 046 Mubende/Hoima, 047x North (Gulu, Lira, Arua), 048x West/SW (Masaka, Fort Portal, Mbarara, Kabale).",
+      "signNote": "041 Kampala, 043 Jinja, 0471 Gulu, 0485 Mbarara, 0483 Fort Portal.",
+      "ignoreNote": "07x nationwide mobile numbers appear on almost every sign."
+    },
+    "kg": {
+      "mapWeight": 0.7,
+      "findability": 0.28,
+      "pattern": "8 oblast/city zones: 0312 Bishkek inside 0313 Chuy; 032 Osh, 034 Talas, 035 Naryn, 036 Batken, 037 Jalal-Abad, 039 Issyk-Kul.",
+      "signNote": "0312 Bishkek, 032 Osh, 039 Karakol/Cholpon-Ata, 037 Jalal-Abad.",
+      "ignoreNote": "05xx and 07xx mobile numbers dominate Street View signs."
+    },
+    "la": {
+      "mapWeight": 0.65,
+      "findability": 0.22,
+      "pattern": "17 provinces progressing South to North: 02x Vientiane, 03x South, 041 Savannakhet, 05x Central, 06x NE, 07x Luang Prabang, 08x Far North.",
+      "signNote": "021 Vientiane, 031 Pakse, 041 Savannakhet, 071 Luang Prabang.",
+      "ignoreNote": "020 (mobile) and 030 (wireless desktop) are nationwide, not geographic."
+    },
+    "lb": {
+      "mapWeight": 0.55,
+      "findability": 0.26,
+      "pattern": "7 compact zones: 01 Beirut, 04 Metn, 05 Baabda/Aley/Chouf, 06 North (Tripoli), 07 South (Sidon/Tyre), 08 Beqaa, 09 Keserwan/Byblos.",
+      "signNote": "01 Beirut, 06 Tripoli, 07 Sidon/Tyre, 08 Zahle/Baalbek, 09 Jounieh/Byblos.",
+      "ignoreNote": "03, 70, 71, 76, 78, 79, and 81 mobile numbers dominate shopfronts."
+    },
+    "bt": {
+      "mapWeight": 0.45,
+      "findability": 0.22,
+      "pattern": "7 clean zones: 02 Thimphu, 03 Central, 04 East, 05 Phuentsholing, 06 Gelephu, 07 Samdrup Jongkhar, 08 Paro/Haa.",
+      "signNote": "02 Thimphu, 08 Paro, 05 Phuentsholing, 04 Trashigang.",
+      "ignoreNote": "17xx and 77xx 8-digit mobile numbers dominate signs."
+    },
+    "mn": {
+      "mapWeight": 1.1,
+      "findability": 0.24,
+      "pattern": "11 Ulaanbaatar, 0127 Töv ring, 013x North/Central, 014x West, 015x East & Gobi (also dialed as 70xx).",
+      "signNote": "11 Ulaanbaatar, 0135 Erdenet, 0137 Darkhan, 0142 Ölgii, 0158 Choibalsan.",
+      "ignoreNote": "99xx, 95xx, 94xx, 88xx, 89xx, and 80xx 8-digit mobiles dominate signs."
+    },
+    "mg": {
+      "mapWeight": 0.55,
+      "findability": 0.12,
+      "pattern": "6 historic provinces after 020: 20 2 Tana, 20 5 Toamasina, 20 6 Mahajanga, 20 7 Fianarantsoa, 20 8 Antsiranana, 20 9 Toliara.",
+      "signNote": "020 22 Antananarivo, 020 53 Toamasina, 020 82 Diego, 020 94 Toliara.",
+      "ignoreNote": "032, 033, 034, and 038 nationwide mobile prefixes dominate shopfronts."
+    },
+    "pa": {
+      "mapWeight": 0.6,
+      "findability": 0.25,
+      "pattern": "4 landline first-digit zones (7 digits): 2/3 Panama City & Darién, 4 Colón, 7 Chiriquí/Bocas, 9 Coclé/Azuero/Veraguas.",
+      "signNote": "2xx/3xx Panama City, 4xx Colón, 7xx David/Chiriquí, 9xx Penonomé/Chitré/Santiago.",
+      "ignoreNote": "6xxx-xxxx 8-digit mobiles dominate Street View signs."
+    }
+  }
+}

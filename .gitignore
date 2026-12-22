@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+*.log
+.cache/
+/tmp/
+tmp/
+.wrangler/
+screenshots/
+output/
+og-card-brazil.png
+.env
+.dev.vars
+*.sqlite

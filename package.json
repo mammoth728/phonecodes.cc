@@ -1,0 +1,14 @@
+{
+  "name": "learnphonecodes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node scripts/test-all.mjs",
+    "typecheck": "npx -y -p typescript tsc --noEmit -p jsconfig.json",
+    "deploy": "npx wrangler@3 pages deploy . --project-name=areacodesgg --branch=production --commit-dirty=true",
+    "import:es": "node scripts/import-emily.mjs",
+    "export:pngs": "node scripts/export-static-pngs.mjs"
+  }
+}

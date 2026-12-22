@@ -1,0 +1,845 @@
+{
+  "_note": "Curated physical geography links, river-city facts, mountain/lake/strait/desert anchors, homonym cities, eponymous twins, island catalog, and English exonym cleanups for World Geography & Placenames Millionaire.",
+  "cityNameFixes": {
+    "AT:Wien": "Vienna",
+    "BE:Bruxelles": "Brussels",
+    "BE:Antwerpen": "Antwerp",
+    "BE:Gent": "Ghent",
+    "BE:Brugge": "Bruges",
+    "CH:Genève": "Geneva",
+    "CH:Zürich": "Zurich",
+    "CZ:Praha": "Prague",
+    "DE:München": "Munich",
+    "DE:Köln": "Cologne",
+    "DE:Nürnberg": "Nuremberg",
+    "DE:Hannover": "Hanover",
+    "DE:Frankfurt am Main": "Frankfurt",
+    "DK:København": "Copenhagen",
+    "ES:Sevilla": "Seville",
+    "FI:Helsingfors": "Helsinki",
+    "GR:Athína": "Athens",
+    "GR:Athens": "Athens",
+    "ID:Kota Bandung": "Bandung",
+    "ID:Kota Surabaya": "Surabaya",
+    "ID:Kota Medan": "Medan",
+    "ID:Kota Makassar": "Makassar",
+    "ID:Kota Semarang": "Semarang",
+    "ID:Kota Palembang": "Palembang",
+    "ID:Kota Malang": "Malang",
+    "ID:Kota Yogyakarta": "Yogyakarta",
+    "ID:Kota Denpasar": "Denpasar",
+    "IT:Roma": "Rome",
+    "IT:Milano": "Milan",
+    "IT:Napoli": "Naples",
+    "IT:Torino": "Turin",
+    "IT:Firenze": "Florence",
+    "IT:Venezia": "Venice",
+    "IT:Genova": "Genoa",
+    "IT:Padova": "Padua",
+    "IT:Siracusa": "Syracuse",
+    "KZ:Nur-Sultan": "Astana",
+    "MX:Ciudad de México": "Mexico City",
+    "MX:Santiago de Querétaro": "Querétaro",
+    "MX:León de los Aldama": "León",
+    "MX:Victoria de Durango": "Durango",
+    "MX:Tuxtla Gutiérrez": "Tuxtla Gutiérrez",
+    "MX:Heroica Puebla de Zaragoza": "Puebla",
+    "MX:Heroica Matamoros": "Matamoros",
+    "NL:Den Haag": "The Hague",
+    "NL:'s-Gravenhage": "The Hague",
+    "PL:Warszawa": "Warsaw",
+    "PT:Lisboa": "Lisbon",
+    "RO:București": "Bucharest",
+    "RS:Beograd": "Belgrade",
+    "RU:Moskva": "Moscow",
+    "RU:Sankt-Peterburg": "St. Petersburg",
+    "RU:Saint Petersburg": "St. Petersburg",
+    "RU:Rostov-na-Donu": "Rostov-on-Don",
+    "RU:Nizhniy Novgorod": "Nizhny Novgorod",
+    "SE:Göteborg": "Gothenburg",
+    "TH:Krung Thep": "Bangkok",
+    "TR:İstanbul": "Istanbul",
+    "UA:Kiev": "Kyiv",
+    "UA:Odessa": "Odesa",
+    "VN:Thành phố Hồ Chí Minh": "Ho Chi Minh City",
+    "ZA:Port Elizabeth": "Gqeberha (Port Elizabeth)",
+    "ZA:Gqeberha": "Gqeberha (Port Elizabeth)"
+  },
+  "riverCities": [
+    { "name": "Danube", "cont": "Europe", "outflow": "Black Sea", "fame": 0.96, "cities": ["Vienna", "Bratislava", "Budapest", "Belgrade", "Novi Sad", "Linz"], "neNames": ["Danube"], "fact": "The Danube flows through 10 countries and 4 national capitals before emptying into the Black Sea." },
+    { "name": "Rhine", "cont": "Europe", "outflow": "North Sea", "fame": 0.94, "cities": ["Basel", "Strasbourg", "Mannheim", "Cologne", "Düsseldorf", "Rotterdam"], "neNames": ["Rhine", "Rhein"], "fact": "Rising in the Swiss Alps, the Rhine flows north through Germany and the Netherlands into the North Sea." },
+    { "name": "Seine", "cont": "Europe", "outflow": "English Channel", "fame": 0.95, "cities": ["Paris", "Rouen", "Le Havre"], "neNames": ["Seine"], "fact": "The Seine winds through Paris and Normandy before meeting the English Channel at Le Havre." },
+    { "name": "Thames", "cont": "Europe", "outflow": "North Sea", "fame": 0.96, "cities": ["London", "Oxford", "Reading"], "neNames": ["Thames"], "fact": "The River Thames runs through southern England and central London into the North Sea." },
+    { "name": "Volga", "cont": "Europe", "outflow": "Caspian Sea", "fame": 0.90, "cities": ["Nizhny Novgorod", "Kazan", "Samara", "Saratov", "Volgograd", "Astrakhan", "Yaroslavl"], "neNames": ["Volga"], "fact": "Europe's longest river, the Volga winds across western Russia into the landlocked Caspian Sea." },
+    { "name": "Loire", "cont": "Europe", "outflow": "Atlantic Ocean", "fame": 0.72, "cities": ["Orléans", "Tours", "Nantes"], "neNames": ["Loire"], "fact": "France's longest river, famous for its châteaux, empties into the Bay of Biscay past Nantes." },
+    { "name": "Rhône", "cont": "Europe", "outflow": "Mediterranean Sea", "fame": 0.74, "cities": ["Geneva", "Lyon", "Avignon"], "neNames": ["Rhône", "Rhone"], "fact": "Flowing out of Lake Geneva past Lyon, the Rhône reaches the Mediterranean in the Camargue delta." },
+    { "name": "Garonne", "cont": "Europe", "outflow": "Atlantic Ocean", "fame": 0.62, "cities": ["Toulouse", "Bordeaux"], "neNames": ["Garonne"], "fact": "Rising in the Spanish Pyrenees, the Garonne runs through Toulouse and Bordeaux to the Gironde estuary." },
+    { "name": "Po", "cont": "Europe", "outflow": "Adriatic Sea", "fame": 0.76, "cities": ["Turin", "Piacenza", "Cremona", "Ferrara"], "neNames": ["Po"], "fact": "Italy's longest river drains the Alps and northern plains east into the Adriatic Sea." },
+    { "name": "Tiber", "cont": "Europe", "outflow": "Tyrrhenian Sea", "fame": 0.80, "cities": ["Rome", "Perugia"], "neNames": ["Tiber"], "fact": "The Tiber flows south from the Apennines straight through the historic heart of Rome." },
+    { "name": "Arno", "cont": "Europe", "outflow": "Ligurian Sea", "fame": 0.66, "cities": ["Florence", "Pisa"], "neNames": ["Arno"], "fact": "Tuscany's iconic Arno flows beneath Florence's Ponte Vecchio and past Pisa to the sea." },
+    { "name": "Tagus", "cont": "Europe", "outflow": "Atlantic Ocean", "fame": 0.74, "cities": ["Toledo", "Lisbon"], "neNames": ["Tagus", "Tajo"], "fact": "The longest river on the Iberian Peninsula, the Tagus reaches the Atlantic at Lisbon." },
+    { "name": "Douro", "cont": "Europe", "outflow": "Atlantic Ocean", "fame": 0.66, "cities": ["Porto", "Valladolid", "Zamora"], "neNames": ["Duero", "Douro"], "fact": "Famed for its terraced port-wine vineyards, the Douro runs from northern Spain to Porto." },
+    { "name": "Ebro", "cont": "Europe", "outflow": "Mediterranean Sea", "fame": 0.64, "cities": ["Zaragoza", "Logroño"], "neNames": ["Ebro"], "fact": "Spain's highest-volume river runs southeast past Zaragoza into the Mediterranean." },
+    { "name": "Guadalquivir", "cont": "Europe", "outflow": "Atlantic Ocean", "fame": 0.56, "cities": ["Córdoba", "Seville"], "neNames": ["Guadalquivir"], "fact": "The Guadalquivir crosses Andalusia past Córdoba and Seville to the Gulf of Cádiz." },
+    { "name": "Elbe", "cont": "Europe", "outflow": "North Sea", "fame": 0.72, "cities": ["Dresden", "Magdeburg", "Hamburg"], "neNames": ["Elbe"], "fact": "Rising in Czechia, the Elbe runs past Dresden and Hamburg into the North Sea." },
+    { "name": "Vltava", "cont": "Europe", "outflow": "Elbe River", "fame": 0.66, "cities": ["Prague", "České Budějovice"], "neNames": ["Vltava"], "fact": "Czechia's longest river winds under Prague's Charles Bridge before joining the Elbe." },
+    { "name": "Main", "cont": "Europe", "outflow": "Rhine River", "fame": 0.64, "cities": ["Frankfurt", "Würzburg", "Bamberg"], "neNames": ["Main"], "fact": "Frankfurt am Main takes its full name from the Main River, a major right tributary of the Rhine." },
+    { "name": "Weser", "cont": "Europe", "outflow": "North Sea", "fame": 0.52, "cities": ["Bremen", "Bremerhaven"], "neNames": ["Weser"], "fact": "The Weser runs entirely inside Germany past Bremen into the North Sea." },
+    { "name": "Meuse", "cont": "Europe", "outflow": "North Sea", "fame": 0.56, "cities": ["Liège", "Maastricht", "Namur"], "neNames": ["Meuse", "Maas"], "fact": "Known as the Maas in Dutch, the Meuse runs from France through Liège and Maastricht to the Rhine-Meuse delta." },
+    { "name": "Shannon", "cont": "Europe", "outflow": "Atlantic Ocean", "fame": 0.62, "cities": ["Limerick", "Athlone"], "neNames": ["Shannon"], "fact": "Ireland's longest river divides the west from the midlands before reaching the Atlantic past Limerick." },
+    { "name": "Severn", "cont": "Europe", "outflow": "Bristol Channel", "fame": 0.60, "cities": ["Gloucester", "Worcester", "Shrewsbury"], "neNames": ["Severn"], "fact": "Great Britain's longest river rises in Wales and flows south into the Bristol Channel." },
+    { "name": "Vistula", "cont": "Europe", "outflow": "Baltic Sea", "fame": 0.70, "cities": ["Kraków", "Warsaw", "Toruń", "Gdańsk"], "neNames": ["Vistula"], "fact": "Poland's longest river flows from the Carpathians through Kraków and Warsaw to the Baltic Sea." },
+    { "name": "Oder", "cont": "Europe", "outflow": "Baltic Sea", "fame": 0.58, "cities": ["Wrocław", "Szczecin", "Ostrava"], "neNames": ["Oder"], "fact": "The Oder flows through Wrocław and forms part of the Poland–Germany border toward Szczecin." },
+    { "name": "Sava", "cont": "Europe", "outflow": "Danube River", "fame": 0.58, "cities": ["Ljubljana", "Zagreb", "Belgrade"], "neNames": ["Sava"], "fact": "The Sava flows from Slovenia past Ljubljana and Zagreb before joining the Danube in Belgrade." },
+    { "name": "Drava", "cont": "Europe", "outflow": "Danube River", "fame": 0.48, "cities": ["Maribor", "Osijek", "Villach"], "neNames": ["Drava"], "fact": "Rising in the Italian Alps, the Drava runs across Austria, Slovenia (Maribor), and Croatia (Osijek)." },
+    { "name": "Tisza", "cont": "Europe", "outflow": "Danube River", "fame": 0.50, "cities": ["Szeged", "Szolnok"], "neNames": ["Tisza"], "fact": "Hungary's eastern great river flows across the Great Hungarian Plain past Szeged to the Danube." },
+    { "name": "Daugava", "cont": "Europe", "outflow": "Baltic Sea", "fame": 0.54, "cities": ["Riga", "Daugavpils"], "neNames": ["Zapadnaya Dvina", "Daugava"], "fact": "Also called the Western Dvina, the Daugava empties into the Gulf of Riga right through Latvia's capital." },
+    { "name": "Neva", "cont": "Europe", "outflow": "Baltic Sea", "fame": 0.68, "cities": ["St. Petersburg"], "neNames": ["Neva"], "fact": "Short but massive in volume, the Neva carries Lake Ladoga's outflow straight through St. Petersburg." },
+    { "name": "Dnieper", "cont": "Europe", "outflow": "Black Sea", "fame": 0.74, "cities": ["Kyiv", "Dnipro", "Zaporizhzhia", "Kherson"], "neNames": ["Dnieper", "Dnepre"], "fact": "Ukraine's great central river runs south through Kyiv and Dnipro into the Black Sea." },
+    { "name": "Don", "cont": "Europe", "outflow": "Sea of Azov", "fame": 0.62, "cities": ["Voronezh", "Rostov-on-Don"], "neNames": ["Don"], "fact": "The Don River crosses southern Russia through Voronezh and Rostov-on-Don to the Sea of Azov." },
+    { "name": "Kama", "cont": "Europe", "outflow": "Volga River", "fame": 0.44, "cities": ["Perm", "Naberezhnye Chelny"], "neNames": ["Kama"], "fact": "The Volga's largest left tributary flows south from the Urals past Perm." },
+    { "name": "Glomma", "cont": "Europe", "outflow": "North Sea", "fame": 0.46, "cities": ["Fredrikstad", "Sarpsborg"], "neNames": ["Glomma"], "fact": "Norway's longest and highest-volume river drains eastern Norway into the Oslofjord at Fredrikstad." },
+    { "name": "Vardar", "cont": "Europe", "outflow": "Aegean Sea", "fame": 0.46, "cities": ["Skopje", "Thessaloniki"], "neNames": ["Vardar"], "fact": "Called the Axios in Greece, the Vardar flows through Skopje down to the Aegean near Thessaloniki." },
+    { "name": "Maritsa", "cont": "Europe", "outflow": "Aegean Sea", "fame": 0.46, "cities": ["Plovdiv", "Edirne"], "neNames": ["Maritsa", "Evros"], "fact": "Known as Evros in Greece and Meriç in Turkey, the Maritsa runs through Plovdiv and forms the Greece–Turkey border." },
+    { "name": "Ural", "cont": "Asia", "outflow": "Caspian Sea", "fame": 0.54, "cities": ["Orenburg", "Magnitogorsk", "Oral", "Atyrau"], "neNames": ["Ural"], "fact": "The Ural River traces part of the traditional Europe–Asia boundary down to the Caspian Sea." },
+    { "name": "Ob", "cont": "Asia", "outflow": "Kara Sea", "fame": 0.52, "cities": ["Barnaul", "Novosibirsk", "Surgut"], "neNames": ["Ob"], "fact": "Western Siberia's mighty Ob River runs north past Novosibirsk toward the Arctic Ocean." },
+    { "name": "Irtysh", "cont": "Asia", "outflow": "Ob River", "fame": 0.44, "cities": ["Omsk", "Pavlodar", "Semey", "Oskemen"], "neNames": ["Irtysh", "Ertis"], "fact": "Flowing from the Altai across northeastern Kazakhstan and Omsk, the Irtysh is the chief tributary of the Ob." },
+    { "name": "Yenisei", "cont": "Asia", "outflow": "Kara Sea", "fame": 0.54, "cities": ["Krasnoyarsk", "Abakan", "Kyzyl"], "neNames": ["Yenisei", "Yenisey", "Verkhniy Yenisey"], "fact": "The Yenisei divides Western and Eastern Siberia, flowing north past Krasnoyarsk to the Arctic." },
+    { "name": "Angara", "cont": "Asia", "outflow": "Yenisei River", "fame": 0.42, "cities": ["Irkutsk", "Bratsk"], "neNames": ["Angara"], "fact": "The Angara is the sole river flowing out of Lake Baikal, passing right through Irkutsk." },
+    { "name": "Lena", "cont": "Asia", "outflow": "Laptev Sea", "fame": 0.52, "cities": ["Yakutsk"], "neNames": ["Lena"], "fact": "One of the world's longest rivers, the Lena runs past Yakutsk into the Arctic Laptev Sea." },
+    { "name": "Amur", "cont": "Asia", "outflow": "Sea of Okhotsk", "fame": 0.54, "cities": ["Blagoveshchensk", "Khabarovsk", "Komsomolsk-on-Amur"], "neNames": ["Amur"], "fact": "The Amur forms much of the Russia–China frontier before bending north past Khabarovsk." },
+    { "name": "Yangtze", "cont": "Asia", "outflow": "East China Sea", "fame": 0.94, "cities": ["Chongqing", "Wuhan", "Nanjing", "Shanghai", "Yichang"], "neNames": ["Yangtze"], "fact": "Asia's longest river, the Yangtze runs from Tibet through Chongqing, Wuhan, and Nanjing to Shanghai." },
+    { "name": "Yellow River", "cont": "Asia", "outflow": "Bohai Sea", "fame": 0.88, "cities": ["Lanzhou", "Yinchuan", "Zhengzhou", "Jinan"], "neNames": ["Yellow", "Huang He", "Huang"], "fact": "China's Yellow River (Huang He) loops through the Loess Plateau past Lanzhou, Zhengzhou, and Jinan." },
+    { "name": "Pearl River", "cont": "Asia", "outflow": "South China Sea", "fame": 0.72, "cities": ["Guangzhou", "Dongguan", "Shenzhen", "Hong Kong", "Macau"], "neNames": ["Xi", "Pearl"], "fact": "The Pearl River Delta anchors southern China's megacities: Guangzhou, Shenzhen, Hong Kong, and Macau." },
+    { "name": "Mekong", "cont": "Asia", "outflow": "South China Sea", "fame": 0.70, "cities": ["Vientiane", "Phnom Penh", "Can Tho", "Luang Prabang"], "neNames": ["Mekong"], "fact": "The Mekong runs from Tibet through Laos, Cambodia (Phnom Penh), and southern Vietnam's delta." },
+    { "name": "Red River", "cont": "Asia", "outflow": "Gulf of Tonkin", "fame": 0.58, "cities": ["Hanoi", "Haiphong"], "neNames": ["Red", "Hong"], "fact": "Northern Vietnam's Red River (Sông Hồng) builds the fertile delta around Hanoi and Haiphong." },
+    { "name": "Chao Phraya", "cont": "Asia", "outflow": "Gulf of Thailand", "fame": 0.68, "cities": ["Bangkok", "Nakhon Sawan", "Ayutthaya"], "neNames": ["Chao Phraya"], "fact": "Thailand's central artery, the Chao Phraya, flows south through Bangkok into the Gulf of Thailand." },
+    { "name": "Irrawaddy", "cont": "Asia", "outflow": "Andaman Sea", "fame": 0.62, "cities": ["Mandalay", "Yangon"], "neNames": ["Ayeyarwady", "Irrawaddy"], "fact": "Myanmar's lifeblood river (Ayeyarwady) flows south past Mandalay into a sprawling Andaman delta." },
+    { "name": "Ganges", "cont": "Asia", "outflow": "Bay of Bengal", "fame": 0.94, "cities": ["Kanpur", "Prayagraj", "Varanasi", "Patna", "Kolkata"], "neNames": ["Ganges"], "fact": "Flowing across northern India's Indo-Gangetic Plain, the Ganges passes Varanasi and Patna to the Bay of Bengal." },
+    { "name": "Yamuna", "cont": "Asia", "outflow": "Ganges River", "fame": 0.68, "cities": ["New Delhi", "Agra"], "neNames": ["Yamuna"], "fact": "The Yamuna flows past Delhi and the Taj Mahal in Agra before joining the Ganges at Prayagraj." },
+    { "name": "Brahmaputra", "cont": "Asia", "outflow": "Bay of Bengal", "fame": 0.66, "cities": ["Guwahati", "Dhaka"], "neNames": ["Brahmaputra"], "fact": "Sweeping out of Tibet through Assam (Guwahati) into Bangladesh, the Brahmaputra forms the world's largest delta with the Ganges." },
+    { "name": "Indus", "cont": "Asia", "outflow": "Arabian Sea", "fame": 0.80, "cities": ["Leh", "Sukkur", "Karachi"], "neNames": ["Indus"], "fact": "Flowing from Tibet through Ladakh and the length of Pakistan, the Indus gave India its name." },
+    { "name": "Godavari", "cont": "Asia", "outflow": "Bay of Bengal", "fame": 0.48, "cities": ["Nashik", "Rajahmundry"], "neNames": ["Godävari", "Godavari"], "fact": "Often called the 'Ganges of the South', the Godavari is India's second-longest river." },
+    { "name": "Krishna", "cont": "Asia", "outflow": "Bay of Bengal", "fame": 0.46, "cities": ["Vijayawada", "Sangli"], "neNames": ["Krishna"], "fact": "Rising in the Western Ghats, the Krishna crosses the Deccan Plateau to Vijayawada and the Bay of Bengal." },
+    { "name": "Narmada", "cont": "Asia", "outflow": "Arabian Sea", "fame": 0.48, "cities": ["Jabalpur", "Bharuch"], "neNames": ["Narmada"], "fact": "Unlike most Deccan rivers, the Narmada flows west through a rift valley into the Arabian Sea." },
+    { "name": "Tigris", "cont": "Asia", "outflow": "Persian Gulf", "fame": 0.86, "cities": ["Diyarbakır", "Mosul", "Baghdad"], "neNames": ["Tigris", "Dicle"], "fact": "Rising in eastern Turkey, the Tigris flows through Mosul and Baghdad before uniting with the Euphrates." },
+    { "name": "Euphrates", "cont": "Asia", "outflow": "Persian Gulf", "fame": 0.86, "cities": ["Şanlıurfa", "Raqqa", "Basra"], "neNames": ["Euphrates", "Firat", "Al Furat"], "fact": "Western Asia's longest river flows from Turkey across Syria and Iraq to join the Tigris." },
+    { "name": "Jordan River", "cont": "Asia", "outflow": "Dead Sea", "fame": 0.82, "cities": ["Tiberias", "Jericho"], "neNames": ["Jordan"], "fact": "Winding down the Rift Valley from the Sea of Galilee, the Jordan terminates in the Dead Sea." },
+    { "name": "Han River", "cont": "Asia", "outflow": "Yellow Sea", "fame": 0.72, "cities": ["Seoul"], "neNames": ["Han"], "fact": "The wide Han River bisects Seoul from east to west before emptying into the Yellow Sea." },
+    { "name": "Nakdong", "cont": "Asia", "outflow": "Korea Strait", "fame": 0.48, "cities": ["Busan", "Daegu"], "neNames": ["Nakdong"], "fact": "South Korea's longest river runs south past Daegu to reach the sea beside Busan." },
+    { "name": "Nile", "cont": "Africa", "outflow": "Mediterranean Sea", "fame": 0.98, "cities": ["Jinja", "Kampala", "Khartoum", "Cairo"], "neNames": ["Nile", "White Nile"], "fact": "The White Nile exits Lake Victoria in Uganda and runs north all the way to the Mediterranean." },
+    { "name": "Congo", "cont": "Africa", "outflow": "Atlantic Ocean", "fame": 0.90, "cities": ["Kinshasa", "Brazzaville", "Kisangani"], "neNames": ["Congo"], "fact": "Crossing the Equator twice, the Congo is Earth's deepest river and Africa's largest by water volume." },
+    { "name": "Niger", "cont": "Africa", "outflow": "Gulf of Guinea", "fame": 0.78, "cities": ["Onitsha", "Lokoja", "Niamey", "Bamako"], "neNames": ["Niger"], "fact": "West Africa's principal river curves across the Sahel and empties through Nigeria's Niger Delta." },
+    { "name": "Zambezi", "cont": "Africa", "outflow": "Indian Ocean", "fame": 0.82, "cities": ["Livingstone", "Tete"], "neNames": ["Zambezi"], "fact": "Southern Africa's largest eastward-flowing river plunges over Victoria Falls on its way to Mozambique." },
+    { "name": "Volta", "cont": "Africa", "outflow": "Gulf of Guinea", "fame": 0.58, "cities": ["Tamale", "Akosombo"], "neNames": ["Volta", "Black Volta"], "fact": "Dammed at Akosombo to create vast Lake Volta, the Volta drains most of Ghana." },
+    { "name": "Senegal River", "cont": "Africa", "outflow": "Atlantic Ocean", "fame": 0.54, "cities": ["Saint-Louis", "Matam"], "neNames": ["Senegal", "Sénégal"], "fact": "The Senegal River forms the entire international border between Senegal and Mauritania." },
+    { "name": "Limpopo", "cont": "Africa", "outflow": "Indian Ocean", "fame": 0.56, "cities": ["Polokwane", "Gaborone"], "neNames": ["Limpopo"], "fact": "The Limpopo traces South Africa's northern borders with Botswana and Zimbabwe toward the Indian Ocean." },
+    { "name": "Orange River", "cont": "Africa", "outflow": "Atlantic Ocean", "fame": 0.58, "cities": ["Upington", "Kimberley"], "neNames": ["Orange"], "fact": "Rising in Lesotho's highlands, the Orange River runs west across South Africa and along Namibia's southern border." },
+    { "name": "Mississippi", "cont": "North America", "outflow": "Gulf of Mexico", "fame": 0.96, "cities": ["Minneapolis", "St. Louis", "Memphis", "Baton Rouge", "New Orleans"], "neNames": ["Mississippi"], "fact": "North America's signature river runs from Minnesota past St. Louis and Memphis to New Orleans." },
+    { "name": "Missouri", "cont": "North America", "outflow": "Mississippi River", "fame": 0.80, "cities": ["Omaha", "Kansas City", "Bismarck", "Pierre"], "neNames": ["Missouri"], "fact": "North America's longest river flows from Montana across the Great Plains past Omaha and Kansas City." },
+    { "name": "Ohio River", "cont": "North America", "outflow": "Mississippi River", "fame": 0.74, "cities": ["Pittsburgh", "Cincinnati", "Louisville"], "neNames": ["Ohio"], "fact": "Formed at Pittsburgh, the Ohio River runs southwest past Cincinnati and Louisville to the Mississippi." },
+    { "name": "Hudson", "cont": "North America", "outflow": "Atlantic Ocean", "fame": 0.86, "cities": ["Albany", "New York"], "neNames": ["Hudson"], "fact": "Running south from the Adirondacks past Albany, the Hudson frames Manhattan's western shore." },
+    { "name": "Potomac", "cont": "North America", "outflow": "Chesapeake Bay", "fame": 0.82, "cities": ["Washington", "Alexandria"], "neNames": ["Potomac"], "fact": "The Potomac forms the Maryland–Virginia boundary and flows directly past Washington, D.C." },
+    { "name": "Tennessee River", "cont": "North America", "outflow": "Ohio River", "fame": 0.62, "cities": ["Knoxville", "Chattanooga", "Huntsville"], "neNames": ["Tennessee"], "fact": "The largest tributary of the Ohio River loops south through Chattanooga and northern Alabama." },
+    { "name": "Arkansas River", "cont": "North America", "outflow": "Mississippi River", "fame": 0.62, "cities": ["Wichita", "Tulsa", "Little Rock"], "neNames": ["Arkansas"], "fact": "Rising in the Colorado Rockies, the Arkansas flows east across Kansas, Tulsa, and Little Rock." },
+    { "name": "Colorado River", "cont": "North America", "outflow": "Gulf of California", "fame": 0.84, "cities": ["Yuma", "Grand Junction", "Mexicali"], "neNames": ["Colorado"], "fact": "Carving the Grand Canyon, the Colorado River drains the American Southwest toward Baja California." },
+    { "name": "Rio Grande", "cont": "North America", "outflow": "Gulf of Mexico", "fame": 0.84, "cities": ["Albuquerque", "El Paso", "Ciudad Juárez", "Laredo", "Nuevo Laredo", "Matamoros"], "neNames": ["Rio Grande"], "fact": "Known in Mexico as the Río Bravo, the Rio Grande forms the entire Texas–Mexico international border." },
+    { "name": "St. Lawrence", "cont": "North America", "outflow": "Gulf of St. Lawrence", "fame": 0.80, "cities": ["Montréal", "Québec City", "Kingston"], "neNames": ["St. Lawrence", "Saint Lawrence"], "fact": "Connecting the Great Lakes to the Atlantic, the St. Lawrence flows past Montréal and Québec City." },
+    { "name": "Columbia River", "cont": "North America", "outflow": "Pacific Ocean", "fame": 0.68, "cities": ["Portland", "Kennewick", "Vancouver"], "neNames": ["Columbia"], "fact": "The largest river in the Pacific Northwest runs along the Washington–Oregon border past Portland." },
+    { "name": "Snake River", "cont": "North America", "outflow": "Columbia River", "fame": 0.56, "cities": ["Idaho Falls", "Twin Falls", "Boise"], "neNames": ["Snake"], "fact": "Curving across southern Idaho and carving Hells Canyon, the Snake is the Columbia's largest tributary." },
+    { "name": "Fraser River", "cont": "North America", "outflow": "Pacific Ocean", "fame": 0.58, "cities": ["Vancouver", "Prince George", "Kamloops"], "neNames": ["Fraser"], "fact": "British Columbia's longest river carves Fraser Canyon before building the delta around Vancouver." },
+    { "name": "Saskatchewan River", "cont": "North America", "outflow": "Lake Winnipeg", "fame": 0.54, "cities": ["Edmonton", "Saskatoon", "Calgary"], "neNames": ["Saskatchewan", "North Saskatchewan", "South Saskatchewan"], "fact": "Fed by Rocky Mountain glaciers, its North and South branches cross Edmonton, Calgary, and Saskatoon." },
+    { "name": "Mackenzie River", "cont": "North America", "outflow": "Beaufort Sea", "fame": 0.60, "cities": ["Inuvik", "Fort Simpson"], "neNames": ["Mackenzie"], "fact": "Canada's longest river flows northwest out of Great Slave Lake to the Arctic Ocean." },
+    { "name": "Yukon River", "cont": "North America", "outflow": "Bering Sea", "fame": 0.66, "cities": ["Whitehorse", "Dawson"], "neNames": ["Yukon"], "fact": "Famous from the Klondike Gold Rush, the Yukon flows past Whitehorse across Alaska to the Bering Sea." },
+    { "name": "Amazon", "cont": "South America", "outflow": "Atlantic Ocean", "fame": 0.98, "cities": ["Iquitos", "Manaus", "Santarém", "Macapá"], "neNames": ["Amazon", "Amazonas"], "fact": "Earth's largest river by water volume flows from Peru's Andes past Iquitos and Manaus to the Atlantic." },
+    { "name": "Paraná", "cont": "South America", "outflow": "Río de la Plata", "fame": 0.76, "cities": ["Posadas", "Corrientes", "Resistencia", "Paraná", "Santa Fe", "Rosario"], "neNames": ["Paraná", "Parana"], "fact": "South America's second-longest river runs from southern Brazil past Paraguay and Rosario to the Río de la Plata." },
+    { "name": "São Francisco", "cont": "South America", "outflow": "Atlantic Ocean", "fame": 0.56, "cities": ["Petrolina", "Juazeiro", "Aracaju"], "neNames": ["São  Francisco", "São Francisco"], "fact": "Called the 'River of National Integration', the São Francisco runs north across Brazil's dry Sertão." },
+    { "name": "Uruguay River", "cont": "South America", "outflow": "Río de la Plata", "fame": 0.62, "cities": ["Salto", "Paysandú", "Concordia"], "neNames": ["Uruguay"], "fact": "Forming the border between Argentina and Uruguay, it joins the Paraná at the Río de la Plata." },
+    { "name": "Orinoco", "cont": "South America", "outflow": "Atlantic Ocean", "fame": 0.72, "cities": ["Ciudad Bolívar", "Ciudad Guayana", "Puerto Carreño"], "neNames": ["Orinoco"], "fact": "One of South America's longest rivers arcs across Venezuela and eastern Colombia into the Atlantic." },
+    { "name": "Magdalena", "cont": "South America", "outflow": "Caribbean Sea", "fame": 0.56, "cities": ["Barranquilla", "Neiva", "Barrancabermeja"], "neNames": ["Magdalena"], "fact": "Colombia's principal river runs north between the Andean cordilleras to the Caribbean at Barranquilla." },
+    { "name": "Biobío", "cont": "South America", "outflow": "Pacific Ocean", "fame": 0.50, "cities": ["Concepción", "Los Ángeles"], "neNames": ["Bío-Bío", "Biobío"], "fact": "Chile's second-longest river reaches the Pacific Ocean right beside Concepción." },
+    { "name": "Murray River", "cont": "Oceania", "outflow": "Southern Ocean", "fame": 0.70, "cities": ["Albury", "Mildura", "Wodonga"], "neNames": ["Murray"], "fact": "Australia's longest river traces most of the New South Wales–Victoria border toward South Australia." },
+    { "name": "Darling River", "cont": "Oceania", "outflow": "Murray River", "fame": 0.58, "cities": ["Bourke", "Broken Hill", "Mildura"], "neNames": ["Darling"], "fact": "Winding across Outback New South Wales, the Darling joins the Murray at Wentworth near Mildura." },
+    { "name": "Waikato", "cont": "Oceania", "outflow": "Tasman Sea", "fame": 0.46, "cities": ["Hamilton", "Taupō"], "neNames": ["Waikato"], "fact": "New Zealand's longest river drains Lake Taupō north through Hamilton into the Tasman Sea." }
+  ],
+  "mountainAnchors": [
+    { "id": "mtn:andes", "name": "The Andes", "cont": "South America", "fame": 0.96, "countries": ["cl", "ar-3digit", "pe", "bo", "ec", "co"], "cities": ["Santiago", "Mendoza", "Quito", "La Paz", "Cusco", "Bogotá"], "ll": [-70.0, -22.0], "promptClue": "runs along the entire western edge of South America past Santiago, Mendoza, and Quito", "fact": "The Andes is the world's longest continental mountain range, stretching over 7,000 km along South America's west coast." },
+    { "id": "mtn:alps", "name": "The Alps", "cont": "Europe", "fame": 0.97, "countries": ["ch", "at", "it-3digit", "fr", "de", "si"], "cities": ["Innsbruck", "Grenoble", "Salzburg", "Bolzano", "Zurich"], "ll": [10.0, 46.7], "promptClue": "arcs across Switzerland, Austria, northern Italy, and southeastern France", "fact": "The Alps form Europe's highest and most famous mountain arc, topped by Mont Blanc (4,806 m)." },
+    { "id": "mtn:pyrenees", "name": "The Pyrenees", "cont": "Europe", "fame": 0.82, "countries": ["es-3digit", "fr", "ad"], "cities": ["Andorra la Vella", "Pamplona", "Pau", "Perpignan"], "ll": [1.0, 42.6], "promptClue": "forms the natural border between France and Spain, enclosing Andorra", "fact": "The Pyrenees stretch from the Bay of Biscay to the Mediterranean Sea between Spain and France." },
+    { "id": "mtn:apennines", "name": "The Apennines", "cont": "Europe", "fame": 0.74, "countries": ["it-3digit", "sm"], "cities": ["Bologna", "Florence", "Perugia", "L'Aquila"], "ll": [13.2, 42.5], "neNames": ["Appennino Ligure"], "promptClue": "forms the mountainous spine running down the length of the Italian Peninsula", "fact": "The Apennines run ~1,200 km down peninsular Italy from Liguria to Calabria." },
+    { "id": "mtn:carpathians", "name": "The Carpathians", "cont": "Europe", "fame": 0.78, "countries": ["ro", "sk", "pl", "ua"], "cities": ["Brașov", "Cluj-Napoca", "Košice", "Zakopane"], "ll": [24.5, 46.2], "neNames": ["Carpathian Mountains"], "promptClue": "curves in a giant horseshoe around Transylvania across Romania, Slovakia, Poland, and Ukraine", "fact": "The Carpathian arc surrounds the Pannonian Basin and gives Transylvania its highland fortress." },
+    { "id": "mtn:urals", "name": "The Ural Mountains", "cont": "Europe", "fame": 0.80, "countries": ["ru-3digit"], "cities": ["Yekaterinburg", "Chelyabinsk", "Perm", "Ufa"], "ll": [60.0, 58.0], "promptClue": "runs north-to-south through Russia as the classic divide between Europe and Asia", "fact": "Yekaterinburg sits right on the eastern flank of the Urals, marking the gateway to Siberia." },
+    { "id": "mtn:caucasus", "name": "The Caucasus Mountains", "cont": "Asia", "fame": 0.82, "countries": ["ge", "ru-3digit"], "cities": ["Tbilisi", "Sochi", "Vladikavkaz"], "ll": [43.5, 42.8], "promptClue": "rises between the Black Sea and the Caspian Sea across Georgia and southern Russia", "fact": "Home to Mount Elbrus (5,642 m), the Caucasus span the isthmus between the Black and Caspian seas." },
+    { "id": "mtn:himalayas", "name": "The Himalayas", "cont": "Asia", "fame": 0.98, "countries": ["np", "bt", "in", "cn"], "cities": ["Kathmandu", "Thimphu", "Pokhara", "Dehradun"], "ll": [85.3, 28.0], "promptClue": "towers over Nepal, Bhutan, and northern India with Earth's highest peaks", "fact": "Formed by the Indian plate colliding with Eurasia, the Himalayas contain Mount Everest and Kanchenjunga." },
+    { "id": "mtn:rockies", "name": "The Rocky Mountains", "cont": "North America", "fame": 0.95, "countries": ["us", "ca"], "cities": ["Denver", "Calgary", "Salt Lake City", "Colorado Springs"], "ll": [-109.0, 44.0], "promptClue": "stretches from western Canada down through Montana and Colorado", "fact": "Denver and Calgary sit right on the eastern foothills of the Rocky Mountains." },
+    { "id": "mtn:appalachians", "name": "The Appalachian Mountains", "cont": "North America", "fame": 0.82, "countries": ["us", "ca"], "cities": ["Pittsburgh", "Knoxville", "Asheville", "Charleston"], "ll": [-81.0, 37.5], "promptClue": "runs along eastern North America from Alabama up into Atlantic Canada", "fact": "Ancient and forested, the Appalachians include the Blue Ridge and Great Smoky Mountains." },
+    { "id": "mtn:sierra-madre", "name": "Sierra Madre", "cont": "North America", "fame": 0.70, "countries": ["mx-3digit"], "cities": ["Monterrey", "Durango", "Oaxaca", "Chihuahua"], "ll": [-105.0, 24.0], "neNames": ["Sierra Madre Occidental", "Sierra Madre Oriental"], "promptClue": "flanks Mexico's central plateau in twin Occidental and Oriental mountain chains", "fact": "Monterrey is dramatically framed by the Sierra Madre Oriental's Cerro de la Silla." },
+    { "id": "mtn:sierra-nevada-us", "name": "Sierra Nevada", "cont": "North America", "fame": 0.76, "countries": ["us"], "cities": ["Reno", "Fresno", "Sacramento"], "ll": [-119.5, 37.5], "neNames": ["Sierra Nevada"], "promptClue": "rises along eastern California holding Yosemite, Lake Tahoe, and Mount Whitney", "fact": "The Sierra Nevada creates a dramatic rain shadow that feeds the Mojave and Great Basin deserts." },
+    { "id": "mtn:alaska-range", "name": "Alaska Range", "cont": "North America", "fame": 0.68, "countries": ["us"], "cities": ["Anchorage", "Fairbanks"], "ll": [-151.0, 63.0], "neNames": ["Alaska Range"], "promptClue": "arcs across south-central Alaska and holds Denali, North America's tallest peak", "fact": "Denali (6,190 m) dominates the Alaska Range roughly halfway between Anchorage and Fairbanks." },
+    { "id": "mtn:coast-mountains", "name": "Coast Mountains", "cont": "North America", "fame": 0.56, "countries": ["ca"], "cities": ["Vancouver", "Whistler", "Prince Rupert"], "ll": [-126.5, 53.0], "neNames": ["Coast Mountains"], "promptClue": "lines British Columbia's fjord-cut Pacific coast north of Vancouver", "fact": "Running 1,600 km along western Canada into the Yukon, the Coast Mountains hold Whistler and Mount Waddington." },
+    { "id": "mtn:drakensberg", "name": "The Drakensberg", "cont": "Africa", "fame": 0.62, "countries": ["za", "ls"], "cities": ["Maseru", "Pietermaritzburg", "Bloemfontein"], "ll": [29.1, -29.4], "promptClue": "forms Southern Africa's highest escarpment encircling Lesotho and western KwaZulu-Natal", "fact": "Known in Zulu as uKhahlamba, the Drakensberg tops 3,400 m along the Lesotho–South Africa border." },
+    { "id": "mtn:atlas", "name": "The Atlas Mountains", "cont": "Africa", "fame": 0.82, "countries": ["tn"], "cities": ["Tunis"], "ll": [4.0, 35.5], "promptClue": "stretches across northwest Africa from Morocco through Algeria into Tunisia", "fact": "The Atlas chain separates the Mediterranean coast from the Sahara Desert." },
+    { "id": "mtn:ethiopian-highlands", "name": "Ethiopian Highlands", "cont": "Africa", "fame": 0.68, "countries": [], "cities": ["Addis Ababa", "Gondar"], "ll": [38.5, 10.0], "neNames": ["Ethiopian Highlands"], "promptClue": "forms the towering volcanic 'Roof of Africa' where the Blue Nile rises near Addis Ababa", "fact": "Also called the Abyssinian Plateau, it contains most of Africa's land above 2,000 m." },
+    { "id": "mtn:southern-alps", "name": "The Southern Alps", "cont": "Oceania", "fame": 0.72, "countries": ["nz"], "cities": ["Christchurch", "Queenstown", "Dunedin"], "ll": [170.2, -43.6], "neNames": ["Southern Alps/Kā Tiritiri o te Moana"], "promptClue": "forms the glaciated backbone of New Zealand's South Island", "fact": "Mount Cook (Aoraki, 3,724 m) is the highest peak of New Zealand's Southern Alps." },
+    { "id": "mtn:great-dividing", "name": "Great Dividing Range", "cont": "Oceania", "fame": 0.68, "countries": ["au"], "cities": ["Canberra", "Sydney", "Brisbane", "Melbourne"], "ll": [149.0, -33.0], "promptClue": "runs down Australia's entire east coast from Queensland to Victoria", "fact": "Australia's most substantial mountain chain includes the Blue Mountains and the Snowy Mountains." },
+    { "id": "mtn:tian-shan", "name": "Tian Shan", "cont": "Asia", "fame": 0.56, "countries": ["kg", "kz", "cn"], "cities": ["Bishkek", "Almaty", "Ürümqi"], "ll": [77.0, 42.3], "promptClue": "rises above Bishkek, Almaty, and western China's Xinjiang basin", "fact": "Meaning 'Celestial Mountains', the Tian Shan cradles Lake Issyk-Kul in Kyrgyzstan." },
+    { "id": "mtn:karakoram", "name": "Karakoram", "cont": "Asia", "fame": 0.74, "countries": ["in", "cn"], "cities": ["Skardu", "Gilgit"], "ll": [76.5, 35.9], "neNames": ["Karakoram"], "promptClue": "spans northern Pakistan, Ladakh, and Xinjiang and holds K2, Earth's second-highest peak", "fact": "The Karakoram packs four 8,000-meter peaks and some of Earth's longest non-polar glaciers." },
+    { "id": "mtn:hindu-kush", "name": "Hindu Kush", "cont": "Asia", "fame": 0.70, "countries": [], "cities": ["Kabul", "Peshawar"], "ll": [71.0, 35.5], "neNames": ["Hindu Kush"], "promptClue": "stretches across Afghanistan into northern Pakistan west of the Karakoram", "fact": "The Khyber Pass threads through the southern edge of the Hindu Kush between Afghanistan and Pakistan." },
+    { "id": "mtn:pamirs", "name": "Pamir Mountains", "cont": "Asia", "fame": 0.54, "countries": ["kg", "cn"], "cities": ["Osh", "Kashgar"], "ll": [73.0, 38.5], "neNames": ["Pamir mountains"], "promptClue": "forms the high Central Asian 'Roof of the World' knot centered in Tajikistan", "fact": "The Pamir Highway crosses passes above 4,600 m linking Osh in Kyrgyzstan to Dushanbe." },
+    { "id": "mtn:zagros", "name": "Zagros Mountains", "cont": "Asia", "fame": 0.60, "countries": ["tr-3digit"], "cities": ["Shiraz", "Kermanshah"], "ll": [48.5, 33.0], "neNames": ["Zagros Mountains"], "promptClue": "runs down western Iran from the Turkish-Iraqi borderland to the Strait of Hormuz", "fact": "Stretching 1,600 km, the Zagros separate Mesopotamia from the Iranian Plateau." },
+    { "id": "mtn:western-ghats", "name": "Western Ghats", "cont": "Asia", "fame": 0.62, "countries": ["in"], "cities": ["Pune", "Kochi", "Coimbatore", "Mangalore"], "ll": [75.3, 14.0], "neNames": ["Western Ghats"], "promptClue": "parallels India's Arabian Sea coast from Maharashtra down to Kerala, catching the monsoon", "fact": "A UNESCO biodiversity hotspot, the Western Ghats feed the Godavari, Krishna, and Kaveri rivers." },
+    { "id": "mtn:altai", "name": "Altai Mountains", "cont": "Asia", "fame": 0.48, "countries": ["mn", "ru-3digit", "kz", "cn"], "cities": ["Barnaul", "Oskemen"], "ll": [88.5, 49.0], "promptClue": "meets at the four-way frontier of Russia, Mongolia, Kazakhstan, and China", "fact": "The Altai is the source of both the Ob and Irtysh river systems." },
+    { "id": "mtn:pindus", "name": "Pindus Mountains", "cont": "Europe", "fame": 0.44, "countries": ["gr-3digit", "al"], "cities": ["Ioannina", "Trikala"], "ll": [21.3, 39.7], "promptClue": "forms the rugged northern spine of mainland Greece separating Epirus from Thessaly", "fact": "Often called the 'spine of Greece', the Pindus range towers above Ioannina." },
+    { "id": "mtn:balkan-mtns", "name": "Balkan Mountains", "cont": "Europe", "fame": 0.62, "countries": ["bg", "rs"], "cities": ["Sofia", "Veliko Tarnovo", "Burgas"], "ll": [25.0, 42.8], "neNames": ["Balkan Mountains"], "promptClue": "runs west-to-east across central Bulgaria and gave the entire southeastern European peninsula its name", "fact": "Known locally as Stara Planina ('Old Mountain'), it stretches from the Serbian border to the Black Sea." },
+    { "id": "mtn:dinaric", "name": "Dinaric Alps", "cont": "Europe", "fame": 0.56, "countries": ["hr", "ba", "me", "al", "si"], "cities": ["Sarajevo", "Mostar", "Podgorica", "Split"], "ll": [17.8, 43.5], "promptClue": "runs parallel to the Adriatic coast through Croatia, Bosnia, Montenegro, and Albania", "fact": "Karst limestone peaks of the Dinaric Alps plunge straight down to the Dalmatian coast." },
+    { "id": "mtn:cantabrian", "name": "Cantabrian Mountains", "cont": "Europe", "fame": 0.52, "countries": ["es-3digit"], "cities": ["Oviedo", "Santander", "León"], "ll": [-5.0, 43.1], "neNames": ["Cantabrian Mountains"], "promptClue": "lines Spain's lush green northern Atlantic coast behind Santander and Oviedo", "fact": "Containing the Picos de Europa, the Cantabrian range traps Atlantic rain to create 'Green Spain'." },
+    { "id": "mtn:dolomites", "name": "The Dolomites", "cont": "Europe", "fame": 0.72, "countries": ["it-3digit"], "cities": ["Bolzano", "Belluno", "Trento"], "ll": [11.85, 46.5], "promptClue": "is the pale jagged limestone Alpine section in northeastern Italy near Bolzano and Cortina", "fact": "Named for dolomite rock, these dramatic spires glow pink at sunset in South Tyrol and Veneto." },
+    { "id": "mtn:tatras", "name": "Tatra Mountains", "cont": "Europe", "fame": 0.58, "countries": ["sk", "pl"], "cities": ["Zakopane", "Poprad"], "ll": [20.1, 49.17], "promptClue": "is the highest alpine section of the Carpathians straddling the Poland–Slovakia border", "fact": "Compact but jagged, the High Tatras top out at Gerlachovský štít (2,655 m) in Slovakia." },
+    { "id": "mtn:black-forest", "name": "Black Forest", "cont": "Europe", "fame": 0.74, "countries": ["de"], "cities": ["Freiburg", "Karlsruhe", "Stuttgart"], "ll": [8.2, 48.3], "promptClue": "is the dark pine-clad mountain range in southwestern Germany where the Danube rises", "fact": "Called the Schwarzwald in German, it overlooks the Upper Rhine Valley across from France's Vosges." },
+    { "id": "mtn:scandinavian", "name": "Scandinavian Mountains", "cont": "Europe", "fame": 0.68, "countries": ["no", "se"], "cities": ["Trondheim", "Bergen", "Tromsø", "Östersund"], "ll": [13.0, 64.0], "promptClue": "forms the fjord-carved spine along the border of Norway and Sweden", "fact": "Also called the Scandes, these mountains give Norway its dramatic fjords and alpine plateaus." },
+    { "id": "mtn:pontic", "name": "Pontic Mountains", "cont": "Asia", "fame": 0.46, "countries": ["tr-3digit"], "cities": ["Trabzon", "Rize", "Samsun"], "ll": [39.5, 40.7], "neNames": ["Pontic Mountains"], "promptClue": "rises steeply along Turkey's misty Black Sea coast behind Trabzon and Rize", "fact": "Wet Black Sea winds make the Pontic slopes Turkey's tea-growing heartland." },
+    { "id": "mtn:taurus", "name": "Taurus Mountains", "cont": "Asia", "fame": 0.50, "countries": ["tr-3digit"], "cities": ["Antalya", "Adana", "Mersin", "Konya"], "ll": [33.0, 37.0], "promptClue": "separates Turkey's Mediterranean coast (Antalya) from the central Anatolian plateau", "fact": "The Taurus range curves across southern Turkey right behind Antalya and Adana." },
+    { "id": "mtn:japanese-alps", "name": "Japanese Alps", "cont": "Asia", "fame": 0.68, "countries": ["jp"], "cities": ["Nagano", "Matsumoto", "Toyama"], "ll": [137.7, 36.4], "promptClue": "cuts across central Honshu near Nagano and Matsumoto", "fact": "Divided into Northern, Central, and Southern Alps, these peaks exceed 3,000 m on Honshu." },
+    { "id": "mtn:serra-do-mar", "name": "Serra do Mar", "cont": "South America", "fame": 0.52, "countries": ["br"], "cities": ["São Paulo", "Curitiba", "Santos"], "ll": [-47.5, -24.5], "neNames": ["Serra do Mar"], "promptClue": "is the steep rainforest escarpment plunging from São Paulo and Curitiba down to Brazil's Atlantic coast", "fact": "Highways drop 800 m down the mist-shrouded Serra do Mar to reach Santos and Paranaguá." },
+    { "id": "mtn:guiana-highlands", "name": "Guiana Highlands", "cont": "South America", "fame": 0.54, "countries": ["br"], "cities": ["Boa Vista"], "ll": [-62.0, 5.0], "neNames": ["Guiana Highlands"], "promptClue": "is the ancient table-top tepui plateau spanning southern Venezuela, Guyana, and northern Brazil", "fact": "Mount Roraima and Angel Falls rise from the sheer sandstone cliffs of the Guiana Highlands." },
+    { "id": "mtn:cascade", "name": "Cascade Range", "cont": "North America", "fame": 0.66, "countries": ["us", "ca"], "cities": ["Seattle", "Portland", "Vancouver"], "ll": [-121.7, 45.4], "promptClue": "is the volcanic chain featuring Mount Rainier, Mount Hood, and Mount St. Helens", "fact": "Running from British Columbia to northern California, the Cascades tower east of Seattle and Portland." },
+    { "id": "mtn:fuji", "name": "Mount Fuji", "cont": "Asia", "fame": 0.98, "countries": ["jp"], "cities": ["Shizuoka", "Yokohama", "Tokyo"], "ll": [138.73, 35.36], "promptClue": "is Japan's iconic 3,776 m stratovolcano southwest of Tokyo", "fact": "Visible from Tokyo on clear winter days, Mount Fuji straddles Shizuoka and Yamanashi prefectures." },
+    { "id": "mtn:everest", "name": "Mount Everest", "cont": "Asia", "fame": 0.98, "countries": ["np", "cn"], "cities": ["Kathmandu"], "ll": [86.925, 27.988], "promptClue": "is Earth's highest mountain above sea level (8,849 m) on the Nepal–Tibet border", "fact": "Known as Sagarmatha in Nepali and Chomolungma in Tibetan, it towers over the Khumbu region." },
+    { "id": "mtn:kilimanjaro", "name": "Mount Kilimanjaro", "cont": "Africa", "fame": 0.96, "countries": ["ke"], "cities": ["Moshi", "Arusha"], "ll": [37.35, -3.07], "promptClue": "is Africa's tallest peak (5,895 m), a snow-capped freestanding volcano in northern Tanzania", "fact": "Kilimanjaro rises almost 5 km above the surrounding East African plains near the Kenya border." },
+    { "id": "mtn:kilimanjaro-kenya", "name": "Mount Kenya", "cont": "Africa", "fame": 0.66, "countries": ["ke"], "cities": ["Nairobi", "Nyeri"], "ll": [37.31, -0.15], "promptClue": "is Africa's second-highest peak, sitting right near the Equator north of Nairobi", "fact": "Rising to 5,199 m, Mount Kenya gave its East African country its name." },
+    { "id": "mtn:table-mountain", "name": "Table Mountain", "cont": "Africa", "fame": 0.84, "countries": ["za"], "cities": ["Cape Town"], "ll": [18.41, -33.96], "promptClue": "is the iconic flat-topped sandstone landmark towering directly over Cape Town", "fact": "Often draped in a 'tablecloth' of orographic cloud, Table Mountain frames South Africa's Mother City." },
+    { "id": "mtn:mont-blanc", "name": "Mont Blanc", "cont": "Europe", "fame": 0.90, "countries": ["fr", "it-3digit"], "cities": ["Chamonix", "Aosta"], "ll": [6.865, 45.832], "promptClue": "is Western Europe's highest peak (4,806 m), rising between France and Italy near Chamonix", "fact": "Called Monte Bianco in Italian, it is linked underneath by the 11.6 km Mont Blanc Tunnel." },
+    { "id": "mtn:matterhorn", "name": "Matterhorn", "cont": "Europe", "fame": 0.86, "countries": ["ch", "it-3digit"], "cities": ["Zermatt"], "ll": [7.658, 45.976], "promptClue": "is the razor-sharp pyramidal peak straddling Switzerland and Italy above Zermatt", "fact": "Standing 4,478 m high, the Matterhorn's four-faced silhouette is one of the Alps' most recognizable peaks." },
+    { "id": "mtn:etna", "name": "Mount Etna", "cont": "Europe", "fame": 0.88, "countries": ["it-3digit"], "cities": ["Catania", "Messina"], "ll": [14.99, 37.75], "promptClue": "is Europe's tallest and most active stratovolcano, looming above Catania on eastern Sicily", "fact": "Rising over 3,350 m above Sicily's Ionian coast, Etna erupts frequently and fertilizes local vineyards." },
+    { "id": "mtn:vesuvius", "name": "Mount Vesuvius", "cont": "Europe", "fame": 0.90, "countries": ["it-3digit"], "cities": ["Naples"], "ll": [14.43, 40.82], "promptClue": "overlooks the Bay of Naples and famously buried Pompeii and Herculaneum in 79 AD", "fact": "Vesuvius is the only volcano on mainland Europe to have erupted within the past century." },
+    { "id": "mtn:olympus", "name": "Mount Olympus", "cont": "Europe", "fame": 0.86, "countries": ["gr-3digit"], "cities": ["Thessaloniki", "Larissa"], "ll": [22.35, 40.08], "promptClue": "is Greece's highest mountain (2,917 m), rising near the Aegean coast southwest of Thessaloniki", "fact": "Famed in Greek mythology as the throne of the gods, Olympus rises almost straight from the sea." },
+    { "id": "mtn:aconcagua", "name": "Aconcagua", "cont": "South America", "fame": 0.72, "countries": ["ar-3digit", "cl"], "cities": ["Mendoza", "Santiago"], "ll": [-70.01, -32.65], "promptClue": "is the highest mountain in the Americas (6,961 m), rising just west of Mendoza", "fact": "Located in Argentina's Mendoza Province near the Chilean border, Aconcagua is the highest peak outside Asia." },
+    { "id": "mtn:cotopaxi", "name": "Cotopaxi", "cont": "South America", "fame": 0.62, "countries": ["ec"], "cities": ["Quito", "Latacunga"], "ll": [-78.44, -0.68], "promptClue": "is the symmetrical snow-capped Andean volcano towering just south of Quito in Ecuador", "fact": "At 5,897 m, Cotopaxi is one of Earth's highest active volcanoes." },
+    { "id": "mtn:popocatepetl", "name": "Popocatépetl", "cont": "North America", "fame": 0.66, "countries": ["mx-3digit"], "cities": ["Puebla", "Mexico City", "Cuernavaca"], "ll": [-98.62, 19.02], "promptClue": "is the steaming 5,426 m volcano standing directly between Mexico City and Puebla", "fact": "Its Nahuatl name means 'Smoking Mountain', and it regularly sends ash plumes toward Puebla." },
+    { "id": "mtn:kinabalu", "name": "Mount Kinabalu", "cont": "Asia", "fame": 0.62, "countries": ["my"], "cities": ["Kota Kinabalu"], "ll": [116.56, 6.07], "promptClue": "is the 4,095 m granite peak dominating Sabah on the northern tip of Malaysian Borneo", "fact": "Mount Kinabalu is the highest peak on Borneo and one of Southeast Asia's tallest mountains." },
+    { "id": "mtn:yushan", "name": "Yushan (Jade Mountain)", "cont": "Asia", "fame": 0.50, "countries": ["tw"], "cities": ["Chiayi", "Taichung"], "ll": [120.96, 23.47], "promptClue": "is Taiwan's highest peak (3,952 m) — taller than Mount Fuji — in the island's central spine", "fact": "Yushan makes Taiwan one of the world's highest islands by peak elevation." },
+    { "id": "mtn:hallasan", "name": "Hallasan", "cont": "Asia", "fame": 0.52, "countries": ["kr"], "cities": ["Jeju City"], "ll": [126.53, 33.36], "promptClue": "is South Korea's highest mountain (1,947 m), a shield volcano forming the center of Jeju Island", "fact": "Hallasan is topped by Baengnokdam crater lake and dominates the entire skyline of Jeju." }
+  ],
+  "lakeAndStraitFacts": [
+    { "id": "geo:victoria", "kind": "lake", "name": "Lake Victoria", "neNames": ["Nyanza"], "cont": "Africa", "fame": 0.94, "slug": "ke", "ll": [33.0, -1.0], "prompt": "Which vast lake borders Uganda (Kampala), Kenya (Kisumu), and Tanzania as Africa's largest lake?", "decoys": ["Lake Tanganyika", "Lake Malawi", "Lake Turkana", "Lake Albert"], "fact": "Lake Victoria is Africa's largest lake by area and the chief reservoir of the White Nile." },
+    { "id": "geo:superior", "kind": "lake", "name": "Lake Superior", "neNames": ["Superior"], "cont": "North America", "fame": 0.94, "slug": "ca", "ll": [-87.5, 47.7], "prompt": "Which of the North American Great Lakes is the largest freshwater lake in the world by surface area?", "decoys": ["Lake Huron", "Lake Michigan", "Lake Ontario", "Lake Erie"], "fact": "Bordered by Ontario, Minnesota, Wisconsin, and Michigan, Lake Superior covers 82,100 km²." },
+    { "id": "geo:dead-sea", "kind": "lake", "name": "Dead Sea", "neNames": ["Dead Sea"], "cont": "Asia", "fame": 0.94, "slug": "jo", "ll": [35.5, 31.5], "prompt": "Bordered by Jordan and Israel, which hypersaline lake has Earth's lowest land elevation on its shores?", "decoys": ["Sea of Galilee", "Lake Van", "Caspian Sea", "Aral Sea"], "fact": "Sitting over 430 m below sea level, the Dead Sea is nearly ten times saltier than the ocean." },
+    { "id": "geo:baikal", "kind": "lake", "name": "Lake Baikal", "neNames": ["Baikal"], "cont": "Asia", "fame": 0.92, "slug": "ru-3digit", "ll": [108.0, 53.5], "prompt": "Irkutsk and Buryatia sit beside which crescent-shaped Siberian lake — the deepest on Earth?", "decoys": ["Lake Balkhash", "Lake Ladoga", "Issyk-Kul", "Lake Onega"], "fact": "Lake Baikal plunges 1,642 m deep and holds roughly 20% of Earth's unfrozen surface freshwater." },
+    { "id": "geo:loch-ness", "kind": "lake", "name": "Loch Ness", "cont": "Europe", "fame": 0.92, "slug": "gb", "ll": [-4.45, 57.3], "prompt": "Southwest of Inverness in the Scottish Highlands lies Britain's largest freshwater lake by volume — what is it called?", "decoys": ["Loch Lomond", "Lough Neagh", "Windermere", "Loch Tay"], "fact": "Running 37 km along the Great Glen fault, Loch Ness holds more water than all lakes in England and Wales combined." },
+    { "id": "geo:titicaca", "kind": "lake", "name": "Lake Titicaca", "neNames": ["Titicaca"], "cont": "South America", "fame": 0.90, "slug": "pe", "ll": [-69.3, -15.8], "prompt": "Which high-altitude Andean lake straddles the border between Peru (Puno) and Bolivia?", "decoys": ["Lake Maracaibo", "Lake Poopó", "Lake Nahuel Huapi", "Lake Llanquihue"], "fact": "At 3,812 m elevation, Lake Titicaca is the highest navigable large lake in the world." },
+    { "id": "geo:michigan", "kind": "lake", "name": "Lake Michigan", "neNames": ["Michigan"], "cont": "North America", "fame": 0.88, "slug": "us", "ll": [-87.0, 43.8], "prompt": "Chicago and Milwaukee sit on the western shore of the only North American Great Lake wholly inside the United States — which one?", "decoys": ["Lake Superior", "Lake Huron", "Lake Erie", "Lake Ontario"], "fact": "Lake Michigan connects to Lake Huron at the Straits of Mackinac, making them hydrologically one lake." },
+    { "id": "geo:great-salt-lake", "kind": "lake", "name": "Great Salt Lake", "neNames": ["Great Salt"], "cont": "North America", "fame": 0.82, "slug": "us", "ll": [-112.5, 41.15], "prompt": "What is the largest saltwater lake in the Western Hemisphere, sitting directly northwest of Utah's capital?", "decoys": ["Lake Tahoe", "Lake Mead", "Salton Sea", "Lake Powell"], "fact": "A remnant of prehistoric Lake Bonneville, the Great Salt Lake has no outlet to the sea." },
+    { "id": "geo:huron", "kind": "lake", "name": "Lake Huron", "neNames": ["Huron"], "cont": "North America", "fame": 0.80, "slug": "ca", "ll": [-82.5, 44.8], "prompt": "Containing Georgian Bay and Manitoulin Island (the world's largest lake island), which is the second-largest Great Lake?", "decoys": ["Lake Superior", "Lake Michigan", "Lake Erie", "Lake Ontario"], "fact": "Lake Huron straddles Ontario and Michigan and has the longest shoreline of all the Great Lakes." },
+    { "id": "geo:ontario", "kind": "lake", "name": "Lake Ontario", "neNames": ["Ontario"], "cont": "North America", "fame": 0.80, "slug": "ca", "ll": [-77.8, 43.65], "prompt": "Toronto and Kingston sit on the easternmost and smallest by area of the five Great Lakes — which lake is it?", "decoys": ["Lake Erie", "Lake Huron", "Lake Michigan", "Lake Champlain"], "fact": "Draining into the St. Lawrence River, Lake Ontario receives the Niagara River from Lake Erie." },
+    { "id": "geo:erie", "kind": "lake", "name": "Lake Erie", "neNames": ["Erie"], "cont": "North America", "fame": 0.78, "slug": "us", "ll": [-81.2, 42.2], "prompt": "Cleveland, Toledo, and Buffalo line which shallowest of the five North American Great Lakes?", "decoys": ["Lake Ontario", "Lake Huron", "Lake Michigan", "Lake Superior"], "fact": "Lake Erie drops into Lake Ontario over Niagara Falls." },
+    { "id": "geo:tanganyika", "kind": "lake", "name": "Lake Tanganyika", "neNames": ["Tanganyika"], "cont": "Africa", "fame": 0.68, "slug": null, "ll": [29.6, -6.2], "prompt": "Stretching 670 km down the East African Rift, which is the world's longest and second-deepest freshwater lake?", "decoys": ["Lake Victoria", "Lake Malawi", "Lake Turkana", "Lake Kivu"], "fact": "Shared by Tanzania, DR Congo, Burundi, and Zambia, Lake Tanganyika plunges 1,470 m deep." },
+    { "id": "geo:tahoe", "kind": "lake", "name": "Lake Tahoe", "neNames": ["Tahoe"], "cont": "North America", "fame": 0.78, "slug": "us", "ll": [-120.03, 39.09], "prompt": "Which deep cobalt alpine lake straddles the California–Nevada border in the Sierra Nevada?", "decoys": ["Crater Lake", "Mono Lake", "Great Salt Lake", "Lake Mead"], "fact": "At 501 m deep, Lake Tahoe is the second-deepest lake in the United States after Crater Lake." },
+    { "id": "geo:como", "kind": "lake", "name": "Lake Como", "cont": "Europe", "fame": 0.76, "slug": "it-3digit", "ll": [9.26, 46.0], "prompt": "Shaped like an inverted 'Y' in Lombardy north of Milan, which steep-sided glacial lake is famed for Bellagio?", "decoys": ["Lake Garda", "Lake Maggiore", "Lake Lugano", "Lake Iseo"], "fact": "Reaching 425 m deep, Lake Como is one of the deepest lakes in Europe." },
+    { "id": "geo:malawi", "kind": "lake", "name": "Lake Malawi", "neNames": ["Malawi"], "cont": "Africa", "fame": 0.74, "slug": null, "ll": [34.6, -12.1], "prompt": "Also called Lake Nyasa in Tanzania, which southernmost great rift lake holds more fish species than any other lake on Earth?", "decoys": ["Lake Tanganyika", "Lake Victoria", "Lake Turkana", "Lake Kariba"], "fact": "Lake Malawi runs 580 km north-to-south along the Mozambique–Malawi–Tanzania rift." },
+    { "id": "geo:geneva", "kind": "lake", "name": "Lake Geneva", "neNames": ["Geneva"], "cont": "Europe", "fame": 0.72, "slug": "ch", "ll": [6.5, 46.44], "prompt": "Shared by Switzerland (Lausanne) and France, which crescent-shaped alpine lake is also called Lac Léman?", "decoys": ["Lake Constance", "Lake Zurich", "Lake Lucerne", "Lake Como"], "fact": "The Rhône flows in at the eastern end of Lake Geneva and exits right through the city of Geneva." },
+    { "id": "geo:garda", "kind": "lake", "name": "Lake Garda", "cont": "Europe", "fame": 0.72, "slug": "it-3digit", "ll": [10.65, 45.65], "prompt": "Sitting between Brescia, Verona, and Trento, what is Italy's largest lake?", "decoys": ["Lake Como", "Lake Maggiore", "Lake Trasimeno", "Lake Iseo"], "fact": "Lake Garda stretches from the Alpine cliffs of Trentino down to the Po Valley." },
+    { "id": "geo:bled", "kind": "lake", "name": "Lake Bled", "cont": "Europe", "fame": 0.70, "slug": "si", "ll": [14.09, 46.36], "prompt": "Crowned by a tiny church island and cliffside castle in the Julian Alps, which glacial lake is Slovenia's signature landmark?", "decoys": ["Lake Bohinj", "Lake Balaton", "Lake Ohrid", "Lake Hallstatt"], "fact": "Located northwest of Ljubljana, Lake Bled sits at the edge of Triglav National Park." },
+    { "id": "geo:okeechobee", "kind": "lake", "name": "Lake Okeechobee", "neNames": ["Okeechobee"], "cont": "North America", "fame": 0.70, "slug": "us", "ll": [-80.8, 26.95], "prompt": "Which broad, shallow lake sits at the heart of southern Florida just north of the Everglades?", "decoys": ["Lake Pontchartrain", "Lake George", "Lake Kissimmee", "Lake Champlain"], "fact": "Often called Florida's Inland Sea, Lake Okeechobee is the largest freshwater lake in the state." },
+    { "id": "geo:constance", "kind": "lake", "name": "Lake Constance", "neNames": ["Constance"], "cont": "Europe", "fame": 0.68, "slug": "de", "ll": [9.4, 47.62], "prompt": "Known as the Bodensee in German, which Rhine-fed lake forms the tripoint of Germany, Austria, and Switzerland?", "decoys": ["Lake Geneva", "Lake Zurich", "Lake Garda", "Lake Neuchâtel"], "fact": "The Rhine enters Lake Constance from the Alps and leaves westward toward Basel." },
+    { "id": "geo:taupo", "kind": "lake", "name": "Lake Taupō", "neNames": ["Taupo"], "cont": "Oceania", "fame": 0.68, "slug": "nz", "ll": [175.9, -38.8], "prompt": "Filling a giant supervolcano caldera in the center of New Zealand's North Island, what is Oceania's largest freshwater lake?", "decoys": ["Lake Wakatipu", "Lake Te Anau", "Lake Rotorua", "Lake Eyre"], "fact": "Lake Taupō drains northward via the Waikato River and was formed by one of Earth's largest volcanic eruptions." },
+    { "id": "geo:winnipeg", "kind": "lake", "name": "Lake Winnipeg", "neNames": ["Winnipeg"], "cont": "North America", "fame": 0.66, "slug": "ca", "ll": [-97.3, 52.1], "prompt": "Receiving the Saskatchewan and Red Rivers in Manitoba, which vast lake is Canada's third-largest wholly Canadian lake?", "decoys": ["Great Bear Lake", "Great Slave Lake", "Lake Athabasca", "Lake Manitoba"], "fact": "Lake Winnipeg stretches over 400 km north of Manitoba's capital and drains into Hudson Bay via the Nelson River." },
+    { "id": "geo:eyre", "kind": "lake", "name": "Lake Eyre", "neNames": ["Eyre North", "Eyre South"], "cont": "Oceania", "fame": 0.66, "slug": "au", "ll": [137.3, -28.4], "prompt": "Usually a blinding salt crust 15 m below sea level in South Australia, what is Australia's largest lake when flooded?", "decoys": ["Lake Torrens", "Lake Gairdner", "Lake Mackay", "Lake Taupō"], "fact": "Officially Kati Thanda–Lake Eyre, it is the lowest natural point on the Australian continent." },
+    { "id": "geo:chad", "kind": "lake", "name": "Lake Chad", "neNames": ["Chad"], "cont": "Africa", "fame": 0.66, "slug": "ng", "ll": [14.0, 13.1], "prompt": "Which shallow Sahelian lake — dramatically shrunk since the 1960s — meets at the borders of Nigeria, Niger, Cameroon, and Chad?", "decoys": ["Lake Turkana", "Lake Victoria", "Lake Tana", "Lake Volta"], "fact": "Lake Chad is a closed endorheic basin on the southern edge of the Sahara." },
+    { "id": "geo:maracaibo", "kind": "lake", "name": "Lake Maracaibo", "cont": "South America", "fame": 0.66, "slug": null, "ll": [-71.55, 9.8], "prompt": "Famed for the world's most frequent lightning storms (Catatumbo) and vast oil reserves, which huge brackish bay-lake lies in northwestern Venezuela?", "decoys": ["Lake Titicaca", "Lake Valencia", "Lake Nicaragua", "Lake Poopó"], "fact": "Connected to the Caribbean by a narrow strait, Lake Maracaibo is South America's largest lake by area." },
+    { "id": "geo:balaton", "kind": "lake", "name": "Lake Balaton", "neNames": ["Balaton"], "cont": "Europe", "fame": 0.64, "slug": "hu", "ll": [17.75, 46.85], "prompt": "Which long, shallow lake in western Hungary is Central Europe's largest freshwater lake?", "decoys": ["Lake Constance", "Lake Garda", "Lake Bled", "Lake Ohrid"], "fact": "Often called the 'Hungarian Sea', Lake Balaton stretches 77 km southwest of Budapest." },
+    { "id": "geo:nicaragua", "kind": "lake", "name": "Lake Nicaragua", "neNames": ["Nicaragua"], "cont": "North America", "fame": 0.64, "slug": null, "ll": [-85.35, 11.5], "prompt": "Home to twin-volcano Ometepe Island and freshwater bull sharks, what is Central America's largest lake?", "decoys": ["Lake Atitlán", "Lake Managua", "Lake Chapala", "Gatun Lake"], "fact": "Known locally as Cocibolca, Lake Nicaragua drains into the Caribbean via the San Juan River." },
+    { "id": "geo:mead", "kind": "lake", "name": "Lake Mead", "neNames": ["Mead"], "cont": "North America", "fame": 0.64, "slug": "us", "ll": [-114.4, 36.15], "prompt": "Impounded by Hoover Dam east of Las Vegas, what is the largest reservoir in the United States by water capacity?", "decoys": ["Lake Powell", "Lake Tahoe", "Great Salt Lake", "Salton Sea"], "fact": "Lake Mead straddles the Nevada–Arizona border along the Colorado River." },
+    { "id": "geo:toba", "kind": "lake", "name": "Lake Toba", "neNames": ["Toba"], "cont": "Asia", "fame": 0.62, "slug": "id", "ll": [98.85, 2.68], "prompt": "Which giant volcanic caldera lake dominates northern Sumatra south of Medan?", "decoys": ["Lake Maninjau", "Tonlé Sap", "Lake Taal", "Lake Poso"], "fact": "Lake Toba is the largest volcanic lake on Earth, with Samosir Island rising from its center." },
+    { "id": "geo:maggiore", "kind": "lake", "name": "Lake Maggiore", "cont": "Europe", "fame": 0.62, "slug": "it-3digit", "ll": [8.65, 45.95], "prompt": "Stretching from Switzerland's Ticino (Locarno) down into Piedmont and Lombardy, what is Italy's second-largest lake?", "decoys": ["Lake Como", "Lake Garda", "Lake Lugano", "Lake Orta"], "fact": "Famous for the Borromean Islands, Lake Maggiore is fed by the Ticino River." },
+    { "id": "geo:tonle-sap", "kind": "lake", "name": "Tonlé Sap", "neNames": ["Tonlé Sap"], "cont": "Asia", "fame": 0.60, "slug": "kh", "ll": [104.05, 12.88], "prompt": "Which huge Cambodian lake near Siem Reap reverses its connecting river flow every monsoon season?", "decoys": ["Lake Toba", "Inle Lake", "Lake Biwa", "Lake Songkhla"], "fact": "Tonlé Sap is Southeast Asia's largest freshwater lake and feeds Cambodia's Mekong floodplain." },
+    { "id": "geo:ladoga", "kind": "lake", "name": "Lake Ladoga", "neNames": ["Ladoga"], "cont": "Europe", "fame": 0.60, "slug": "ru-3digit", "ll": [31.5, 60.8], "prompt": "Just northeast of St. Petersburg sits Europe's largest freshwater lake — what is its name?", "decoys": ["Lake Onega", "Lake Vänern", "Lake Peipus", "Lake Saimaa"], "fact": "Lake Ladoga drains into the Gulf of Finland via the short, broad Neva River through St. Petersburg." },
+    { "id": "geo:ijsselmeer", "kind": "lake", "name": "IJsselmeer", "neNames": ["IJsselmeer"], "cont": "Europe", "fame": 0.60, "slug": "nl", "ll": [5.3, 52.75], "prompt": "Created in 1932 when the Afsluitdijk closed off the Zuiderzee, what is the largest lake in the Netherlands?", "decoys": ["Markermeer", "Lake Constance", "Lake Balaton", "Wadden Sea"], "fact": "The IJsselmeer sits northeast of Amsterdam and helped reclaim the province of Flevoland." },
+    { "id": "geo:biwa", "kind": "lake", "name": "Lake Biwa", "neNames": ["Biwa"], "cont": "Asia", "fame": 0.58, "slug": "jp", "ll": [136.1, 35.25], "prompt": "Just northeast of Kyoto lies Japan's largest freshwater lake — what is its name?", "decoys": ["Lake Towada", "Lake Toya", "Lake Suwa", "Lake Kasumigaura"], "fact": "Lake Biwa in Shiga Prefecture supplies drinking water to the Kyoto–Osaka–Kobe corridor." },
+    { "id": "geo:great-bear", "kind": "lake", "name": "Great Bear Lake", "neNames": ["Great Bear"], "cont": "North America", "fame": 0.58, "slug": "ca", "ll": [-121.0, 66.0], "prompt": "Straddling the Arctic Circle in the Northwest Territories, what is the largest lake located entirely within Canada?", "decoys": ["Great Slave Lake", "Lake Winnipeg", "Lake Athabasca", "Reindeer Lake"], "fact": "Great Bear Lake is the fourth-largest lake in North America and stays frozen much of the year." },
+    { "id": "geo:great-slave", "kind": "lake", "name": "Great Slave Lake", "neNames": ["Great Slave"], "cont": "North America", "fame": 0.58, "slug": "ca", "ll": [-114.5, 61.5], "prompt": "Yellowknife sits on the northern shore of North America's deepest lake (614 m) — what is its name?", "decoys": ["Great Bear Lake", "Lake Winnipeg", "Lake Athabasca", "Lake Superior"], "fact": "Great Slave Lake is the source of the mighty Mackenzie River flowing to the Arctic." },
+    { "id": "geo:issyk-kul", "kind": "lake", "name": "Issyk-Kul", "neNames": ["Issyk-Kul"], "cont": "Asia", "fame": 0.56, "slug": "kg", "ll": [77.3, 42.45], "prompt": "Which snow-rimmed alpine salt lake in Kyrgyzstan never freezes despite surrounding Tian Shan peaks?", "decoys": ["Lake Balkhash", "Lake Baikal", "Aral Sea", "Lake Sevan"], "fact": "Issyk-Kul ('Warm Lake') is the world's second-largest alpine lake after Titicaca." },
+    { "id": "geo:van", "kind": "lake", "name": "Lake Van", "neNames": ["Van"], "cont": "Asia", "fame": 0.56, "slug": "tr-3digit", "ll": [43.0, 38.6], "prompt": "High on the eastern Anatolian plateau sits Turkey's largest lake, a deep alkaline soda lake — what is it called?", "decoys": ["Lake Tuz", "Lake Sevan", "Lake Urmia", "Lake Beyşehir"], "fact": "Surrounded by volcanic peaks in eastern Turkey, Lake Van has no outflow to the sea." },
+    { "id": "geo:vanern", "kind": "lake", "name": "Lake Vänern", "neNames": ["Vänern"], "cont": "Europe", "fame": 0.54, "slug": "se", "ll": [13.5, 58.9], "prompt": "Located northeast of Gothenburg, what is the largest lake in the European Union?", "decoys": ["Lake Vättern", "Lake Saimaa", "Lake Mälaren", "Lake Peipus"], "fact": "Lake Vänern covers over 5,600 km² in southern Sweden and drains toward Gothenburg." },
+    { "id": "geo:chapala", "kind": "lake", "name": "Lake Chapala", "neNames": ["Chapala"], "cont": "North America", "fame": 0.54, "slug": "mx-3digit", "ll": [-103.05, 20.23], "prompt": "Just south of Guadalajara in Jalisco lies Mexico's largest freshwater lake — what is its name?", "decoys": ["Lake Pátzcuaro", "Lake Texcoco", "Lake Nicaragua", "Lake Catemaco"], "fact": "Lake Chapala is fed by the Lerma River and supplies much of Guadalajara's drinking water." },
+    { "id": "geo:champlain", "kind": "lake", "name": "Lake Champlain", "neNames": ["Champlain"], "cont": "North America", "fame": 0.54, "slug": "us", "ll": [-73.32, 44.55], "prompt": "Burlington overlooks which long ribbon-like lake separating Vermont from New York and reaching into Quebec?", "decoys": ["Lake George", "Lake Ontario", "Finger Lakes", "Moosehead Lake"], "fact": "Lake Champlain drains northward into the St. Lawrence River via the Richelieu River." },
+    { "id": "geo:taal", "kind": "lake", "name": "Taal Lake", "cont": "Asia", "fame": 0.54, "slug": "ph", "ll": [121.0, 14.0], "prompt": "South of Manila on Luzon, which caldera lake is famous for hosting an active volcano island with its own crater lake inside?", "decoys": ["Laguna de Bay", "Lake Toba", "Lake Lanao", "Tonlé Sap"], "fact": "Taal Volcano rises right out of Taal Lake in Batangas Province, Philippines." },
+    { "id": "geo:argentino", "kind": "lake", "name": "Lago Argentino", "neNames": ["Argentino"], "cont": "South America", "fame": 0.54, "slug": "ar-3digit", "ll": [-72.5, -50.25], "prompt": "Fed by the towering Perito Moreno Glacier near El Calafate, what is Argentina's largest freshwater lake?", "decoys": ["Lake Nahuel Huapi", "Lake Titicaca", "Lake Llanquihue", "Mar Chiquita"], "fact": "Lago Argentino's milky turquoise color comes from glacial rock flour in Santa Cruz Province." },
+    { "id": "geo:balkhash", "kind": "lake", "name": "Lake Balkhash", "neNames": ["Balkhash"], "cont": "Asia", "fame": 0.52, "slug": "kz", "ll": [75.0, 46.5], "prompt": "Which elongated Kazakhstan lake is famously freshwater in its western half and salty in its eastern half?", "decoys": ["Issyk-Kul", "Lake Baikal", "Lake Zaysan", "Caspian Sea"], "fact": "Stretching 600 km across southeastern Kazakhstan, Lake Balkhash is narrowed by the Saryesik peninsula." },
+    { "id": "geo:lough-neagh", "kind": "lake", "name": "Lough Neagh", "neNames": ["Neagh"], "cont": "Europe", "fame": 0.52, "slug": "gb", "ll": [-6.4, 54.62], "prompt": "Just west of Belfast in Northern Ireland lies the largest lake by area in the British Isles — what is it called?", "decoys": ["Loch Ness", "Lough Corrib", "Loch Lomond", "Windermere"], "fact": "Covering nearly 400 km², Lough Neagh borders five of Northern Ireland's six counties." },
+    { "id": "geo:qinghai", "kind": "lake", "name": "Qinghai Lake", "neNames": ["Qinghai"], "cont": "Asia", "fame": 0.52, "slug": "cn", "ll": [100.2, 36.9], "prompt": "Sitting over 3,200 m high on the northeastern Tibetan Plateau west of Xining, what is China's largest lake?", "decoys": ["Poyang Lake", "Dongting Lake", "Lake Tai", "Lake Namtso"], "fact": "A closed alkaline salt lake, Qinghai Lake gave the surrounding Chinese province its name." },
+    { "id": "geo:nahuel-huapi", "kind": "lake", "name": "Lake Nahuel Huapi", "cont": "South America", "fame": 0.52, "slug": "ar-3digit", "ll": [-71.4, -41.05], "prompt": "Bariloche sits on the southern shore of which dramatic glacial lake in northern Argentine Patagonia?", "decoys": ["Lago Argentino", "Lake Llanquihue", "Lake Titicaca", "Lake Viedma"], "fact": "Surrounded by Andean peaks and forests, Nahuel Huapi anchors Argentina's oldest national park." },
+    { "id": "geo:wakatipu", "kind": "lake", "name": "Lake Wakatipu", "cont": "Oceania", "fame": 0.52, "slug": "nz", "ll": [168.55, -45.05], "prompt": "Queenstown sits beside which iconic lightning-bolt-shaped glacial lake on New Zealand's South Island?", "decoys": ["Lake Taupō", "Lake Te Anau", "Lake Wanaka", "Lake Pukaki"], "fact": "At 80 km long, Lake Wakatipu is New Zealand's longest lake, carved by Ice Age glaciers." },
+    { "id": "geo:onega", "kind": "lake", "name": "Lake Onega", "neNames": ["Onega"], "cont": "Europe", "fame": 0.50, "slug": "ru-3digit", "ll": [35.4, 61.7], "prompt": "Petrozavodsk in Russian Karelia overlooks Europe's second-largest freshwater lake — what is its name?", "decoys": ["Lake Ladoga", "Lake Peipus", "Lake Saimaa", "Lake Vänern"], "fact": "Lake Onega holds Kizhi Island's famous wooden churches and drains via the Svir into Lake Ladoga." },
+    { "id": "geo:saimaa", "kind": "lake", "name": "Lake Saimaa", "neNames": ["Saimaa"], "cont": "Europe", "fame": 0.50, "slug": "fi", "ll": [28.4, 61.3], "prompt": "A labyrinth of thousands of islands in southeastern Finland near Lappeenranta forms Finland's largest lake — what is it called?", "decoys": ["Lake Inari", "Lake Päijänne", "Lake Ladoga", "Lake Vänern"], "fact": "Lake Saimaa is home to the rare Saimaa ringed seal, one of Earth's few freshwater seal species." },
+    { "id": "geo:malaren", "kind": "lake", "name": "Lake Mälaren", "neNames": ["Mälaren"], "cont": "Europe", "fame": 0.50, "slug": "se", "ll": [17.1, 59.45], "prompt": "Stockholm's Old Town sits right where which large Swedish lake empties into the Baltic Sea?", "decoys": ["Lake Vänern", "Lake Vättern", "Lake Saimaa", "Lake Peipus"], "fact": "Sweden's third-largest lake stretches west from central Stockholm past Västerås." },
+    { "id": "geo:turkana", "kind": "lake", "name": "Lake Turkana", "neNames": ["Turkana"], "cont": "Africa", "fame": 0.50, "slug": "ke", "ll": [36.05, 3.6], "prompt": "Nicknamed the 'Jade Sea' in northern Kenya's arid rift, what is Earth's largest permanent desert lake?", "decoys": ["Lake Victoria", "Lake Tanganyika", "Lake Nakuru", "Lake Chad"], "fact": "Fed mainly by Ethiopia's Omo River, Lake Turkana is a cradle of early human fossil finds." },
+    { "id": "geo:sevan", "kind": "lake", "name": "Lake Sevan", "neNames": ["Sevan"], "cont": "Asia", "fame": 0.50, "slug": null, "ll": [45.35, 40.35], "prompt": "Sitting 1,900 m high east of Yerevan, what is the largest lake in Armenia and the entire Caucasus region?", "decoys": ["Lake Van", "Lake Urmia", "Issyk-Kul", "Lake Tuz"], "fact": "Called the 'Jewel of Armenia', Lake Sevan is one of Eurasia's highest large freshwater lakes." },
+    { "id": "geo:ohrid", "kind": "lake", "name": "Lake Ohrid", "cont": "Europe", "fame": 0.48, "slug": "mk", "ll": [20.72, 41.05], "prompt": "Which ancient, ultra-deep Balkan lake straddles the border of North Macedonia and Albania?", "decoys": ["Lake Skadar", "Lake Balaton", "Lake Prespa", "Lake Como"], "fact": "Over a million years old, Lake Ohrid is one of Europe's oldest and deepest lakes." },
+    { "id": "geo:peipus", "kind": "lake", "name": "Lake Peipus", "neNames": ["Peipus"], "cont": "Europe", "fame": 0.48, "slug": "ee", "ll": [27.5, 58.7], "prompt": "Which large transboundary lake forms most of the eastern border between Estonia and Russia?", "decoys": ["Lake Ladoga", "Lake Saimaa", "Lake Võrtsjärv", "Lake Onega"], "fact": "Europe's fifth-largest lake drains north into the Gulf of Finland via the Narva River." },
+    { "id": "geo:kivu", "kind": "lake", "name": "Lake Kivu", "neNames": ["Kivu"], "cont": "Africa", "fame": 0.48, "slug": "rw", "ll": [29.15, -2.0], "prompt": "Bordered by Rwanda and DR Congo near Goma and Rubavu, which deep rift lake holds vast dissolved methane gas?", "decoys": ["Lake Tanganyika", "Lake Victoria", "Lake Albert", "Lake Edward"], "fact": "Rwanda extracts methane from Lake Kivu's deep waters to generate electricity." },
+    { "id": "geo:albert", "kind": "lake", "name": "Lake Albert", "neNames": ["Albert"], "cont": "Africa", "fame": 0.48, "slug": "ug", "ll": [30.9, 1.7], "prompt": "Fed by the Victoria Nile tumbling down Murchison Falls, which rift lake sits along the Uganda–DR Congo border?", "decoys": ["Lake Victoria", "Lake Tanganyika", "Lake Kivu", "Lake Turkana"], "fact": "Lake Albert is the northernmost of the Western Rift Valley's great lakes." },
+    { "id": "geo:vattern", "kind": "lake", "name": "Lake Vättern", "neNames": ["Vättern"], "cont": "Europe", "fame": 0.46, "slug": "se", "ll": [14.6, 58.4], "prompt": "Stretching like a narrow finger north of Jönköping, what is Sweden's second-largest lake?", "decoys": ["Lake Vänern", "Lake Mälaren", "Lake Saimaa", "Lake Siljan"], "fact": "Lake Vättern is famous for its crystal-clear water and the Göta Canal crossing it." },
+    { "id": "geo:skadar", "kind": "lake", "name": "Lake Skadar", "neNames": ["Skadar"], "cont": "Europe", "fame": 0.46, "slug": "me", "ll": [19.3, 42.18], "prompt": "Just south of Podgorica and straddling Montenegro and Albania, what is the largest lake in Southern Europe's Balkans?", "decoys": ["Lake Ohrid", "Lake Prespa", "Lake Balaton", "Lake Bled"], "fact": "Called Lake Shkodër in Albanian, it is one of Europe's largest bird reserves." },
+    { "id": "geo:tuz", "kind": "lake", "name": "Lake Tuz", "neNames": ["Tuz"], "cont": "Asia", "fame": 0.46, "slug": "tr-3digit", "ll": [33.4, 38.75], "prompt": "South of Ankara on the dry central Anatolian plain lies Turkey's hypersaline second-largest lake — what is its name?", "decoys": ["Lake Van", "Dead Sea", "Lake Beyşehir", "Lake Sevan"], "fact": "Literally 'Salt Lake' in Turkish, Lake Tuz turns into a mirror-flat white salt crust each summer." },
+    { "id": "geo:poyang", "kind": "lake", "name": "Poyang Lake", "neNames": ["Poyang"], "cont": "Asia", "fame": 0.46, "slug": "cn", "ll": [116.3, 29.1], "prompt": "Connected to the Yangtze River in Jiangxi Province near Nanchang, what is China's largest freshwater lake?", "decoys": ["Qinghai Lake", "Dongting Lake", "Lake Tai", "Lake Biwa"], "fact": "Poyang Lake swells dramatically during summer Yangtze floods and shrinks to grassy marshes in winter." },
+    { "id": "geo:llanquihue", "kind": "lake", "name": "Lake Llanquihue", "neNames": ["Llanquihue"], "cont": "South America", "fame": 0.46, "slug": "cl", "ll": [-72.82, -41.15], "prompt": "Framed by snow-capped Osorno Volcano near Puerto Varas and Puerto Montt, what is Chile's largest wholly Chilean lake?", "decoys": ["Lake Nahuel Huapi", "Lago Argentino", "Lake Titicaca", "Lake Villarrica"], "fact": "Lake Llanquihue sits in southern Chile's scenic Lake District settled by 19th-century German immigrants." },
+    { "id": "geo:khovsgol", "kind": "lake", "name": "Lake Khövsgöl", "neNames": ["Khövsgöl Nuur"], "cont": "Asia", "fame": 0.44, "slug": "mn", "ll": [100.45, 51.05], "prompt": "Nicknamed the 'Dark Blue Pearl' near the Russian border, which alpine rift lake holds nearly 70% of Mongolia's fresh water?", "decoys": ["Lake Baikal", "Uvs Lake", "Issyk-Kul", "Lake Balkhash"], "fact": "Geologically a younger sister of Lake Baikal, Lake Khövsgöl lies just 200 km southwest of it." },
+    { "id": "geo:inari", "kind": "lake", "name": "Lake Inari", "neNames": ["Inari"], "cont": "Europe", "fame": 0.44, "slug": "fi", "ll": [27.9, 69.0], "prompt": "Lying far above the Arctic Circle in Finnish Lapland, what is Finland's northernmost great lake?", "decoys": ["Lake Saimaa", "Lake Oulujärvi", "Lake Torneträsk", "Lake Ladoga"], "fact": "Dotted with over 3,000 islands, Lake Inari is the spiritual heartland of Finland's Sámi region." },
+    { "id": "geo:mar-chiquita", "kind": "lake", "name": "Mar Chiquita", "neNames": ["Mar Chiquita"], "cont": "South America", "fame": 0.44, "slug": "ar-3digit", "ll": [-62.6, -30.65], "prompt": "Northeast of Córdoba in central Argentina sits South America's largest natural saltwater lake — what is it called?", "decoys": ["Lago Argentino", "Lake Titicaca", "Lake Poopó", "Lake Nahuel Huapi"], "fact": "Mar Chiquita ('Little Sea') is an endorheic salt lagoon famous for vast flocks of flamingos." },
+    { "id": "geo:gibraltar", "kind": "strait", "name": "Strait of Gibraltar", "cont": "Europe", "fame": 0.96, "slug": "es-3digit", "ll": [-5.6, 35.97], "prompt": "Which narrow 14 km waterway separates southern Spain from North Africa?", "decoys": ["Strait of Messina", "Strait of Dover", "Bosphorus Strait", "Strait of Otranto"], "fact": "The Strait of Gibraltar is the Atlantic Ocean's sole natural entrance to the Mediterranean Sea." },
+    { "id": "geo:english-channel", "kind": "strait", "name": "English Channel", "cont": "Europe", "fame": 0.96, "slug": "gb", "ll": [-1.5, 50.2], "prompt": "Crossed by the Channel Tunnel at the Strait of Dover, which busy sea arm separates southern England from northern France?", "decoys": ["Irish Sea", "North Sea", "Bay of Biscay", "Skagerrak"], "fact": "Known as La Manche ('The Sleeve') in French, it narrows to just 33 km between Dover and Calais." },
+    { "id": "geo:panama-canal", "kind": "strait", "name": "Panama Canal", "cont": "North America", "fame": 0.96, "slug": "pa", "ll": [-79.75, 9.08], "prompt": "Cutting 82 km across Central America via Gatun Lake, which artificial waterway links the Atlantic and Pacific Oceans?", "decoys": ["Suez Canal", "Corinth Canal", "Kiel Canal", "Strait of Magellan"], "fact": "Opened in 1914, the Panama Canal saves ships over 12,000 km compared to rounding Cape Horn." },
+    { "id": "geo:suez-canal", "kind": "strait", "name": "Suez Canal", "cont": "Africa", "fame": 0.96, "slug": null, "ll": [32.34, 30.58], "prompt": "Separating Africa from the Sinai Peninsula in Egypt, which sea-level canal connects the Mediterranean Sea to the Red Sea?", "decoys": ["Panama Canal", "Strait of Hormuz", "Bab-el-Mandeb", "Bosphorus Strait"], "fact": "Roughly 12% of global maritime trade transits the 193 km Suez Canal between Port Said and Suez." },
+    { "id": "geo:bosphorus", "kind": "strait", "name": "Bosphorus Strait", "cont": "Europe", "fame": 0.92, "slug": "tr-3digit", "ll": [29.06, 41.12], "prompt": "Which famous strait splits Istanbul into European and Asian sides?", "decoys": ["Dardanelles", "Strait of Hormuz", "Kerch Strait", "Strait of Otranto"], "fact": "The Bosphorus connects the Black Sea to the Sea of Marmara right through Istanbul." },
+    { "id": "geo:bering", "kind": "strait", "name": "Bering Strait", "cont": "North America", "fame": 0.90, "slug": "us", "ll": [-168.9, 65.7], "prompt": "Just 82 km wide between Alaska and Russia's Chukotka, which strait connects the Pacific and Arctic Oceans?", "decoys": ["Davis Strait", "Tsugaru Strait", "Strait of Tartary", "Denmark Strait"], "fact": "The International Date Line threads right between Big and Little Diomede Islands inside the Bering Strait." },
+    { "id": "geo:hormuz", "kind": "strait", "name": "Strait of Hormuz", "cont": "Asia", "fame": 0.84, "slug": "ae", "ll": [56.25, 26.55], "prompt": "Flanked by Iran to the north and Oman and the UAE to the south, which strategic chokepoint opens the Persian Gulf to the Indian Ocean?", "decoys": ["Bab-el-Mandeb", "Strait of Malacca", "Bosphorus Strait", "Dardanelles"], "fact": "About a fifth of the world's petroleum passes through the narrow Strait of Hormuz." },
+    { "id": "geo:malacca", "kind": "strait", "name": "Strait of Malacca", "cont": "Asia", "fame": 0.80, "slug": "my", "ll": [100.8, 3.0], "prompt": "Which busy shipping lane separates Indonesia's Sumatra from Peninsular Malaysia and Singapore?", "decoys": ["Sunda Strait", "Makassar Strait", "Taiwan Strait", "Lombok Strait"], "fact": "One of the busiest maritime corridors on Earth, the Strait of Malacca links the Indian Ocean and South China Sea." },
+    { "id": "geo:magellan", "kind": "strait", "name": "Strait of Magellan", "cont": "South America", "fame": 0.78, "slug": "cl", "ll": [-70.9, -53.2], "prompt": "Punta Arenas sits on which historic waterway separating mainland South America from Tierra del Fuego?", "decoys": ["Beagle Channel", "Drake Passage", "Panama Canal", "Gulf of Penas"], "fact": "Navigated by Ferdinand Magellan in 1520, it provides a sheltered passage through southern Patagonia." },
+    { "id": "geo:drake-passage", "kind": "strait", "name": "Drake Passage", "cont": "South America", "fame": 0.78, "slug": "cl", "ll": [-65.0, -58.5], "prompt": "Famed for the roughest seas on Earth, which 800 km wide ocean corridor lies between Cape Horn and Antarctica?", "decoys": ["Strait of Magellan", "Beagle Channel", "Bass Strait", "Tasman Sea"], "fact": "The Antarctic Circumpolar Current funnels unobstructed through the Drake Passage." },
+    { "id": "geo:taiwan-strait", "kind": "strait", "name": "Taiwan Strait", "cont": "Asia", "fame": 0.78, "slug": "tw", "ll": [119.5, 24.5], "prompt": "Roughly 130–180 km wide, which strait separates mainland China's Fujian Province from the island of Taiwan?", "decoys": ["Luzon Strait", "Korea Strait", "Strait of Malacca", "Tsugaru Strait"], "fact": "Historically called the Formosa Strait, it links the East China Sea and South China Sea." },
+    { "id": "geo:dardanelles", "kind": "strait", "name": "Dardanelles", "cont": "Europe", "fame": 0.74, "slug": "tr-3digit", "ll": [26.4, 40.2], "prompt": "Flanked by the Gallipoli Peninsula and ancient Troy, which Turkish strait links the Sea of Marmara to the Aegean Sea?", "decoys": ["Bosphorus Strait", "Strait of Otranto", "Kerch Strait", "Strait of Messina"], "fact": "Known in antiquity as the Hellespont, it is now spanned by the 1915 Çanakkale Bridge." },
+    { "id": "geo:cook", "kind": "strait", "name": "Cook Strait", "cont": "Oceania", "fame": 0.72, "slug": "nz", "ll": [174.5, -41.25], "prompt": "Wellington overlooks which windy strait separating New Zealand's North and South Islands?", "decoys": ["Bass Strait", "Torres Strait", "Foveaux Strait", "Tasman Bay"], "fact": "At its narrowest point, Cook Strait is just 22 km wide between the two main islands." },
+    { "id": "geo:messina", "kind": "strait", "name": "Strait of Messina", "cont": "Europe", "fame": 0.72, "slug": "it-3digit", "ll": [15.63, 38.2], "prompt": "Just 3 km wide at its narrowest, which strait separates Sicily from Italy's Calabria toe?", "decoys": ["Strait of Bonifacio", "Strait of Otranto", "Strait of Gibraltar", "Gulf of Taranto"], "fact": "Ferries constantly cross the Strait of Messina between Reggio Calabria and Messina." },
+    { "id": "geo:bass", "kind": "strait", "name": "Bass Strait", "cont": "Oceania", "fame": 0.68, "slug": "au", "ll": [146.5, -39.5], "prompt": "Which stormy waterway separates mainland Australia (Victoria) from the island state of Tasmania?", "decoys": ["Cook Strait", "Torres Strait", "Foveaux Strait", "Spencer Gulf"], "fact": "Bass Strait separates Melbourne's Victoria coast from northern Tasmania by about 240 km." },
+    { "id": "geo:korea-strait", "kind": "strait", "name": "Korea Strait", "cont": "Asia", "fame": 0.68, "slug": "kr", "ll": [129.5, 34.5], "prompt": "Split in two by Japan's Tsushima Island, which strait separates Busan (South Korea) from Kyushu (Japan)?", "decoys": ["Tsugaru Strait", "Taiwan Strait", "Luzon Strait", "Yellow Sea"], "fact": "High-speed ferries link Busan and Fukuoka across the Korea Strait in under four hours." },
+    { "id": "geo:bab-el-mandeb", "kind": "strait", "name": "Bab-el-Mandeb", "cont": "Africa", "fame": 0.66, "slug": null, "ll": [43.3, 12.6], "prompt": "Literally 'Gate of Grief' in Arabic, which narrow strait links the Red Sea to the Gulf of Aden between Yemen and Djibouti?", "decoys": ["Strait of Hormuz", "Suez Canal", "Mozambique Channel", "Strait of Tiran"], "fact": "Only ~30 km wide, Bab-el-Mandeb is the southern choke point of the Suez shipping route." },
+    { "id": "geo:torres", "kind": "strait", "name": "Torres Strait", "cont": "Oceania", "fame": 0.66, "slug": "au", "ll": [142.5, -10.2], "prompt": "Dotted with reefs and islands, which tropical waterway separates northern Queensland (Cape York) from Papua New Guinea?", "decoys": ["Bass Strait", "Cook Strait", "Timor Sea", "Arafura Sea"], "fact": "At its narrowest, Papua New Guinea lies just 150 km north of mainland Australia across Torres Strait." },
+    { "id": "geo:oresund", "kind": "strait", "name": "Øresund", "cont": "Europe", "fame": 0.64, "slug": "dk", "ll": [12.75, 55.6], "prompt": "Spanned by a famous bridge-tunnel, which strait separates Copenhagen (Denmark) from Malmö (Sweden)?", "decoys": ["Skagerrak", "Kattegat", "Gulf of Bothnia", "Great Belt"], "fact": "The Øresund Bridge connects Denmark's Zealand directly to southern Sweden's Scania." },
+    { "id": "geo:sunda", "kind": "strait", "name": "Sunda Strait", "cont": "Asia", "fame": 0.62, "slug": "id", "ll": [105.6, -6.0], "prompt": "Home to the volcano Krakatoa, which strait separates the Indonesian islands of Java and Sumatra?", "decoys": ["Strait of Malacca", "Makassar Strait", "Bali Strait", "Torres Strait"], "fact": "The Sunda Strait connects the Java Sea to the Indian Ocean right west of Jakarta." },
+    { "id": "geo:beagle", "kind": "strait", "name": "Beagle Channel", "cont": "South America", "fame": 0.60, "slug": "ar-3digit", "ll": [-68.0, -54.85], "prompt": "Named for Charles Darwin's expedition ship, which scenic strait runs past Ushuaia along the southern edge of Tierra del Fuego?", "decoys": ["Strait of Magellan", "Drake Passage", "Chacao Channel", "Gulf of Corcovado"], "fact": "The Beagle Channel marks part of the southernmost maritime border between Argentina and Chile." },
+    { "id": "geo:skagerrak", "kind": "strait", "name": "Skagerrak", "cont": "Europe", "fame": 0.56, "slug": "no", "ll": [9.5, 57.8], "prompt": "Connecting the North Sea toward the Baltic, which wide strait separates southern Norway from Denmark's Jutland peninsula?", "decoys": ["Kattegat", "Øresund", "Gulf of Bothnia", "Gulf of Finland"], "fact": "East of the Skagerrak lies the shallower Kattegat between Jutland and western Sweden." },
+    { "id": "geo:bonifacio", "kind": "strait", "name": "Strait of Bonifacio", "cont": "Europe", "fame": 0.54, "slug": "fr", "ll": [9.2, 41.3], "prompt": "Only 11 km wide, which windswept Mediterranean strait separates French Corsica from Italian Sardinia?", "decoys": ["Strait of Messina", "Strait of Otranto", "Strait of Gibraltar", "Ligurian Sea"], "fact": "White limestone cliffs in southern Corsica overlook Sardinia directly across the Strait of Bonifacio." },
+    { "id": "geo:otranto", "kind": "strait", "name": "Strait of Otranto", "cont": "Europe", "fame": 0.52, "slug": "al", "ll": [18.9, 40.2], "prompt": "Only 72 km wide between Italy's Puglia heel and southern Albania, which strait connects the Adriatic and Ionian Seas?", "decoys": ["Strait of Messina", "Strait of Bonifacio", "Dardanelles", "Corinth Canal"], "fact": "On clear days, Albania's coastal mountains are visible from Otranto in southeastern Italy." },
+    { "id": "geo:foveaux", "kind": "strait", "name": "Foveaux Strait", "cont": "Oceania", "fame": 0.44, "slug": "nz", "ll": [168.1, -46.7], "prompt": "Famous for Bluff oysters and rough Southern Ocean swells, which strait separates New Zealand's South Island from Stewart Island?", "decoys": ["Cook Strait", "Bass Strait", "Torres Strait", "Tasman Bay"], "fact": "Foveaux Strait is about 30 km wide south of Invercargill." },
+    { "id": "geo:makassar", "kind": "strait", "name": "Makassar Strait", "cont": "Asia", "fame": 0.44, "slug": "id", "ll": [118.2, -1.5], "prompt": "Which deep Indonesian strait separates Borneo (Kalimantan) from Sulawesi?", "decoys": ["Sunda Strait", "Strait of Malacca", "Lombok Strait", "Karimata Strait"], "fact": "The Wallace Line runs right down the Makassar Strait between Borneo and Sulawesi." },
+    { "id": "geo:tsugaru", "kind": "strait", "name": "Tsugaru Strait", "cont": "Asia", "fame": 0.44, "slug": "jp", "ll": [140.6, 41.5], "prompt": "Crossed by the Seikan undersea rail tunnel, which strait separates Japan's Honshu and Hokkaido?", "decoys": ["Korea Strait", "La Pérouse Strait", "Kanmon Strait", "Taiwan Strait"], "fact": "Tsugaru Strait links the Sea of Japan and the Pacific Ocean between Aomori and Hakodate." },
+    { "id": "geo:sahara", "kind": "desert", "name": "Sahara Desert", "neNames": ["Sahara"], "cont": "Africa", "fame": 0.98, "slug": "tn", "ll": [13.0, 23.5], "prompt": "Spanning 11 countries from the Atlantic to the Red Sea, what is Earth's largest hot desert?", "decoys": ["Arabian Desert", "Kalahari", "Gobi Desert", "Thar Desert"], "fact": "Covering over 9 million km², the Sahara stretches from southern Tunisia and Morocco down to the Sahel." },
+    { "id": "geo:gobi", "kind": "desert", "name": "Gobi Desert", "neNames": ["Gobi Desert"], "cont": "Asia", "fame": 0.90, "slug": "mn", "ll": [105.0, 43.0], "prompt": "Which cold rain-shadow desert spans southern Mongolia and northern China?", "decoys": ["Taklamakan Desert", "Thar Desert", "Karakum Desert", "Kyzylkum Desert"], "fact": "The Gobi is a cold highland desert created by the Tibetan Plateau blocking Indian Ocean moisture." },
+    { "id": "geo:mojave", "kind": "desert", "name": "Mojave Desert", "cont": "North America", "fame": 0.86, "slug": "us", "ll": [-115.5, 35.1], "prompt": "Home to Las Vegas, Joshua Tree, and Death Valley, which desert spans southeastern California and southern Nevada?", "decoys": ["Sonoran Desert", "Chihuahuan Desert", "Great Basin", "Atacama Desert"], "fact": "Death Valley inside the Mojave holds North America's lowest elevation (-86 m) and hottest recorded air temperature." },
+    { "id": "geo:atacama", "kind": "desert", "name": "Atacama Desert", "neNames": ["Atacama Desert"], "cont": "South America", "fame": 0.80, "slug": "cl", "ll": [-69.3, -23.8], "prompt": "Surrounding Antofagasta and Iquique in northern Chile, what is Earth's driest non-polar desert?", "decoys": ["Patagonian Desert", "Sonoran Desert", "Namib Desert", "Sechura Desert"], "fact": "Sandwiched between the Andes and Pacific cold currents, parts of the Atacama see almost zero rain." },
+    { "id": "geo:kalahari", "kind": "desert", "name": "Kalahari", "neNames": ["Kalahari Desert"], "cont": "Africa", "fame": 0.78, "slug": "bw", "ll": [21.5, -23.5], "prompt": "Which vast semi-arid sandy savanna covers most of Botswana and stretches into Namibia and South Africa?", "decoys": ["Namib Desert", "Sahara Desert", "Sahel", "Serengeti"], "fact": "The Okavango Delta forms a lush inland oasis right inside the northern Kalahari Basin." },
+    { "id": "geo:sonoran", "kind": "desert", "name": "Sonoran Desert", "neNames": ["Sonoran Desert"], "cont": "North America", "fame": 0.76, "slug": "mx-3digit", "ll": [-112.0, 31.0], "prompt": "Famous for giant saguaro cacti, which desert spans Arizona, California, and northwestern Mexico (Hermosillo)?", "decoys": ["Chihuahuan Desert", "Mojave Desert", "Atacama Desert", "Great Basin"], "fact": "The Sonoran Desert wraps around the northern Gulf of California." },
+    { "id": "geo:thar", "kind": "desert", "name": "Thar Desert", "neNames": ["Thar Desert"], "cont": "Asia", "fame": 0.74, "slug": "in", "ll": [71.5, 27.0], "prompt": "Also called the Great Indian Desert, which arid expanse covers western Rajasthan (Jaisalmer, Jodhpur) and eastern Pakistan?", "decoys": ["Gobi Desert", "Taklamakan Desert", "Karakum Desert", "Rann of Kutch"], "fact": "The Thar is Earth's most densely populated desert, framed on the east by the Aravalli Range." },
+    { "id": "geo:salar-uyuni", "kind": "desert", "name": "Salar de Uyuni", "cont": "South America", "fame": 0.76, "slug": "bo", "ll": [-67.5, -20.13], "prompt": "Turning into a giant sky mirror after rain on Bolivia's Altiplano, what is Earth's largest salt flat?", "decoys": ["Atacama Desert", "Bonneville Salt Flats", "Makgadikgadi Pan", "Rann of Kutch"], "fact": "Covering over 10,000 km² at 3,656 m elevation, Salar de Uyuni holds huge lithium reserves." },
+    { "id": "geo:rub-al-khali", "kind": "desert", "name": "Rub' al Khali", "neNames": ["Rub' al Khali"], "cont": "Asia", "fame": 0.70, "slug": "om", "ll": [51.0, 20.5], "prompt": "Known in English as the 'Empty Quarter', which vast sand sea spans southern Saudi Arabia, Oman, Yemen, and the UAE?", "decoys": ["Negev Desert", "Syrian Desert", "Sahara Desert", "Karakum Desert"], "fact": "The Rub' al Khali is the largest continuous sand desert (erg) in the world." },
+    { "id": "geo:chihuahuan", "kind": "desert", "name": "Chihuahuan Desert", "neNames": ["Chihuahuan Desert"], "cont": "North America", "fame": 0.68, "slug": "mx-3digit", "ll": [-104.5, 29.0], "prompt": "Stretching from El Paso and New Mexico down across northern Mexico between the Sierra Madre ranges, what is North America's largest desert?", "decoys": ["Sonoran Desert", "Mojave Desert", "Great Basin", "Atacama Desert"], "fact": "Covering over 500,000 km², the Chihuahuan Desert sits mostly on a high arid plateau." },
+    { "id": "geo:patagonian-desert", "kind": "desert", "name": "Patagonian Desert", "neNames": ["Patagonia"], "cont": "South America", "fame": 0.68, "slug": "ar-3digit", "ll": [-68.5, -45.5], "prompt": "Created by the Andes blocking Pacific rain, which vast cold windswept steppe covers southern Argentina?", "decoys": ["Atacama Desert", "Pampas", "Gran Chaco", "Altiplano"], "fact": "It is the largest desert in the Americas and the eighth-largest in the world." },
+    { "id": "geo:namib", "kind": "desert", "name": "Namib Desert", "neNames": ["Namib"], "cont": "Africa", "fame": 0.66, "slug": "na", "ll": [15.0, -24.5], "prompt": "Where do towering red sand dunes plunge straight into the cold Atlantic near Swakopmund and Walvis Bay?", "decoys": ["Kalahari", "Karoo", "Sahara Desert", "Danakil Desert"], "fact": "The Namib is one of the oldest deserts on Earth, running along Namibia's Atlantic coast." },
+    { "id": "geo:taklamakan", "kind": "desert", "name": "Taklamakan Desert", "neNames": ["Taklamakan"], "cont": "Asia", "fame": 0.64, "slug": "cn", "ll": [83.0, 39.0], "prompt": "Ringed by the Silk Road oases of Kashgar and Hotan inside Xinjiang's Tarim Basin lies China's largest desert — what is its name?", "decoys": ["Gobi Desert", "Karakum Desert", "Thar Desert", "Kyzylkum Desert"], "fact": "Bounded by the Tian Shan and Kunlun Mountains, the Taklamakan is one of Earth's largest shifting-sand deserts." },
+    { "id": "geo:negev", "kind": "desert", "name": "Negev Desert", "cont": "Asia", "fame": 0.64, "slug": "il", "ll": [34.8, 30.8], "prompt": "Anchored by Beersheba and stretching south to Eilat on the Red Sea, which triangular desert covers southern Israel?", "decoys": ["Sinai Desert", "Rub' al Khali", "Wadi Rum", "Syrian Desert"], "fact": "Home to the Ramon Crater (makhtesh), the Negev makes up more than half of Israel's land area." },
+    { "id": "geo:great-victoria", "kind": "desert", "name": "Great Victoria Desert", "neNames": ["Great Victoria Desert"], "cont": "Oceania", "fame": 0.60, "slug": "au", "ll": [129.0, -29.2], "prompt": "Spanning inland Western Australia and South Australia just north of the Nullarbor, what is Australia's largest desert?", "decoys": ["Simpson Desert", "Gibson Desert", "Tanami Desert", "Nullarbor Plain"], "fact": "Covering nearly 350,000 km², the Great Victoria Desert is a vast stretch of red sandhills and spinifex." },
+    { "id": "geo:karakum", "kind": "desert", "name": "Karakum Desert", "neNames": ["Karakum Desert"], "cont": "Asia", "fame": 0.56, "slug": null, "ll": [59.5, 40.0], "prompt": "Covering ~70% of Turkmenistan and holding the burning Darvaza gas crater, which Central Asian desert's name means 'Black Sand'?", "decoys": ["Kyzylkum Desert", "Gobi Desert", "Taklamakan Desert", "Thar Desert"], "fact": "North of the Karakum across the Amu Darya lies the Kyzylkum ('Red Sand') Desert of Uzbekistan and Kazakhstan." },
+    { "id": "geo:nullarbor", "kind": "desert", "name": "Nullarbor Plain", "cont": "Oceania", "fame": 0.54, "slug": "au", "ll": [129.0, -31.5], "prompt": "Home to Australia's famous 146 km dead-straight highway, which treeless karst plain bridges South and Western Australia?", "decoys": ["Simpson Desert", "Kimberley", "Pilbara", "Barkly Tableland"], "fact": "Nullarbor comes from Latin 'nullus arbor' — meaning 'no trees'." }
+  ],
+  "homonymGroups": [
+    {
+      "name": "Córdoba",
+      "fame": 0.62,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "ar-3digit", "country": "Argentina", "region": "Central Argentina", "clue": "a million-person inland metropolis at the foot of the Sierras Chicas", "ll": [-64.181, -31.413] },
+        { "slug": "es-3digit", "country": "Spain", "region": "Andalusia", "clue": "a historic Moorish city on the Guadalquivir River", "ll": [-4.779, 37.892] },
+        { "slug": "co", "country": "Colombia", "region": "Caribbean Lowlands", "clue": "a northern department on the Sinú River near the Caribbean", "ll": [-75.881, 8.748] },
+        { "slug": "mx-3digit", "country": "Mexico", "region": "Veracruz", "clue": "a coffee-growing city inland from the Gulf coast in Veracruz", "ll": [-96.935, 18.884] }
+      ]
+    },
+    {
+      "name": "Mérida",
+      "fame": 0.56,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "mx-3digit", "country": "Mexico", "region": "Yucatán Peninsula", "clue": "the largest city on the limestone Yucatán Peninsula", "ll": [-89.617, 20.975] },
+        { "slug": "es-3digit", "country": "Spain", "region": "Extremadura", "clue": "an ancient Roman capital on the Guadiana River in Extremadura", "ll": [-6.344, 38.916] }
+      ]
+    },
+    {
+      "name": "La Paz",
+      "fame": 0.64,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "bo", "country": "Bolivia", "region": "Andean Altiplano", "clue": "the world's highest administrative capital in an Andean canyon", "ll": [-68.15, -16.5] },
+        { "slug": "mx-3digit", "country": "Mexico", "region": "Baja California Sur", "clue": "a coastal state capital on the Gulf of California peninsula", "ll": [-110.301, 24.144] }
+      ]
+    },
+    {
+      "name": "Santiago",
+      "fame": 0.72,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "cl", "country": "Chile", "region": "Central Valley", "clue": "a national capital framed by the snow-capped Andes", "ll": [-70.648, -33.457] },
+        { "slug": "es-3digit", "country": "Spain", "region": "Galicia", "clue": "the historic pilgrimage destination of Galicia in northwest Iberia", "ll": [-8.545, 42.88] },
+        { "slug": "pa", "country": "Panama", "region": "Veraguas", "clue": "the provincial hub of Veraguas along the Pan-American Highway", "ll": [-80.983, 8.1] }
+      ]
+    },
+    {
+      "name": "Cartagena",
+      "fame": 0.64,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "co", "country": "Colombia", "region": "Caribbean Coast", "clue": "a famous walled colonial port on the Caribbean Sea", "ll": [-75.514, 10.4] },
+        { "slug": "es-3digit", "country": "Spain", "region": "Murcia", "clue": "a historic Mediterranean naval port in Murcia", "ll": [-0.986, 37.605] }
+      ]
+    },
+    {
+      "name": "Newcastle",
+      "fame": 0.64,
+      "family": "anglo",
+      "entries": [
+        { "slug": "gb", "country": "United Kingdom", "region": "North East England", "clue": "a major industrial city on the River Tyne", "ll": [-1.614, 54.973] },
+        { "slug": "au", "country": "Australia", "region": "New South Wales", "clue": "a major coal-exporting harbor city on the Tasman Sea coast", "ll": [151.776, -32.927] },
+        { "slug": "za", "country": "South Africa", "region": "KwaZulu-Natal", "clue": "an inland industrial hub below the Drakensberg escarpment", "ll": [29.932, -27.758] }
+      ]
+    },
+    {
+      "name": "Perth",
+      "fame": 0.68,
+      "family": "anglo",
+      "entries": [
+        { "slug": "au", "country": "Australia", "region": "Western Australia", "clue": "one of Earth's most isolated million-person coastal cities on the Indian Ocean", "ll": [115.861, -31.952] },
+        { "slug": "gb", "country": "United Kingdom", "region": "Scotland", "clue": "an ancient riverside city on the River Tay in the northern highlands", "ll": [-3.431, 56.395] }
+      ]
+    },
+    {
+      "name": "Hamilton",
+      "fame": 0.56,
+      "family": "anglo",
+      "entries": [
+        { "slug": "ca", "country": "Canada", "region": "Ontario", "clue": "a steelmaking port at the western tip of Lake Ontario", "ll": [-79.85, 43.25] },
+        { "slug": "nz", "country": "New Zealand", "region": "Waikato, North Island", "clue": "a major inland city straddling the Waikato River", "ll": [175.283, -37.783] }
+      ]
+    },
+    {
+      "name": "San José",
+      "fame": 0.68,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "cr", "country": "Costa Rica", "region": "Central Valley", "clue": "a Central American highland national capital", "ll": [-84.083, 9.933] },
+        { "slug": "us", "country": "United States", "region": "California", "clue": "a major Silicon Valley tech hub south of a famous Pacific bay", "ll": [-121.895, 37.339] }
+      ]
+    },
+    {
+      "name": "St. Petersburg",
+      "fame": 0.74,
+      "family": "anglo",
+      "entries": [
+        { "slug": "ru-3digit", "country": "Russia", "region": "Gulf of Finland", "clue": "an imperial port city at the mouth of the Neva River on the Baltic", "ll": [30.314, 59.939] },
+        { "slug": "us", "country": "United States", "region": "Tampa Bay, Florida", "clue": "a sunny peninsula city across Tampa Bay on the Gulf of Mexico", "ll": [-82.679, 27.771] }
+      ]
+    },
+    {
+      "name": "Toledo",
+      "fame": 0.60,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "es-3digit", "country": "Spain", "region": "Castilla-La Mancha", "clue": "a hilltop medieval fortress city wrapped by the Tagus River", "ll": [-4.023, 39.858] },
+        { "slug": "us", "country": "United States", "region": "Ohio, Lake Erie", "clue": "an industrial Great Lakes port at the western tip of Lake Erie", "ll": [-83.555, 41.664] }
+      ]
+    },
+    {
+      "name": "Victoria",
+      "fame": 0.56,
+      "family": "anglo",
+      "entries": [
+        { "slug": "ca", "country": "Canada", "region": "Vancouver Island", "clue": "a Pacific coastal provincial capital on the southern tip of Vancouver Island", "ll": [-123.369, 48.433] },
+        { "slug": "mx-3digit", "country": "Mexico", "region": "Tamaulipas", "clue": "an inland state capital at the foot of the Sierra Madre Oriental", "ll": [-99.146, 23.742] }
+      ]
+    },
+    {
+      "name": "Santa Cruz",
+      "fame": 0.54,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "bo", "country": "Bolivia", "region": "Eastern Lowlands", "clue": "a booming tropical lowland metropolis east of the Andes", "ll": [-63.181, -17.786] },
+        { "slug": "es-3digit", "country": "Spain", "region": "Tenerife, Canary Islands", "clue": "an Atlantic island port beneath Mount Teide", "ll": [-16.255, 28.468] }
+      ]
+    },
+    {
+      "name": "London",
+      "fame": 0.72,
+      "family": "anglo",
+      "entries": [
+        { "slug": "gb", "country": "United Kingdom", "region": "Southern England", "clue": "a global capital straddling the River Thames", "ll": [-0.126, 51.509] },
+        { "slug": "ca", "country": "Canada", "region": "Southwestern Ontario", "clue": "a university city on its own River Thames between Lake Huron and Lake Erie", "ll": [-81.233, 42.983] }
+      ]
+    },
+    {
+      "name": "Guadalajara",
+      "fame": 0.58,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "mx-3digit", "country": "Mexico", "region": "Jalisco", "clue": "a western highland metropolis famed for mariachi and tequila", "ll": [-103.392, 20.667] },
+        { "slug": "es-3digit", "country": "Spain", "region": "Castilla-La Mancha", "clue": "a historic Castilian city on the Henares River in central Iberia", "ll": [-3.162, 40.629] }
+      ]
+    },
+    {
+      "name": "León",
+      "fame": 0.50,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "mx-3digit", "country": "Mexico", "region": "Guanajuato", "clue": "a major leather-working city in the central Bajío highlands", "ll": [-101.674, 21.129] },
+        { "slug": "es-3digit", "country": "Spain", "region": "Castile and León", "clue": "a medieval cathedral city along the Camino de Santiago in northwest Iberia", "ll": [-5.57, 42.6] }
+      ]
+    },
+    {
+      "name": "Salamanca",
+      "fame": 0.48,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "es-3digit", "country": "Spain", "region": "Castile and León", "clue": "a sandstone university city on the Tormes River on the Iberian plateau", "ll": [-5.664, 40.969] },
+        { "slug": "mx-3digit", "country": "Mexico", "region": "Guanajuato", "clue": "an industrial Bajío city along the Lerma River", "ll": [-101.196, 20.574] }
+      ]
+    },
+    {
+      "name": "George Town",
+      "fame": 0.48,
+      "family": "anglo",
+      "entries": [
+        { "slug": "my", "country": "Malaysia", "region": "Penang Island", "clue": "a UNESCO heritage straits port on Penang Island", "ll": [100.335, 5.411] },
+        { "slug": "au", "country": "Australia", "region": "Northern Tasmania", "clue": "a historic port at the mouth of the Tamar River in Tasmania", "ll": [146.827, -41.106] }
+      ]
+    },
+    {
+      "name": "Birmingham",
+      "fame": 0.70,
+      "family": "anglo",
+      "entries": [
+        { "slug": "gb", "country": "United Kingdom", "region": "West Midlands", "clue": "a canal-laced industrial metropolis in the English Midlands", "ll": [-1.89, 52.48] },
+        { "slug": "us", "country": "United States", "region": "Alabama", "clue": "a historic iron-and-steel city at the southern foot of the Appalachians", "ll": [-86.802, 33.52] }
+      ]
+    },
+    {
+      "name": "Cambridge",
+      "fame": 0.68,
+      "family": "anglo",
+      "entries": [
+        { "slug": "gb", "country": "United Kingdom", "region": "East of England", "clue": "an 800-year-old university city on the River Cam", "ll": [0.121, 52.205] },
+        { "slug": "us", "country": "United States", "region": "Massachusetts", "clue": "a university city across the Charles River from Boston housing Harvard and MIT", "ll": [-71.109, 42.373] }
+      ]
+    },
+    {
+      "name": "Portland",
+      "fame": 0.64,
+      "family": "anglo",
+      "entries": [
+        { "slug": "us", "country": "United States", "region": "Oregon", "clue": "a Pacific Northwest metropolis where the Willamette meets the Columbia River", "ll": [-122.676, 45.523] },
+        { "slug": "au", "country": "Australia", "region": "Southwestern Victoria", "clue": "a deep-water Southern Ocean port near the South Australian border", "ll": [141.606, -38.346] }
+      ]
+    },
+    {
+      "name": "Richmond",
+      "fame": 0.58,
+      "family": "anglo",
+      "entries": [
+        { "slug": "us", "country": "United States", "region": "Virginia", "clue": "a historic state capital along the James River", "ll": [-77.46, 37.553] },
+        { "slug": "ca", "country": "Canada", "region": "British Columbia", "clue": "a coastal island city at the mouth of the Fraser River housing Vancouver's airport", "ll": [-123.136, 49.17] }
+      ]
+    },
+    {
+      "name": "Kingston",
+      "fame": 0.58,
+      "family": "anglo",
+      "entries": [
+        { "slug": "ca", "country": "Canada", "region": "Eastern Ontario", "clue": "a limestone port city where Lake Ontario empties into the St. Lawrence River", "ll": [-76.486, 44.23] },
+        { "slug": "gb", "country": "United Kingdom", "region": "East Yorkshire", "clue": "a major North Sea port city officially known as Kingston upon Hull", "ll": [-0.336, 53.744] }
+      ]
+    },
+    {
+      "name": "Aberdeen",
+      "fame": 0.56,
+      "family": "anglo",
+      "entries": [
+        { "slug": "gb", "country": "United Kingdom", "region": "Northeast Scotland", "clue": "the 'Granite City' and North Sea offshore oil capital between the Dee and Don", "ll": [-2.094, 57.149] },
+        { "slug": "us", "country": "United States", "region": "South Dakota", "clue": "a northern Great Plains hub in northeastern South Dakota", "ll": [-98.486, 45.464] }
+      ]
+    },
+    {
+      "name": "Plymouth",
+      "fame": 0.58,
+      "family": "anglo",
+      "entries": [
+        { "slug": "gb", "country": "United Kingdom", "region": "Devon, South West England", "clue": "a historic Royal Navy port on the English Channel where the Mayflower sailed", "ll": [-4.142, 50.375] },
+        { "slug": "us", "country": "United States", "region": "Massachusetts", "clue": "a coastal Cape Cod Bay town famous for the 1620 Pilgrims landing", "ll": [-70.667, 41.958] }
+      ]
+    },
+    {
+      "name": "Vancouver",
+      "fame": 0.68,
+      "family": "anglo",
+      "entries": [
+        { "slug": "ca", "country": "Canada", "region": "British Columbia", "clue": "a mountain-backed Pacific seaport in southwestern British Columbia", "ll": [-123.12, 49.282] },
+        { "slug": "us", "country": "United States", "region": "Washington", "clue": "a river city on the north bank of the Columbia River directly across from Portland", "ll": [-122.661, 45.638] }
+      ]
+    },
+    {
+      "name": "Santa Fe",
+      "fame": 0.62,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "us", "country": "United States", "region": "New Mexico", "clue": "the highest US state capital, famed for adobe architecture in the Sangre de Cristo foothills", "ll": [-105.937, 35.687] },
+        { "slug": "ar-3digit", "country": "Argentina", "region": "Paraná River Valley", "clue": "a major provincial capital facing Paraná across the Paraná River", "ll": [-60.7, -31.633] }
+      ]
+    },
+    {
+      "name": "Cuenca",
+      "fame": 0.54,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "ec", "country": "Ecuador", "region": "Southern Andes", "clue": "a UNESCO colonial highland city crossed by four rivers in southern Azuay", "ll": [-79.004, -2.9] },
+        { "slug": "es-3digit", "country": "Spain", "region": "Castilla-La Mancha", "clue": "a medieval hilltop town famed for its cliff-perched 'hanging houses' between Madrid and Valencia", "ll": [-2.137, 40.07] }
+      ]
+    },
+    {
+      "name": "Trujillo",
+      "fame": 0.52,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "pe", "country": "Peru", "region": "La Libertad Coast", "clue": "a major northern coastal metropolis beside the ancient adobe ruins of Chan Chan", "ll": [-79.029, -8.111] },
+        { "slug": "es-3digit", "country": "Spain", "region": "Extremadura", "clue": "a granite medieval fortress town in Extremadura, birthplace of Francisco Pizarro", "ll": [-5.881, 39.46] }
+      ]
+    },
+    {
+      "name": "Durango",
+      "fame": 0.52,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "mx-3digit", "country": "Mexico", "region": "Sierra Madre Occidental", "clue": "a highland state capital famed for western film sets and colonial architecture", "ll": [-104.653, 24.027] },
+        { "slug": "us", "country": "United States", "region": "Southwestern Colorado", "clue": "a San Juan Mountains railroad town along the Animas River", "ll": [-107.88, 37.275] }
+      ]
+    },
+    {
+      "name": "Pamplona",
+      "fame": 0.54,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "es-3digit", "country": "Spain", "region": "Navarre", "clue": "a Pyrenean foothills capital world-famous for the Running of the Bulls", "ll": [-1.644, 42.812] },
+        { "slug": "co", "country": "Colombia", "region": "Norte de Santander", "clue": "a cool Andean university town near Cúcuta and the Venezuelan border", "ll": [-72.648, 7.375] }
+      ]
+    },
+    {
+      "name": "Valdivia",
+      "fame": 0.46,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "cl", "country": "Chile", "region": "Los Ríos", "clue": "a lush rainy river-confluence city in southern Chile struck by the 1960 megathrust quake", "ll": [-73.245, -39.814] },
+        { "slug": "co", "country": "Colombia", "region": "Northern Antioquia", "clue": "a steep Andean mountain town overlooking the Cauca River canyon", "ll": [-75.439, 7.163] }
+      ]
+    },
+    {
+      "name": "Santa Rosa",
+      "fame": 0.50,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "ar-3digit", "country": "Argentina", "region": "La Pampa", "clue": "the flat pampas provincial capital of La Pampa in central Argentina", "ll": [-64.289, -36.616] },
+        { "slug": "us", "country": "United States", "region": "Sonoma County, California", "clue": "a wine-country city north of San Francisco Bay", "ll": [-122.714, 38.44] }
+      ]
+    },
+    {
+      "name": "Halifax",
+      "fame": 0.62,
+      "family": "anglo",
+      "entries": [
+        { "slug": "ca", "country": "Canada", "region": "Nova Scotia", "clue": "an ice-free Atlantic naval port and provincial capital in Nova Scotia", "ll": [-63.575, 44.648] },
+        { "slug": "gb", "country": "United Kingdom", "region": "West Yorkshire", "clue": "a historic Pennine wool-mill town in West Yorkshire", "ll": [-1.863, 53.725] }
+      ]
+    },
+    {
+      "name": "Oxford",
+      "fame": 0.66,
+      "family": "anglo",
+      "entries": [
+        { "slug": "gb", "country": "United Kingdom", "region": "South East England", "clue": "the 'City of Dreaming Spires' along the upper River Thames", "ll": [-1.257, 51.752] },
+        { "slug": "us", "country": "United States", "region": "Northern Mississippi", "clue": "a historic college town in northern Mississippi home to Ole Miss and William Faulkner", "ll": [-89.519, 34.366] }
+      ]
+    },
+    {
+      "name": "Valencia",
+      "fame": 0.60,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "es-3digit", "country": "Spain", "region": "Mediterranean Coast", "clue": "a major Mediterranean port city famous for paella and the City of Arts and Sciences", "ll": [-0.376, 39.47] },
+        { "slug": "ph", "country": "Philippines", "region": "Bukidnon, Mindanao", "clue": "an upland agricultural hub in central Mindanao", "ll": [125.094, 7.906] }
+      ]
+    },
+    {
+      "name": "San Carlos",
+      "fame": 0.36,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "ar-3digit", "country": "Argentina", "region": "Río Negro, Patagonia", "clue": "a lakeside ski-and-chocolate resort city on Lake Nahuel Huapi in the southern Andes", "ll": [-71.308, -41.133] },
+        { "slug": "ph", "country": "Philippines", "region": "Pangasinan, Luzon", "clue": "an inland mango-growing city on the central plains of Luzon", "ll": [120.348, 15.928] }
+      ]
+    },
+    {
+      "name": "Concepción",
+      "fame": 0.42,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "cl", "country": "Chile", "region": "Biobío Coast", "clue": "a major southern Pacific university-and-industrial metropolis at the mouth of the Biobío River", "ll": [-73.049, -36.827] },
+        { "slug": "py", "country": "Paraguay", "region": "Northern River Port", "clue": "a historic river port straddling the Tropic of Capricorn along a major inland waterway", "ll": [-57.434, -23.406] }
+      ]
+    },
+    {
+      "name": "Colón",
+      "fame": 0.38,
+      "family": "hispanic",
+      "entries": [
+        { "slug": "pa", "country": "Panama", "region": "Caribbean Entrance", "clue": "a major duty-free port city at the Caribbean entrance to an interoceanic canal", "ll": [-79.901, 9.359] },
+        { "slug": "ar-3digit", "country": "Argentina", "region": "Entre Ríos", "clue": "a palm-lined river-beach town along the lower Uruguay River", "ll": [-58.137, -32.224] }
+      ]
+    },
+    {
+      "name": "Dunedin",
+      "fame": 0.40,
+      "family": "anglo",
+      "entries": [
+        { "slug": "nz", "country": "New Zealand", "region": "Otago, South Island", "clue": "a Scottish-founded university port at the head of Otago Harbour", "ll": [170.504, -45.874] },
+        { "slug": "us", "country": "United States", "region": "Gulf Coast, Florida", "clue": "a sunny Gulf Coast town facing Caladesi and Honeymoon barrier islands", "ll": [-82.787, 28.019] }
+      ]
+    },
+    {
+      "name": "Nelson",
+      "fame": 0.34,
+      "family": "anglo",
+      "entries": [
+        { "slug": "nz", "country": "New Zealand", "region": "Tasman Bay", "clue": "a sunny arts-and-orchard coastal city curving around Tasman Bay", "ll": [173.284, -41.271] },
+        { "slug": "ca", "country": "Canada", "region": "Selkirk Mountains, BC", "clue": "a Victorian heritage mountain town on the West Arm of Kootenay Lake", "ll": [-117.294, 49.493] }
+      ]
+    },
+    {
+      "name": "Rochester",
+      "fame": 0.42,
+      "family": "anglo",
+      "entries": [
+        { "slug": "us", "country": "United States", "region": "Western New York", "clue": "a waterfall-bisected industrial city on the Genesee River near Lake Ontario", "ll": [-77.615, 43.155] },
+        { "slug": "gb", "country": "United Kingdom", "region": "Kent, South East England", "clue": "a Norman castle and cathedral town on the River Medway associated with Charles Dickens", "ll": [0.504, 51.388] }
+      ]
+    }
+  ],
+  "eponymousKeywords": [
+    "amazon", "parana", "paraná", "negro", "colorado", "ohio", "mississippi", "missouri", "columbia",
+    "loire", "rhone", "rhône", "seine", "rhine", "danube", "volga", "don", "ural", "baikal", "balkhash",
+    "titicaca", "toba", "andes", "patagonia", "atacama", "chihuahua", "sonora", "yucatan", "yucatán",
+    "baja", "alps", "pyrenees", "carpathian", "transylvania", "caucasus", "kamchatka", "sakhalin",
+    "hokkaido", "kyushu", "shikoku", "okinawa", "crete", "sicily", "sardinia", "corsica", "peloponnese",
+    "jutland", "tasmania", "kimberley", "sumatra", "java", "kalimantan", "sulawesi", "bali", "flores",
+    "timor", "luzon", "mindanao", "visayas", "yukon", "ontario", "michigan", "limpopo", "orange", "waikato",
+    "mekong", "ganges", "niger", "murray", "drakensberg", "altai", "ohrid", "balaton", "garda", "como",
+    "qinghai", "senegal", "volta", "zambezi", "biobio", "biobío", "magdalena", "arkansas", "tennessee", "hudson"
+  ],
+  "eponymousTwins": [
+    { "id": "ep:parana", "fame": 0.68, "slug": "ar-3digit", "ll": [-60.52, -31.73], "prompt": "The Brazilian state of Paraná and Argentine city of Paraná take their name from South America's second-longest river. Into which estuary does it empty?", "answer": "Río de la Plata", "decoys": ["Amazon Delta", "Gulf of Guayaquil", "Orinoco Delta"], "fact": "The Paraná joins the Uruguay River to form the wide Río de la Plata between Buenos Aires and Montevideo." },
+    { "id": "ep:volga", "fame": 0.76, "slug": "ru-3digit", "ll": [44.51, 48.7], "prompt": "Volgograd stands along the lower reaches of the Volga River. Which body of water does the Volga empty into?", "answer": "Caspian Sea", "decoys": ["Black Sea", "Baltic Sea", "Sea of Azov"], "fact": "Despite being Europe's longest river, the Volga never reaches an ocean — it ends in the Caspian Sea." },
+    { "id": "ep:don", "fame": 0.58, "slug": "ru-3digit", "ll": [39.72, 47.23], "prompt": "Rostov-on-Don is named for the Don River near its mouth. Which sea does the Don empty into?", "answer": "Sea of Azov", "decoys": ["Caspian Sea", "Baltic Sea", "White Sea"], "fact": "Rostov-on-Don sits just upstream of the Don delta on the Sea of Azov." },
+    { "id": "ep:amazonas", "fame": 0.86, "slug": "br", "ll": [-60.02, -3.1], "prompt": "Manaus is the capital of Brazil's Amazonas State and sits at the famous 'Meeting of Waters' where the Amazon joins which dark-water tributary?", "answer": "Rio Negro", "decoys": ["Paraná River", "São Francisco River", "Orinoco River"], "fact": "The dark Rio Negro and sandy-colored Solimões (Amazon) run side-by-side for kilometers without mixing." },
+    { "id": "ep:colorado", "fame": 0.88, "slug": "us", "ll": [-112.1, 36.1], "prompt": "The Colorado River shares its name with a US state and carves which world-famous canyon in Arizona?", "answer": "Grand Canyon", "decoys": ["Bryce Canyon", "Copper Canyon", "Colca Canyon"], "fact": "Colorado means 'reddish-colored' in Spanish, named for the river's red silt." },
+    { "id": "ep:chihuahua", "fame": 0.88, "slug": "mx-3digit", "ll": [-106.08, 28.63], "prompt": "Mexico's largest state, Chihuahua, shares its name with the largest desert in which continent?", "answer": "North America", "decoys": ["South America", "Africa", "Asia"], "fact": "The Chihuahuan Desert stretches from northern Mexico into New Mexico and West Texas." },
+    { "id": "ep:ural", "fame": 0.90, "slug": "ru-3digit", "ll": [60.6, 56.84], "prompt": "The Ural Federal District and Ural River take their name from a mountain range separating which two continents?", "answer": "Europe and Asia", "decoys": ["Asia and Africa", "North and South America", "Europe and Africa"], "fact": "Yekaterinburg is the administrative capital of Russia's Ural region." },
+    { "id": "ep:loire", "fame": 0.64, "slug": "fr", "ll": [-1.55, 47.22], "prompt": "France's Pays de la Loire region takes its name from France's longest river. Which major port city sits near the Loire's Atlantic mouth?", "answer": "Nantes", "decoys": ["Marseille", "Lyon", "Strasbourg"], "fact": "Nantes lies just upstream of the Loire estuary on France's Atlantic coast." },
+    { "id": "ep:rhone", "fame": 0.64, "slug": "fr", "ll": [4.84, 45.76], "prompt": "The Rhône department and Auvergne-Rhône-Alpes region take their name from the Rhône River. Which major French city sits at the confluence of the Rhône and Saône?", "answer": "Lyon", "decoys": ["Bordeaux", "Toulouse", "Lille"], "fact": "Lyon grew where the Saône joins the Rhône on its route south to the Mediterranean." },
+    { "id": "ep:limpopo", "fame": 0.56, "slug": "za", "ll": [29.46, -23.9], "prompt": "South Africa's northernmost province shares its name with which major river forming the border with Botswana and Zimbabwe?", "answer": "Limpopo River", "decoys": ["Orange River", "Zambezi River", "Vaal River"], "fact": "Polokwane is the capital of Limpopo Province in far northern South Africa." },
+    { "id": "ep:waikato", "fame": 0.52, "slug": "nz", "ll": [175.28, -37.78], "prompt": "New Zealand's Waikato region and longest river share a name. Which major North Island city sits along the Waikato?", "answer": "Hamilton", "decoys": ["Christchurch", "Dunedin", "Wellington"], "fact": "Hamilton is New Zealand's largest inland city, straddling the Waikato River." },
+    { "id": "ep:kamchatka", "fame": 0.86, "slug": "ru-3digit", "ll": [158.65, 53.02], "prompt": "Petropavlovsk-Kamchatsky is the capital of Russia's volcanic Kamchatka Peninsula. Which ocean lies to its east?", "answer": "Pacific Ocean", "decoys": ["Arctic Ocean", "Indian Ocean", "Atlantic Ocean"], "fact": "Kamchatka sits on the Pacific Ring of Fire with over 25 active volcanoes." },
+    { "id": "ep:yukon", "fame": 0.76, "slug": "ca", "ll": [-135.06, 60.72], "prompt": "Canada's Yukon Territory shares its name with the mighty Yukon River. What is the territory's capital city?", "answer": "Whitehorse", "decoys": ["Yellowknife", "Iqaluit", "Anchorage"], "fact": "Whitehorse sits on the upper Yukon River along the historic Alaska Highway." },
+    { "id": "ep:ontario", "fame": 0.86, "slug": "ca", "ll": [-79.38, 43.65], "prompt": "Canada's most populous province shares its name with Lake Ontario. Which city sits on Lake Ontario's northwestern shore?", "answer": "Toronto", "decoys": ["Montréal", "Winnipeg", "Calgary"], "fact": "Toronto and Hamilton anchor the 'Golden Horseshoe' wrapping around western Lake Ontario." },
+    { "id": "ep:rio-negro-ar", "fame": 0.78, "slug": "ar-3digit", "ll": [-65.0, -40.5], "prompt": "Argentina's Río Negro Province sits at the northern gateway to which iconic South American geographic region?", "answer": "Patagonia", "decoys": ["Atacama", "Altiplano", "Pantanal"], "fact": "Bariloche and Viedma sit in Río Negro Province in northern Argentine Patagonia." },
+    { "id": "ep:peloponnese", "fame": 0.66, "slug": "gr-3digit", "ll": [22.37, 37.51], "prompt": "Which narrow artificial canal separates mainland Attica from Greece's Peloponnese peninsula?", "answer": "Corinth Canal", "decoys": ["Suez Canal", "Kiel Canal", "Caledonian Canal"], "fact": "Cut through solid rock in 1893, the Corinth Canal turns the Peloponnese effectively into an island." },
+    { "id": "ep:jutland", "fame": 0.78, "slug": "dk", "ll": [10.21, 56.16], "prompt": "Aarhus and Aalborg are the major cities of Jutland — a peninsula shared by Denmark and which southern neighbor?", "answer": "Germany", "decoys": ["Sweden", "Norway", "Netherlands"], "fact": "Jutland extends north from Germany's Schleswig-Holstein, while Copenhagen sits east on Zealand island." },
+    { "id": "ep:transylvania", "fame": 0.80, "slug": "ro", "ll": [23.6, 46.77], "prompt": "Cluj-Napoca and Brașov are major hubs of Transylvania, a historic highland plateau ringed by which mountain chain?", "answer": "The Carpathians", "decoys": ["The Alps", "The Pyrenees", "The Urals"], "fact": "Transylvania literally means 'across the forest', cradled inside the Carpathian arc in Romania." },
+    { "id": "ep:yucatan", "fame": 0.82, "slug": "mx-3digit", "ll": [-89.62, 20.97], "prompt": "Mérida and Cancún sit on the limestone Yucatán Peninsula, which separates the Gulf of Mexico from which sea?", "answer": "Caribbean Sea", "decoys": ["Pacific Ocean", "Sargasso Sea", "Bering Sea"], "fact": "The Yucatán Peninsula is famous for cenotes (sinkholes) and the Chicxulub crater." },
+    { "id": "ep:tasmania", "fame": 0.84, "slug": "au", "ll": [147.33, -42.88], "prompt": "Tasmania shares its name with the Tasman Sea to its east. What is Tasmania's capital city?", "answer": "Hobart", "decoys": ["Adelaide", "Darwin", "Canberra"], "fact": "Hobart sits on the Derwent estuary in southern Tasmania." },
+    { "id": "ep:baikal-buryatia", "fame": 0.80, "slug": "ru-3digit", "ll": [107.58, 51.83], "prompt": "Ulan-Ude is the capital of Buryatia on the eastern shore of which world-famous Siberian lake?", "answer": "Lake Baikal", "decoys": ["Lake Balkhash", "Lake Ladoga", "Lake Taymyr"], "fact": "The Trans-Siberian Railway hugs Lake Baikal's southern shore between Irkutsk and Ulan-Ude." },
+    { "id": "ep:baja", "fame": 0.64, "slug": "mx-3digit", "ll": [-115.45, 32.62], "prompt": "Tijuana, Mexicali, and La Paz lie on the Baja California Peninsula, separated from mainland Mexico by which gulf?", "answer": "Gulf of California", "decoys": ["Gulf of Mexico", "Gulf of Panama", "Gulf of Campeche"], "fact": "Also called the Sea of Cortez, the Gulf of California stretches 1,100 km east of Baja." },
+    { "id": "ep:rheinland", "fame": 0.78, "slug": "de", "ll": [6.96, 50.94], "prompt": "Germany's Rhineland-Palatinate and North Rhine-Westphalia take their name from the Rhine. In which country does the Rhine rise?", "answer": "Switzerland", "decoys": ["Austria", "France", "Czechia"], "fact": "The Rhine begins in Graubünden in the Swiss Alps before flowing through Lake Constance and Germany." },
+    { "id": "ep:niger-delta", "fame": 0.76, "slug": "ng", "ll": [6.0, 5.3], "prompt": "Both Niger and Nigeria are named after West Africa's mighty Niger River. Which ocean gulf does the Niger Delta empty into?", "answer": "Gulf of Guinea", "decoys": ["Gulf of Aden", "Mozambique Channel", "Red Sea"], "fact": "Port Harcourt and Warri anchor the oil-rich Niger Delta on the Gulf of Guinea." },
+    { "id": "ep:gironde-bordeaux", "fame": 0.66, "slug": "fr", "ll": [-0.58, 44.84], "prompt": "France's Gironde estuary — Europe's largest — is formed just downstream of which famous wine capital?", "answer": "Bordeaux", "decoys": ["Lyon", "Marseille", "Toulouse"], "fact": "The Garonne and Dordogne rivers merge north of Bordeaux to create the wide Gironde estuary." },
+    { "id": "ep:istria", "fame": 0.58, "slug": "hr", "ll": [13.85, 45.25], "prompt": "Pula and Rovinj lie on the heart-shaped Istrian Peninsula jutting into which sea?", "answer": "Adriatic Sea", "decoys": ["Aegean Sea", "Black Sea", "Tyrrhenian Sea"], "fact": "Shared mainly by Croatia with slivers of Slovenia and Italy, Istria anchors the northern Adriatic." },
+    { "id": "ep:crimea", "fame": 0.84, "slug": "ua", "ll": [34.1, 45.3], "prompt": "Sevastopol and Simferopol sit on the Crimean Peninsula separating the Black Sea from which shallower sea?", "answer": "Sea of Azov", "decoys": ["Caspian Sea", "Aegean Sea", "Baltic Sea"], "fact": "The Kerch Strait links the Black Sea and Sea of Azov on Crimea's eastern edge." },
+    { "id": "ep:danube-delta", "fame": 0.62, "slug": "ro", "ll": [29.1, 45.2], "prompt": "Europe's second-largest river delta — a UNESCO wetland labyrinth — sits mostly in which country where the Danube meets the Black Sea?", "answer": "Romania", "decoys": ["Bulgaria", "Hungary", "Serbia"], "fact": "Tulcea is the main gateway to Romania's sprawling Danube Delta." },
+    { "id": "ep:andalusia", "fame": 0.74, "slug": "es-3digit", "ll": [-5.98, 37.39], "prompt": "Seville, Córdoba, and Málaga sit in Andalusia, Spain's southernmost mainland region overlooking which Atlantic-to-Mediterranean strait?", "answer": "Strait of Gibraltar", "decoys": ["Strait of Messina", "Strait of Bonifacio", "English Channel"], "fact": "Andalusia borders both the Atlantic Ocean and the Mediterranean Sea on either side of Gibraltar." },
+    { "id": "ep:galicia-es", "fame": 0.62, "slug": "es-3digit", "ll": [-8.4, 43.0], "prompt": "Vigo, A Coruña, and Santiago de Compostela sit in Galicia, occupying which corner of the Iberian Peninsula?", "answer": "Northwest", "decoys": ["Northeast", "Southeast", "Southwest"], "fact": "Directly north of Portugal, Galicia is known for green hills and deep coastal rías." },
+    { "id": "ep:biobio-cl", "fame": 0.52, "slug": "cl", "ll": [-73.05, -36.82], "prompt": "Chile's Biobío Region takes its name from the Biobío River. Which major southern coastal city sits right at its mouth?", "answer": "Concepción", "decoys": ["Valparaíso", "Antofagasta", "Punta Arenas"], "fact": "Greater Concepción is Chile's second-largest metropolitan area." },
+    { "id": "ep:paraguay-riv", "fame": 0.68, "slug": "py", "ll": [-57.63, -25.28], "prompt": "The Paraguay River bisects Paraguay into the dry Chaco and fertile eastern plains. Which national capital stands on its eastern bank?", "answer": "Asunción", "decoys": ["Montevideo", "La Paz", "Lima"], "fact": "Asunción is one of South America's oldest Spanish-founded cities, sitting right across the river from Argentina." },
+    { "id": "ep:pantanal", "fame": 0.64, "slug": "br", "ll": [-56.6, -17.5], "prompt": "Centered in Brazil's Mato Grosso do Sul and stretching into Bolivia and Paraguay, what is Earth's largest tropical wetland?", "answer": "Pantanal", "decoys": ["Everglades", "Okavango Delta", "Sundarbans"], "fact": "The Pantanal floods seasonally along the upper Paraguay River basin." },
+    { "id": "ep:sundarbans", "fame": 0.66, "slug": "bd", "ll": [89.2, 22.0], "prompt": "Shared by Bangladesh and India's West Bengal, what is the world's largest mangrove forest, home to the Bengal tiger?", "answer": "Sundarbans", "decoys": ["Pantanal", "Okavango Delta", "Mekong Delta"], "fact": "The Sundarbans span the seaward fringe of the Ganges–Brahmaputra–Meghna delta." },
+    { "id": "ep:okavango", "fame": 0.68, "slug": "bw", "ll": [22.9, -19.3], "prompt": "In northern Botswana near Maun, which famous river spills out into a lush inland delta inside the Kalahari instead of reaching the sea?", "answer": "Okavango", "decoys": ["Zambezi", "Limpopo", "Orange"], "fact": "Fed by Angolan highland rains, the Okavango Delta peaks during Botswana's dry winter." },
+    { "id": "ep:deccan", "fame": 0.64, "slug": "in", "ll": [77.5, 16.5], "prompt": "Anchored by Hyderabad, Pune, and Bengaluru, which vast triangular volcanic plateau dominates southern and central India?", "answer": "Deccan Plateau", "decoys": ["Tibetan Plateau", "Anatolian Plateau", "Iranian Plateau"], "fact": "Bounded by the Western and Eastern Ghats, the Deccan covers most of peninsular India." },
+    { "id": "ep:seto-inland", "fame": 0.56, "slug": "jp", "ll": [133.5, 34.3], "prompt": "Framed by Hiroshima, Kobe, and Takamatsu, which calm island-dotted Japanese sea separates Honshu from Shikoku and Kyushu?", "answer": "Seto Inland Sea", "decoys": ["Sea of Okhotsk", "East China Sea", "Yellow Sea"], "fact": "Three great suspension-bridge routes now link Honshu and Shikoku across the Seto Inland Sea." },
+    { "id": "ep:qinghai-tibet", "fame": 0.72, "slug": "cn", "ll": [91.1, 31.5], "prompt": "Nicknamed the 'Third Pole' and source of the Yangtze, Yellow, and Mekong rivers, what is Earth's highest and largest plateau?", "answer": "Tibetan Plateau", "decoys": ["Deccan Plateau", "Altiplano", "Colorado Plateau"], "fact": "Averaging over 4,500 m elevation, the Tibetan Plateau spans Tibet and Qinghai." },
+    { "id": "ep:kimberley-au", "fame": 0.56, "slug": "au", "ll": [125.0, -17.0], "prompt": "Broome and Kununurra sit in the rugged red-rock Kimberley region in the far north of which Australian state?", "answer": "Western Australia", "decoys": ["Queensland", "South Australia", "New South Wales"], "fact": "Western Australia's Kimberley is famous for Bungle Bungle domes and giant Indian Ocean tides." },
+    { "id": "ep:karelian", "fame": 0.52, "slug": "fi", "ll": [31.0, 62.5], "prompt": "Shared historically between Finland and northwestern Russia between the Gulf of Finland and White Sea, what is this lake-studded forested region called?", "answer": "Karelia", "decoys": ["Lapland", "Silesia", "Pomerania"], "fact": "Petrozavodsk is the capital of Russia's Republic of Karelia, while Joensuu anchors Finland's North Karelia." },
+    { "id": "ep:silesia", "fame": 0.54, "slug": "pl", "ll": [17.03, 51.1], "prompt": "Wrocław and Katowice are the twin hubs of which historic coal-and-industry region along the upper Oder River in southwestern Poland?", "answer": "Silesia", "decoys": ["Pomerania", "Galicia", "Transylvania"], "fact": "Lower Silesia centers on Wrocław, while Upper Silesia forms Poland's dense Katowice conurbation." },
+    { "id": "ep:michigan-peninsulas", "fame": 0.74, "slug": "us", "ll": [-84.72, 45.82], "prompt": "The Mackinac Bridge joins Michigan's Upper and Lower Peninsulas where which two Great Lakes meet?", "answer": "Lake Michigan and Lake Huron", "decoys": ["Lake Erie and Lake Ontario", "Lake Superior and Lake Ontario", "Lake Huron and Lake Erie"], "fact": "At 8 km long, the Mackinac Bridge is one of the longest suspension bridges in the Western Hemisphere." },
+    { "id": "ep:hudson-bay", "fame": 0.84, "slug": "ca", "ll": [-85.0, 60.0], "prompt": "Churchill — the 'Polar Bear Capital of the World' in Manitoba — sits on the western shore of which giant Canadian inland sea?", "answer": "Hudson Bay", "decoys": ["Baffin Bay", "Gulf of St. Lawrence", "Beaufort Sea"], "fact": "Hudson Bay covers over 1.2 million km² across northeastern Canada." },
+    { "id": "ep:magdalena-co", "fame": 0.54, "slug": "co", "ll": [-74.8, 10.96], "prompt": "Colombia's Magdalena Department and principal river share a name. Which major Caribbean port sits right at the Magdalena's mouth?", "answer": "Barranquilla", "decoys": ["Cali", "Medellín", "Bucaramanga"], "fact": "Barranquilla grew where the Magdalena River meets the Caribbean Sea." }
+  ],
+  "islandCatalog": [
+    { "id": "isl:great-britain", "name": "Great Britain", "slug": "gb", "cont": "Europe", "fame": 0.96, "hub": "London", "ll": [-1.8, 53.5], "fact": "Europe's largest island comprises England, Scotland, and Wales." },
+    { "id": "isl:greenland", "name": "Greenland", "slug": "gl", "cont": "North America", "fame": 0.96, "hub": "Nuuk", "ll": [-42.0, 72.0], "fact": "The world's largest non-continental island is roughly 80% covered by the Greenland Ice Sheet." },
+    { "id": "isl:iceland", "name": "Iceland", "slug": "is", "cont": "Europe", "fame": 0.96, "hub": "Reykjavík", "ll": [-18.5, 64.9], "fact": "Straddling the Mid-Atlantic Ridge, Iceland is Europe's second-largest island and powered by geothermal energy." },
+    { "id": "isl:ireland", "name": "Ireland", "slug": "ie", "cont": "Europe", "fame": 0.95, "hub": "Dublin", "ll": [-8.0, 53.3], "fact": "Shared by the Republic of Ireland and Northern Ireland, it is Europe's third-largest island." },
+    { "id": "isl:madagascar", "name": "Madagascar", "slug": "mg", "cont": "Africa", "fame": 0.94, "hub": "Antananarivo", "ll": [46.8, -19.0], "fact": "The world's fourth-largest island sits across the Mozambique Channel off southeastern Africa." },
+    { "id": "isl:java", "name": "Java", "slug": "id", "cont": "Asia", "fame": 0.94, "hub": "Jakarta", "ll": [110.2, -7.4], "fact": "Home to over 150 million people (Jakarta, Bandung, Semarang, Surabaya), Java is Earth's most populous island." },
+    { "id": "isl:bali", "name": "Bali", "slug": "id", "cont": "Asia", "fame": 0.94, "hub": "Denpasar", "ll": [115.18, -8.4], "fact": "Just east of Java, Bali is anchored by Denpasar and volcanic Mount Agung." },
+    { "id": "isl:sicily", "name": "Sicily", "slug": "it-3digit", "cont": "Europe", "fame": 0.94, "hub": "Palermo", "ll": [14.1, 37.6], "fact": "The Mediterranean's largest island, Sicily is home to Palermo, Catania, and Mount Etna." },
+    { "id": "isl:cuba", "name": "Cuba", "slug": null, "cont": "North America", "fame": 0.92, "hub": "Havana", "ll": [-79.5, 21.8], "fact": "The largest island in the Caribbean stretches over 1,200 km south of Florida." },
+    { "id": "isl:crete", "name": "Crete", "slug": "gr-3digit", "cont": "Europe", "fame": 0.90, "hub": "Heraklion", "ll": [24.8, 35.25], "fact": "Greece's largest island, Crete stretches across the southern Aegean Sea." },
+    { "id": "isl:tasmania", "name": "Tasmania", "slug": "au", "cont": "Oceania", "fame": 0.90, "hub": "Hobart", "ll": [146.6, -42.0], "fact": "Australia's island state sits south of Victoria across Bass Strait." },
+    { "id": "isl:sri-lanka", "name": "Sri Lanka", "slug": "lk", "cont": "Asia", "fame": 0.90, "hub": "Colombo", "ll": [80.7, 7.8], "fact": "Known as the 'Teardrop of India', Sri Lanka sits southeast of Tamil Nadu across the Palk Strait." },
+    { "id": "isl:taiwan", "name": "Taiwan", "slug": "tw", "cont": "Asia", "fame": 0.90, "hub": "Taipei", "ll": [121.0, 23.7], "fact": "Taiwan's mountainous spine leaves most cities — Taipei, Taichung, Tainan, Kaohsiung — along its western plain." },
+    { "id": "isl:puerto-rico", "name": "Puerto Rico", "slug": null, "cont": "North America", "fame": 0.90, "hub": "San Juan", "ll": [-66.5, 18.22], "fact": "The easternmost of the Greater Antilles, Puerto Rico is anchored by historic San Juan." },
+    { "id": "isl:cyprus", "name": "Cyprus", "slug": "cy", "cont": "Europe", "fame": 0.86, "hub": "Nicosia", "ll": [33.3, 35.1], "fact": "The third-largest island in the Mediterranean lies just south of Turkey and west of Lebanon." },
+    { "id": "isl:honshu", "name": "Honshu", "slug": "jp", "cont": "Asia", "fame": 0.86, "hub": "Tokyo", "ll": [138.0, 36.2], "fact": "Japan's largest and main island holds Tokyo, Osaka, Kyoto, Nagoya, and Mount Fuji." },
+    { "id": "isl:hokkaido", "name": "Hokkaido", "slug": "jp", "cont": "Asia", "fame": 0.82, "hub": "Sapporo", "ll": [142.8, 43.4], "fact": "Hokkaido is Japan's northernmost main island, anchored by Sapporo and Asahikawa." },
+    { "id": "isl:sumatra", "name": "Sumatra", "slug": "id", "cont": "Asia", "fame": 0.82, "hub": "Medan", "ll": [101.5, -0.5], "fact": "Indonesia's westernmost giant island, Sumatra stretches from Banda Aceh through Medan and Padang to Lampung." },
+    { "id": "isl:kalimantan", "name": "Borneo (Kalimantan)", "slug": "id", "cont": "Asia", "fame": 0.82, "hub": "Balikpapan", "ll": [114.5, 0.5], "fact": "Borneo is the world's third-largest island, shared by Indonesia (Kalimantan), Malaysia (Sabah & Sarawak), and Brunei." },
+    { "id": "isl:south-island", "name": "New Zealand's South Island", "slug": "nz", "cont": "Oceania", "fame": 0.82, "hub": "Christchurch", "ll": [170.8, -43.5], "fact": "New Zealand's larger but less populous main island holds the Southern Alps, Christchurch, and Queenstown." },
+    { "id": "isl:north-island", "name": "New Zealand's North Island", "slug": "nz", "cont": "Oceania", "fame": 0.82, "hub": "Auckland", "ll": [175.6, -38.6], "fact": "Home to Auckland and Wellington, North Island holds over three-quarters of New Zealand's population." },
+    { "id": "isl:sardinia", "name": "Sardinia", "slug": "it-3digit", "cont": "Europe", "fame": 0.80, "hub": "Cagliari", "ll": [9.0, 40.1], "fact": "West of mainland Italy and south of Corsica, Sardinia's capital is Cagliari." },
+    { "id": "isl:mallorca", "name": "Mallorca", "slug": "es-3digit", "cont": "Europe", "fame": 0.80, "hub": "Palma", "ll": [3.0, 39.6], "fact": "Mallorca is the largest of Spain's Balearic Islands in the western Mediterranean." },
+    { "id": "isl:corsica", "name": "Corsica", "slug": "fr", "cont": "Europe", "fame": 0.80, "hub": "Ajaccio", "ll": [9.05, 42.15], "fact": "Mountainous Corsica belongs to France, just north of Sardinia across the Strait of Bonifacio." },
+    { "id": "isl:tenerife", "name": "Tenerife", "slug": "es-3digit", "cont": "Europe", "fame": 0.80, "hub": "Santa Cruz de Tenerife", "ll": [-16.6, 28.3], "fact": "Tenerife is the largest Canary Island and home to Spain's highest peak, Mount Teide." },
+    { "id": "isl:tierra-del-fuego", "name": "Tierra del Fuego", "slug": "ar-3digit", "cont": "South America", "fame": 0.80, "hub": "Ushuaia", "ll": [-68.5, -54.2], "promptCountry": "Argentina & Chile", "fact": "Split between Chile and Argentina, Tierra del Fuego holds Ushuaia — one of Earth's southernmost cities." },
+    { "id": "isl:oahu", "name": "Oahu", "slug": "us", "cont": "Oceania", "fame": 0.82, "hub": "Honolulu", "ll": [-157.98, 21.46], "fact": "Nicknamed 'The Gathering Place', Oahu holds Honolulu, Pearl Harbor, and two-thirds of Hawaii's residents." },
+    { "id": "isl:malta", "name": "Malta", "slug": "mt", "cont": "Europe", "fame": 0.82, "hub": "Valletta", "ll": [14.43, 35.9], "fact": "Sitting 80 km south of Sicily, limestone-walled Malta is one of Europe's smallest and most historic island states." },
+    { "id": "isl:luzon", "name": "Luzon", "slug": "ph", "cont": "Asia", "fame": 0.78, "hub": "Manila", "ll": [121.0, 16.0], "fact": "Luzon is the Philippines' largest and northernmost main island, home to Metro Manila and Baguio." },
+    { "id": "isl:newfoundland", "name": "Newfoundland", "slug": "ca", "cont": "North America", "fame": 0.78, "hub": "St. John's", "ll": [-56.0, 48.6], "fact": "St. John's on Newfoundland's Avalon Peninsula is the easternmost city in North America." },
+    { "id": "isl:vancouver-island", "name": "Vancouver Island", "slug": "ca", "cont": "North America", "fame": 0.76, "hub": "Victoria", "ll": [-125.5, 49.6], "fact": "Victoria, British Columbia's capital, sits at the southern tip of Vancouver Island." },
+    { "id": "isl:ibiza", "name": "Ibiza", "slug": "es-3digit", "cont": "Europe", "fame": 0.78, "hub": "Eivissa", "ll": [1.43, 38.98], "fact": "Southwest of Mallorca, Ibiza is part of Spain's Balearic Islands." },
+    { "id": "isl:easter-island", "name": "Easter Island (Rapa Nui)", "slug": "cl", "cont": "Oceania", "fame": 0.82, "hub": "Hanga Roa", "ll": [-109.36, -27.11], "fact": "Famous for its monumental moai statues, Rapa Nui lies over 3,500 km west of mainland Chile." },
+    { "id": "isl:galapagos", "name": "Galápagos Islands", "slug": "ec", "cont": "South America", "fame": 0.84, "hub": "Puerto Ayora", "ll": [-90.5, -0.6], "fact": "Straddling the Equator ~1,000 km west of mainland Ecuador, this volcanic archipelago inspired Darwin." },
+    { "id": "isl:okinawa", "name": "Okinawa", "slug": "jp", "cont": "Asia", "fame": 0.76, "hub": "Naha", "ll": [127.95, 26.5], "fact": "The largest of Japan's subtropical Ryukyu Islands, Okinawa is anchored by Naha." },
+    { "id": "isl:kyushu", "name": "Kyushu", "slug": "jp", "cont": "Asia", "fame": 0.74, "hub": "Fukuoka", "ll": [130.9, 32.7], "fact": "Kyushu is Japan's southwestern main island, home to Fukuoka, Kumamoto, and Nagasaki." },
+    { "id": "isl:sulawesi", "name": "Sulawesi", "slug": "id", "cont": "Asia", "fame": 0.74, "hub": "Makassar", "ll": [120.2, -2.0], "fact": "Instantly recognizable by its K-shaped four peninsulas, Sulawesi is anchored by Makassar and Manado." },
+    { "id": "isl:jeju", "name": "Jeju Island", "slug": "kr", "cont": "Asia", "fame": 0.74, "hub": "Jeju City", "ll": [126.55, 33.38], "fact": "South Korea's largest island is a volcanic shield crowned by Hallasan south of the Korean Peninsula." },
+    { "id": "isl:phuket", "name": "Phuket", "slug": "th", "cont": "Asia", "fame": 0.76, "hub": "Phuket Town", "ll": [98.36, 7.96], "fact": "Thailand's largest island sits off the Andaman Sea coast linked to the mainland by the Sarasin Bridge." },
+    { "id": "isl:madeira", "name": "Madeira", "slug": "pt", "cont": "Europe", "fame": 0.74, "hub": "Funchal", "ll": [-16.96, 32.74], "fact": "A steep volcanic Portuguese island in the Atlantic northwest of the Canaries, Madeira is anchored by Funchal." },
+    { "id": "isl:rhodes", "name": "Rhodes", "slug": "gr-3digit", "cont": "Europe", "fame": 0.72, "hub": "Rhodes Town", "ll": [28.0, 36.2], "fact": "The largest of Greece's Dodecanese Islands sits just 18 km off Turkey's southwestern coast." },
+    { "id": "isl:mindanao", "name": "Mindanao", "slug": "ph", "cont": "Asia", "fame": 0.70, "hub": "Davao", "ll": [125.0, 7.8], "fact": "Mindanao is the Philippines' major southern island, home to Davao and Cagayan de Oro." },
+    { "id": "isl:gran-canaria", "name": "Gran Canaria", "slug": "es-3digit", "cont": "Europe", "fame": 0.70, "hub": "Las Palmas", "ll": [-15.58, 27.96], "fact": "Round and mountainous, Gran Canaria is anchored by Las Palmas, the Canary Islands' most populous city." },
+    { "id": "isl:hainan", "name": "Hainan", "slug": "cn", "cont": "Asia", "fame": 0.68, "hub": "Haikou", "ll": [109.7, 19.2], "fact": "China's southernmost tropical island province is anchored by Haikou and Sanya." },
+    { "id": "isl:baffin", "name": "Baffin Island", "slug": "ca", "cont": "North America", "fame": 0.68, "hub": "Iqaluit", "ll": [-73.0, 68.5], "fact": "Canada's largest island — and Earth's fifth-largest — holds Iqaluit, capital of Nunavut." },
+    { "id": "isl:faroe", "name": "Faroe Islands", "slug": "fo", "cont": "Europe", "fame": 0.68, "hub": "Tórshavn", "ll": [-6.9, 62.0], "fact": "An 18-island volcanic archipelago in the North Atlantic halfway between Scotland and Iceland." },
+    { "id": "isl:svalbard", "name": "Svalbard (Spitsbergen)", "slug": "no", "cont": "Europe", "fame": 0.68, "hub": "Longyearbyen", "ll": [16.5, 78.2], "fact": "Norway's high-Arctic archipelago hosts Longyearbyen and the Global Seed Vault above 78°N." },
+    { "id": "isl:corfu", "name": "Corfu", "slug": "gr-3digit", "cont": "Europe", "fame": 0.66, "hub": "Corfu Town", "ll": [19.86, 39.62], "fact": "Greece's northernmost Ionian island hugs the coast of southern Albania." },
+    { "id": "isl:azores", "name": "Azores (São Miguel)", "slug": "pt", "cont": "Europe", "fame": 0.66, "hub": "Ponta Delgada", "ll": [-25.5, 37.78], "fact": "Mid-Atlantic volcanic archipelago belonging to Portugal, anchored by Ponta Delgada on São Miguel." },
+    { "id": "isl:cebu", "name": "Cebu", "slug": "ph", "cont": "Asia", "fame": 0.64, "hub": "Cebu City", "ll": [123.85, 10.3], "fact": "A narrow island in the Central Visayas, Cebu is the Philippines' second-largest metro hub." },
+    { "id": "isl:penang", "name": "Penang Island", "slug": "my", "cont": "Asia", "fame": 0.64, "hub": "George Town", "ll": [100.27, 5.38], "fact": "Off northwestern Peninsular Malaysia, Penang is linked to the mainland by two long bridges." },
+    { "id": "isl:lombok", "name": "Lombok", "slug": "id", "cont": "Asia", "fame": 0.62, "hub": "Mataram", "ll": [116.35, -8.65], "fact": "Just east of Bali across the Wallace Line, Lombok is dominated by volcanic Mount Rinjani." },
+    { "id": "isl:sakhalin", "name": "Sakhalin", "slug": "ru-3digit", "cont": "Asia", "fame": 0.62, "hub": "Yuzhno-Sakhalinsk", "ll": [142.8, 50.5], "fact": "Sakhalin is Russia's largest island, stretching north of Hokkaido in the Sea of Okhotsk." },
+    { "id": "isl:zealand", "name": "Zealand (Sjælland)", "slug": "dk", "cont": "Europe", "fame": 0.60, "hub": "Copenhagen", "ll": [11.9, 55.6], "fact": "Denmark's most populous island, Zealand hosts Copenhagen on its eastern shore." },
+    { "id": "isl:pei", "name": "Prince Edward Island", "slug": "ca", "cont": "North America", "fame": 0.60, "hub": "Charlottetown", "ll": [-63.2, 46.3], "fact": "Canada's smallest province sits in the Gulf of St. Lawrence, linked to New Brunswick by the Confederation Bridge." },
+    { "id": "isl:palawan", "name": "Palawan", "slug": "ph", "cont": "Asia", "fame": 0.58, "hub": "Puerto Princesa", "ll": [118.7, 9.8], "fact": "A long slender island stretching southwest toward Borneo, famed for El Nido and limestone karsts." },
+    { "id": "isl:timor", "name": "Timor", "slug": "id", "cont": "Asia", "fame": 0.58, "hub": "Kupang", "ll": [124.5, -9.4], "promptCountry": "Indonesia & Timor-Leste", "fact": "Split between Indonesia's West Timor (Kupang) and independent Timor-Leste (Dili), Timor faces northern Australia." },
+    { "id": "isl:shikoku", "name": "Shikoku", "slug": "jp", "cont": "Asia", "fame": 0.56, "hub": "Matsuyama", "ll": [133.5, 33.7], "fact": "Shikoku is the smallest of Japan's four main islands, across the Seto Inland Sea from Honshu." },
+    { "id": "isl:chiloe", "name": "Chiloé Island", "slug": "cl", "cont": "South America", "fame": 0.54, "hub": "Castro", "ll": [-73.8, -42.6], "fact": "Famous for wooden churches and stilt houses (palafitos), Chiloé is Chile's second-largest island." },
+    { "id": "isl:gotland", "name": "Gotland", "slug": "se", "cont": "Europe", "fame": 0.50, "hub": "Visby", "ll": [18.5, 57.5], "fact": "Gotland is Sweden's largest island, sitting right in the middle of the Baltic Sea." },
+    { "id": "isl:funen", "name": "Funen (Fyn)", "slug": "dk", "cont": "Europe", "fame": 0.50, "hub": "Odense", "ll": [10.35, 55.35], "fact": "Sitting directly between Jutland and Zealand, Denmark's third-largest island is home to Odense." },
+    { "id": "isl:saaremaa", "name": "Saaremaa", "slug": "ee", "cont": "Europe", "fame": 0.48, "hub": "Kuressaare", "ll": [22.5, 58.4], "fact": "Estonia's largest island guards the mouth of the Gulf of Riga in the Baltic Sea." },
+    { "id": "isl:bornholm", "name": "Bornholm", "slug": "dk", "cont": "Europe", "fame": 0.46, "hub": "Rønne", "ll": [14.9, 55.13], "fact": "Lying far east in the Baltic Sea south of Sweden, rocky Bornholm belongs to Denmark." },
+    { "id": "isl:kangaroo-island", "name": "Kangaroo Island", "slug": "au", "cont": "Oceania", "fame": 0.52, "hub": "Kingscote", "ll": [137.2, -35.8], "fact": "Australia's third-largest island lies just southwest of Adelaide off South Australia." },
+    { "id": "isl:flores", "name": "Flores", "slug": "id", "cont": "Asia", "fame": 0.44, "hub": "Labuan Bajo", "ll": [121.4, -8.65], "fact": "Part of East Nusa Tenggara, Flores is famous for Kelimutu's crater lakes and the gateway to Komodo." },
+    { "id": "isl:panay", "name": "Panay", "slug": "ph", "cont": "Asia", "fame": 0.46, "hub": "Iloilo City", "ll": [122.5, 11.15], "fact": "A triangular island in the Western Visayas anchored by Iloilo City and Boracay off its northern tip." },
+    { "id": "isl:negros", "name": "Negros", "slug": "ph", "cont": "Asia", "fame": 0.46, "hub": "Bacolod", "ll": [123.0, 10.0], "fact": "Known as the Philippines' 'Sugarbowl', Negros sits directly west of Cebu." },
+    { "id": "isl:stewart-island", "name": "Stewart Island (Rakiura)", "slug": "nz", "cont": "Oceania", "fame": 0.44, "hub": "Oban", "ll": [167.9, -47.0], "fact": "New Zealand's third-largest island sits south of South Island across Foveaux Strait." }
+  ]
+}

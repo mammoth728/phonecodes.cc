@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>phonecodes.cc — Phone Code Atlas &amp; Trainer</title>
+  <meta name="description" content="Free interactive phone code atlas and moving-duel trainer (GeoGuessr). 83 countries &amp; 794 decks ranked by competitive map weights × street-sign findability, map-matched city labels, +Dial codes, and Goiás Cow Millionaire." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://phonecodes.cc/" />
+  <meta name="theme-color" content="#629924" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="phonecodes.cc" />
+  <meta property="og:url" content="https://phonecodes.cc/" />
+  <meta property="og:title" content="phonecodes.cc — Phone Code Atlas &amp; Trainer" />
+  <meta property="og:description" content="83 countries &amp; 794 decks ranked for moving duels (comp map weights × street-sign findability), map-matched city labels for passive placename training, and Goiás Cow Millionaire." />
+  <meta property="og:image" content="https://phonecodes.cc/og-card.png?v=7" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="phonecodes.cc — Phone Code Atlas &amp; Trainer" />
+  <meta name="twitter:description" content="83 countries &amp; 794 decks ranked for moving duels (comp map weights × street-sign findability), map-matched city labels for passive placename training, and Goiás Cow Millionaire." />
+  <meta name="twitter:image" content="https://phonecodes.cc/og-card.png?v=7" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "phonecodes.cc",
+      "alternateName": ["AreaCodes GG", "GeoGuessr Area Codes Quiz", "GeoGuessr Phone Code Trainer"],
+      "url": "https://phonecodes.cc/",
+      "image": "https://phonecodes.cc/og-card.png?v=7",
+      "description": "Free interactive phone code atlas and moving-duel trainer (GeoGuessr). 83 countries & 794 decks ranked by competitive map weights × street-sign findability, map-matched city labels, +Dial codes, and Goiás Cow Millionaire.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='5' fill='%23262421'/%3E%3Crect x='2' y='2' width='32' height='5' rx='2' fill='%23629924'/%3E%3Cpath fill='%23e6e3de' d='M18 9.5C13.3 9.5 9.5 13.3 9.5 18c0 5.8 7.1 12.2 8 13a.7.7 0 0 0 1 0c.9-.8 8-7.2 8-13 0-4.7-3.8-8.5-8.5-8.5zm0 11.8a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css?v=20261222l" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Compact Top Bar (48px Desktop / 44px Mobile) + Mobile Bottom 4-Tab Bar -->
+    <header class="app-topbar" aria-label="Primary navigation">
+      <div class="topbar-left">
+        <a href="#/" id="brandLink" class="brand" title="phonecodes.cc — World Atlas">
+          <span class="brand-badge">
+            <svg class="brand-svg" viewBox="0 0 36 36" width="20" height="20" aria-hidden="true">
+              <path fill="#ffffff" d="M18 4C12.2 4 7.5 8.7 7.5 14.5c0 7.1 8.8 15.1 9.9 16.1a.9.9 0 0 0 1.2 0c1.1-1 9.9-9 9.9-16.1C28.5 8.7 23.8 4 18 4zm0 14.8a4.3 4.3 0 1 1 0-8.6 4.3 4.3 0 0 1 0 8.6z"/>
+            </svg>
+          </span>
+          <span class="brand-name">phonecodes<span class="brand-tld">.cc</span></span>
+        </a>
+
+        <div class="search-box-wrap topbar-search-wrap">
+          <div class="search-input-row">
+            <span class="search-ico" aria-hidden="true">/</span>
+            <input
+              id="globalSearchInput"
+              type="search"
+              placeholder="Country, city, or code… (/)"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Search country, city, region, or code"
+            />
+            <button id="globalSearchClear" type="button" class="search-clear hidden" aria-label="Clear search">✕</button>
+          </div>
+          <div id="globalSearchResults" class="search-results hidden" role="listbox" aria-label="Matching countries"></div>
+        </div>
+      </div>
+
+      <nav class="app-nav" aria-label="App sections">
+        <div class="nav-tabs" role="tablist" aria-label="App sections">
+          <button type="button" class="nav-tab active" data-tab="explore" role="tab" aria-selected="true">
+            <span class="nav-lbl">Atlas</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="learn" role="tab" aria-selected="false">
+            <span class="nav-lbl">Train</span>
+            <span id="playDueBadge" class="nav-due-badge hidden"></span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="millionaire" role="tab" aria-selected="false">
+            <span class="nav-lbl">Millionaire</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="geo-millionaire" role="tab" aria-selected="false">
+            <span class="nav-lbl">Geo Millionaire</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="progress" role="tab" aria-selected="false">
+            <span class="nav-lbl">Progress</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="popover-anchor">
+          <button
+            type="button"
+            id="viewPopoverBtn"
+            class="topbar-btn"
+            aria-expanded="false"
+            aria-controls="viewPopover"
+            title="Map style, opacity, pattern speed & export"
+          >
+            <span>⚙</span>
+            <span class="topbar-btn-lbl">Map</span>
+          </button>
+
+          <div id="viewPopover" class="view-popover hidden" role="dialog" aria-label="View settings">
+            <div class="popover-head">
+              <strong>Map &amp; Study Settings</strong>
+              <button type="button" id="viewPopoverCloseBtn" class="popover-close" aria-label="Close settings">✕</button>
+            </div>
+
+            <label class="popover-row">
+              <span>Basemap</span>
+              <select id="basemapSelect">
+                <option value="bright">Vector Bright</option>
+                <option value="liberty">Vector Liberty</option>
+                <option value="positron">Vector Clean</option>
+                <option value="dark">Vector Dark</option>
+                <option value="none">None (Solid)</option>
+              </select>
+            </label>
+
+            <label class="popover-row">
+              <span>Region Fill <strong id="opacityValue" class="opacity-val">36%</strong></span>
+              <input type="range" id="opacitySlider" min="0" max="75" value="36" />
+            </label>
+
+            <label class="popover-row">
+              <span>Map Text</span>
+              <select id="mapTextScaleSelect">
+                <option value="1">1.0×</option>
+                <option value="1.25">1.25×</option>
+                <option value="1.4" selected>1.4×</option>
+                <option value="1.65">1.65×</option>
+                <option value="2">2.0×</option>
+              </select>
+            </label>
+
+            <label class="popover-row">
+              <span>UI Text</span>
+              <select id="uiTextScaleSelect">
+                <option value="normal" selected>Normal</option>
+                <option value="large">Large (+12%)</option>
+                <option value="xlarge">Extra Large (+24%)</option>
+              </select>
+            </label>
+
+            <div id="patternControls" class="popover-pattern hidden">
+              <div class="popover-pattern-head">
+                <span>Pattern Playback</span>
+                <div class="pattern-btns">
+                  <button type="button" id="patternPlayPauseBtn" class="pattern-ctrl-btn" title="Play / Pause pattern">⏸</button>
+                  <button type="button" id="patternReplayBtn" class="pattern-ctrl-btn" title="Replay from start">↺</button>
+                </div>
+              </div>
+              <label class="popover-row">
+                <span>Speed <strong id="patternSpeedValue" class="opacity-val">1.0×</strong></span>
+                <input type="range" id="patternSpeedSlider" min="0.4" max="2.4" step="0.1" value="1" />
+              </label>
+            </div>
+
+            <label id="hideLabelsWrap" class="popover-check">
+              <input type="checkbox" id="hideLabelsToggle" />
+              <span>Hide map labels (peek on hover)</span>
+            </label>
+
+            <div class="popover-actions">
+              <button type="button" id="popoverThemeBtn" class="btn btn-secondary">◐ Paper Theme</button>
+              <button type="button" id="exportPngBtn" class="btn btn-secondary hidden">Export PNG</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="topbarCreditsBtn" type="button" class="topbar-btn" title="Credits, data sources, MIT license &amp; disclaimer" aria-label="About and credits">
+          <span class="topbar-btn-lbl">Credits</span>
+          <span class="mobile-only" aria-hidden="true">ⓘ</span>
+        </button>
+
+        <button id="topbarFeedbackBtn" type="button" class="topbar-btn" title="Help improve phonecodes.cc · Send feedback" aria-label="Send feedback">
+          Feedback
+        </button>
+
+        <button id="themeToggleBtn" type="button" class="topbar-btn" title="Switch between Lichess Charcoal and Cartographic Paper" aria-label="Toggle theme">
+          ◐ Paper
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Full-Bleed App Viewport -->
+    <main class="app-main">
+      <!-- ATLAS VIEW -->
+      <section id="exploreView" class="split-view">
+        <div id="exploreMapViewport" class="map-viewport">
+          <div id="sharedMapContainer" class="map-canvas"></div>
+
+          <!-- Top-left floating breadcrumb -->
+          <div class="map-float-top-left">
+            <div class="explore-nav-row">
+              <button type="button" id="exploreBackBtn" class="float-back-btn hidden" title="Step back one level (Esc / Backspace)">← Back</button>
+              <nav id="exploreBreadcrumb" class="explore-breadcrumb hidden" aria-label="Current location"></nav>
+            </div>
+          </div>
+
+          <!-- Top-right floating pattern quick button -->
+          <div class="map-float-top-right">
+            <button type="button" id="patternQuickBtn" class="float-btn hidden" title="Animate numeric phone pattern (P)">
+              ▶ Pattern
+            </button>
+          </div>
+
+          <div id="hoverPill" class="hover-pill float-hover-pill hidden"></div>
+
+          <button
+            type="button"
+            id="desktopPanelToggle"
+            class="desktop-panel-toggle"
+            aria-expanded="true"
+            title="Collapse inspector panel"
+          >
+            ▶
+          </button>
+        </div>
+
+        <!-- Unified Inspector Panel (Right Rail on Desktop / Draggable Bottom Sheet on Mobile) -->
+        <aside id="inspectorSheet" class="inspector-sheet" data-snap="peek" aria-label="Explorer inspector">
+          <div class="sidebar-resizer" data-sidebar-resizer role="separator" aria-orientation="vertical" aria-label="Resize sidebar" title="Drag to resize sidebar (double-click to reset)"></div>
+          <button
+            type="button"
+            id="sheetHandle"
+            class="sheet-handle"
+            aria-label="Drag or tap to resize panel"
+            aria-expanded="false"
+          >
+            <span class="sheet-grab-bar"></span>
+          </button>
+          <div id="sidebarContent" class="sheet-body"></div>
+        </aside>
+      </section>
+
+      <!-- LEARN VIEW -->
+      <section id="learnView" class="split-view hidden">
+        <div id="learnMapViewport" class="map-viewport">
+          <div id="quizCursorTag" class="quiz-cursor-tag hidden" aria-hidden="true"></div>
+
+          <div class="quiz-float-hud">
+            <div id="speedrunBar" class="speedrun-bar hidden">
+              <div class="speedrun-bar-left">
+                <span class="speedrun-tag">⚡ SPEEDRUN</span>
+                <span id="speedrunProgressText" class="small-text">Lv 1 / 19</span>
+              </div>
+              <div class="speedrun-bar-right">
+                <span id="speedrunHearts" class="speedrun-hearts">❤️❤️❤️</span>
+                <span id="speedrunClockText" class="speedrun-clock">0.0s</span>
+                <button type="button" id="speedrunStopBtn" class="btn btn-xs">Stop</button>
+              </div>
+            </div>
+            <div class="quiz-banner-row">
+              <div id="quizLevelBanner" class="quiz-level-banner hidden"></div>
+              <div class="quiz-direction-toggle quiz-hud-dir" id="quizDirectionToggle" role="group" aria-label="Quiz direction">
+                <button type="button" class="level-btn active" data-quiz-dir="code-to-map">Code → Map</button>
+                <button type="button" class="level-btn" data-quiz-dir="map-to-code">Map → Code</button>
+                <button type="button" class="level-btn" data-quiz-dir="mixed">Mixed</button>
+              </div>
+            </div>
+            <div class="quiz-hud">
+              <div class="quiz-prompt-block">
+                <span id="quizCountryFlag" class="quiz-flag-hero hidden" aria-hidden="true"></span>
+                <span class="quiz-prompt-label">FIND CODE</span>
+                <span id="quizTargetCode" class="quiz-target-code">—</span>
+                <span id="quizTargetGroup" class="quiz-target-badge"></span>
+              </div>
+              <div class="quiz-stats">
+                <div class="stat-box">
+                  <span class="stat-val" id="quizProgressText">0 / 0</span>
+                  <span class="stat-lbl">Progress</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-val" id="quizAccuracyText">100%</span>
+                  <span class="stat-lbl">Accuracy</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-val" id="quizStreakText">0</span>
+                  <span class="stat-lbl">Streak</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-val" id="quizTimerText">0.0s</span>
+                  <span class="stat-lbl">Time</span>
+                </div>
+              </div>
+              <div class="quiz-controls">
+                <button id="quizHardBtn" type="button" class="btn btn-secondary btn-xs" aria-pressed="false" title="Hard Mode: hide basemap city names &amp; unsolved region borders (H)">Hard</button>
+                <button id="quizHintBtn" type="button" class="btn btn-secondary btn-xs" title="Show the answer for this question (counts as a mistake)">Hint</button>
+                <button id="quizPatternBtn" type="button" class="btn btn-secondary btn-xs hidden" title="Animate numeric phone pattern (P)">▶ Pattern</button>
+                <button id="quizPeekBtn" type="button" class="btn btn-secondary btn-xs" title="Pause and show all codes on the map to study (restarts round)">Study</button>
+                <button id="quizRestartBtn" type="button" class="btn btn-primary btn-xs" title="Restart this round">↺ Restart</button>
+              </div>
+            </div>
+            <div class="quiz-progress-track">
+              <div id="quizProgressFill" class="quiz-progress-fill" style="width: 0%"></div>
+            </div>
+            <div id="quizChoiceRow" class="quiz-choice-row hidden" role="group" aria-label="Choose matching area code"></div>
+            <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+            <div id="quizSummary" class="quiz-summary hidden"></div>
+          </div>
+
+          <!-- Millionaire Speedrun Stage -->
+          <div id="millionaireHud" class="millionaire-float-hud hidden" aria-live="polite">
+            <div class="mill-top-bar">
+              <div class="mill-top-badges">
+                <span id="millRungBadge" class="mill-rung-badge">Q 1 / 15</span>
+                <span id="millStakeBadge" class="mill-stake-badge">100 cows</span>
+                <span id="millBankBadge" class="mill-bank-badge">Bank: 0</span>
+              </div>
+              <div class="mill-top-right">
+                <span id="millClockText" class="speedrun-clock">0.0s</span>
+                <button type="button" id="millCashOutBtn" class="btn btn-xs btn-secondary" title="Walk away with your banked Goiás Cows">Cash Out</button>
+              </div>
+            </div>
+
+            <div class="mill-question-box">
+              <div class="mill-question-head">
+                <div id="millFlagHero" class="mill-flag-hero" aria-hidden="true">🌎</div>
+                <div class="mill-question-copy">
+                  <div id="millCountryTag" class="mill-country-tag">🌎</div>
+                  <div id="millPromptText" class="mill-prompt-text">Loading question…</div>
+                </div>
+              </div>
+              <div id="millHintBanner" class="mill-hint-banner hidden"></div>
+              <div id="millAudienceChart" class="mill-audience-chart hidden" aria-live="polite"></div>
+            </div>
+
+            <div class="mill-hud-lifelines" aria-label="Lifelines">
+              <button type="button" id="millMobFiftyBtn" class="mill-lifeline-btn" title="Remove 2 wrong answers (5)">50:50</button>
+              <button type="button" id="millMobAudienceBtn" class="mill-lifeline-btn" title="Ask the Audience">📊 Audience</button>
+              <button type="button" id="millMobHintBtn" class="mill-lifeline-btn" title="Phone a GeoGuessr friend">📞 Friend</button>
+            </div>
+
+            <div id="millChoicesGrid" class="mill-choices-grid" role="group" aria-label="Millionaire answers"></div>
+
+            <div class="mill-footer-row">
+              <div id="millFeedback" class="mill-feedback"></div>
+              <button type="button" id="millNextBtn" class="btn btn-primary btn-xs hidden">Next →</button>
+            </div>
+          </div>
+
+          <!-- 80s Arcade Highscore Overlay -->
+          <div id="millArcadeOverlay" class="mill-arcade-overlay hidden" role="dialog" aria-label="80s Arcade Highscores">
+            <div class="arcade-cabinet">
+              <div class="arcade-header">
+                <div id="arcadeMarquee" class="arcade-marquee">GOIÁS COW MILLIONAIRE</div>
+                <div id="arcadeSubBanner" class="arcade-sub">ALL-TIME SPEEDRUN HALL OF FAME</div>
+              </div>
+
+              <div id="arcadeRunSummary" class="arcade-run-summary hidden"></div>
+
+              <form id="arcadeNameForm" class="arcade-name-form hidden">
+                <label class="arcade-name-label" for="arcadeNameInput">ENTER INITIALS / HANDLE</label>
+                <div class="arcade-name-row">
+                  <input
+                    id="arcadeNameInput"
+                    type="text"
+                    maxlength="12"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="PLAYER 1"
+                  />
+                  <button type="submit" class="arcade-btn arcade-btn-save">SAVE SCORE</button>
+                </div>
+              </form>
+
+              <div id="arcadeSavedRank" class="arcade-saved-rank hidden"></div>
+
+              <div class="arcade-board-wrap">
+                <table class="arcade-table">
+                  <thead>
+                    <tr>
+                      <th>RNK</th>
+                      <th>NAME</th>
+                      <th id="arcadeUnitCol">🐄 COWS</th>
+                      <th>TIME</th>
+                    </tr>
+                  </thead>
+                  <tbody id="arcadeTableBody"></tbody>
+                </table>
+              </div>
+
+              <div class="arcade-actions">
+                <button type="button" id="arcadePlayAgainBtn" class="arcade-btn arcade-btn-play">▶ PLAY AGAIN</button>
+                <button type="button" id="arcadeCloseBtn" class="arcade-btn">✕ CLOSE</button>
+              </div>
+
+              <div id="arcadePollPrompt" class="arcade-poll-prompt hidden">
+                <span>Help us improve: quick 5-sec country findability vote?</span>
+                <button type="button" id="arcadeOpenPollBtn" class="btn btn-xs btn-secondary">🗳️ Vote</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside id="learnSheet" class="inspector-sheet learn-sheet" data-snap="peek">
+          <div class="sidebar-resizer" data-sidebar-resizer role="separator" aria-orientation="vertical" aria-label="Resize sidebar" title="Drag to resize sidebar (double-click to reset)"></div>
+          <button
+            type="button"
+            id="learnSheetHandle"
+            class="sheet-handle mobile-only"
+            aria-label="Expand or collapse play panel"
+            aria-expanded="false"
+          >
+            <span class="sheet-grab-bar"></span>
+          </button>
+          <div class="sheet-body">
+            <div class="sidebar-section">
+              <div class="sidebar-head-row" id="learnSidebarHeader">
+                <div class="learn-header-left">
+                  <button type="button" id="learnBackToDecksBtn" class="link-btn hidden">← Decks</button>
+                  <strong id="learnPanelTitle" class="learn-panel-title">Decks</strong>
+                </div>
+                <button type="button" id="learnBackExploreBtn" class="link-btn">← Atlas</button>
+              </div>
+
+              <div id="callingCodesPanel" class="hidden">
+                <p class="calling-panel-intro">International dialing codes (+45, +81, +254…) &amp; flags — official Street View + China:</p>
+                <div id="callingCodesList" class="calling-codes-list"></div>
+              </div>
+
+              <div id="campaignPanel">
+                <div class="campaign-filter-row">
+                  <div class="campaign-country-wrap">
+                    <select id="campaignCountrySelect" class="campaign-country-select" aria-label="Filter decks by country"></select>
+                    <button type="button" id="campaignCountryClearBtn" class="country-clear-btn hidden" title="Clear country filter (back to all countries)" aria-label="Back to all countries">✕</button>
+                  </div>
+                  <input
+                    type="search"
+                    id="campaignSearchInput"
+                    class="campaign-search-input"
+                    placeholder="Search decks (mex 8, br 5x, +39)…"
+                    autocomplete="off"
+                  />
+                </div>
+                <div id="campaignEpisodeTabs" class="episode-tabs" role="tablist" aria-label="Deck categories"></div>
+                <div class="campaign-summary-row">
+                  <div id="campaignEpisodeSummary" class="campaign-episode-summary"></div>
+                  <button type="button" id="startSpeedrunBtn" class="btn btn-speedrun btn-xs">⚡ Speedrun</button>
+                </div>
+                <div id="campaignLevelList" class="campaign-level-list"></div>
+                <div id="campaignFooterActions" class="campaign-footer-actions">
+                  <button type="button" id="openCustomScopeBtn" class="link-btn campaign-secondary-link">⚙ Custom prefix mix…</button>
+                  <button type="button" id="openCallingCodesBtn" class="link-btn campaign-secondary-link">+Dial codes (world)</button>
+                </div>
+              </div>
+
+              <div id="customScopePanel" class="hidden">
+                <label class="country-picker learn-country-picker">
+                  <span class="small-text muted">Country</span>
+                  <select id="quizCountrySelect"></select>
+                </label>
+
+                <div id="countryQuickDecks" class="country-quick-decks hidden"></div>
+
+                <div id="quizLevelToggle" class="level-toggle hidden" role="group" aria-label="Quiz detail level"></div>
+
+                <div class="sidebar-head-row" style="margin-top: 12px;">
+                  <strong class="small-text">Custom Prefix Scope</strong>
+                  <div class="mini-links">
+                    <button id="quizSelectAllBtn" type="button" class="link-btn">All</button>
+                    <span>·</span>
+                    <button id="quizSelectNoneBtn" type="button" class="link-btn">None</button>
+                  </div>
+                </div>
+                <div id="quizGroupCheckboxes" class="quiz-group-list"></div>
+              </div>
+
+              <div id="millionairePanel" class="hidden">
+                <div class="campaign-action-row">
+                  <button type="button" id="millNewRunBtn" class="btn btn-millionaire btn-xs">▶ New Run</button>
+                  <button type="button" id="millHighscoresBtn" class="btn btn-secondary btn-xs">High Scores</button>
+                </div>
+
+                <div class="mill-lifelines-row hidden" id="millLifelines">
+                  <button type="button" id="millLifeFiftyBtn" class="mill-lifeline-btn" title="Remove 2 wrong answers (5)">50:50</button>
+                  <button type="button" id="millLifeAudienceBtn" class="mill-lifeline-btn" title="Ask the Audience — difficulty-scaled poll">Audience</button>
+                  <button type="button" id="millLifeHintBtn" class="mill-lifeline-btn" title="Phone a GeoGuessr friend for a clue">Friend</button>
+                </div>
+
+                <div class="mill-ladder-head">
+                  <span id="millLadderTitle">GOIÁS COW LADDER</span>
+                  <span class="muted small-text">★ Safe: 1k / 32k</span>
+                </div>
+                <div id="millLadderList" class="mill-ladder-list"></div>
+                <div id="millGlobalStats" class="muted small-text mill-global-stats"></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- PROGRESS VIEW -->
+      <section id="progressView" class="progress-view hidden">
+        <div id="progressContent" class="progress-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Credits, Shoutouts & Disclaimer Modal -->
+  <div id="creditsModal" class="credits-modal hidden" role="dialog" aria-modal="true" aria-labelledby="creditsModalTitle">
+    <div class="credits-card">
+      <div class="credits-modal-head">
+        <h2 id="creditsModalTitle" class="brand-wordmark">phonecodes<span class="brand-tld">.cc</span></h2>
+        <button type="button" id="creditsModalCloseBtn" class="popover-close" aria-label="Close credits">✕</button>
+      </div>
+      <div class="credits-tabs" role="tablist" aria-label="About sections">
+        <button type="button" class="credits-tab active" data-credits-tab="credits" role="tab" aria-selected="true">Credits &amp; Sources</button>
+        <button type="button" class="credits-tab" data-credits-tab="hood" role="tab" aria-selected="false">Under the Hood</button>
+      </div>
+      <div id="creditsPaneMain">
+      <p class="credits-lead">
+        Phone area-code atlas, pattern explorer, <strong>Goiás Cow Millionaire</strong>, and <strong>Geo Millionaire</strong> trainer built for moving duels.
+      </p>
+
+      <div class="credits-section">
+        <h3>Community &amp; Inspiration</h3>
+        <ul class="credits-list">
+          <li><strong>Emily</strong> (<a href="https://geo.emily.bz/" target="_blank" rel="noopener noreferrer">geo.emily.bz</a>) — area-code polygons for 29 countries &amp; map-quiz UX inspiration.</li>
+          <li><strong>HelloQuiz</strong> (<a href="https://helloquiz.app/" target="_blank" rel="noopener noreferrer">helloquiz.app</a>) &amp; its quiz authors — area-code polygons for 23 countries.</li>
+          <li><strong>Plonk It</strong>, <strong>LearnableMeta</strong> &amp; the GeoGuessr community (players, mapmakers &amp; streamers) — sign conventions, findability notes, and collective meta inspiration.</li>
+        </ul>
+      </div>
+
+      <div class="credits-section">
+        <h3>How It Was Built (Human + AI) &amp; Open Source</h3>
+        <p>
+          Hand-curated for moving duels by Creator (<a href="https://www.geoguessr.com/user/6a14984e0f49baf293f42303" target="_blank" rel="noopener noreferrer">Profile ↗</a>) — map-matched city labels for passive placename training, competitive map × sign-findability rankings, deck progression &amp; calibrated Millionaire difficulty — built with AI coding tools (<strong>Google Antigravity / Gemini / Claude</strong>) for code &amp; data pipelines.
+        </p>
+        <p>
+          Released under the <strong>MIT License</strong> — anyone in the GeoGuessr community is warmly invited to fork, host, improve labels, or adopt and maintain this project.
+        </p>
+      </div>
+
+      <div class="credits-section">
+        <h3>Data, Maps &amp; Open-Source Sources</h3>
+        <ul class="credits-list">
+          <li><strong>geo.emily.bz</strong> (29 countries) &amp; <strong>HelloQuiz</strong> (23 countries) — community area-code boundaries</li>
+          <li><strong>GADM</strong> &amp; <strong>Wikipedia</strong> — admin boundaries &amp; numbering plans (30 countries, incl. IN, VN, KE, NG, MN, AL, BA, XK, LT, ME, MK, AE)</li>
+          <li><strong>Aliyun DataV</strong> — China prefectural boundaries</li>
+          <li><strong>GeoNames</strong> (<code>cities5000</code> / <code>cities15000</code> / <code>admin1CodesASCII</code>, CC BY 4.0) — city names, populations &amp; capitals</li>
+          <li><strong>Google libphonenumber</strong> (Apache-2.0) — calling &amp; area-code metadata</li>
+          <li><strong>ACW</strong>, <strong>slashP</strong> (<code>Vali</code> / <code>slashpeekbot</code> — AMW &amp; AIW), <strong>Lonanche</strong> (<code>likeacw</code>) &amp; <strong>GeoGuess-Maps</strong> (<code>aaw-5000</code>) — competitive map &amp; Street View exposure weights</li>
+          <li><strong>MapLibre GL JS</strong> (BSD-3-Clause) &amp; <strong>OpenFreeMap / OpenMapTiles / OpenStreetMap</strong> (ODbL) — vector maps</li>
+          <li><strong>Natural Earth</strong> (Public Domain) — world &amp; <code>+Dial</code> boundaries, plus Geo Millionaire rivers, lakes, islands &amp; relief</li>
+          <li><strong>Cloudflare Pages &amp; D1</strong> — hosting &amp; anonymous poll/feedback/deck-stats storage</li>
+        </ul>
+      </div>
+
+      <div class="credits-disclaimer">
+        <strong>Friendly Disclaimer:</strong> Fan-made, non-commercial community study tool (not affiliated with GeoGuessr AB). Boundaries, usefulness ratings, and mobile-trap notes are community-curated approximations — progress and Millionaire highscores save locally in your browser. Optional Community Poll votes and anonymous deck popularity stats store only aggregate counts / hashed browser tokens in Cloudflare D1 (no cookies or personal data).
+      </div>
+      </div>
+
+      <div id="creditsPaneHood" class="hidden">
+        <p class="credits-lead">
+          How rankings, decks, and both Millionaire difficulty curves work under the hood.
+          <a href="/how-it-works" class="hood-spec-link">Open full technical spec &amp; rung tables (/how-it-works) →</a>
+        </p>
+
+        <div class="credits-section">
+          <h3>Per-Code Expected Value</h3>
+          <div class="hood-formula">value(c) = [mapWeight × findability × exposure(c) × gain(c)] / cost(c)</div>
+          <p>
+            Blends competitive map weights (<code>ACW</code>, <code>AMW</code>, <code>AIW</code>, <code>likeacw</code>, <code>aaw-5000</code>), street-sign findability, hybrid SV/population exposure, leave-one-out distance gain on <code>5000 · exp(-d / 1492.7 km)</code>, and pattern-orderliness cost (<code>2×</code> penalty on US/Canada).
+          </p>
+        </div>
+
+        <div class="credits-section">
+          <h3>Country Knapsack, 794 Decks &amp; Poll</h3>
+          <p>
+            Countries are ranked by an <strong>18.0-unit effort knapsack</strong> (~one 12–15 code study session) so 395-code countries don't drown out Brazil. Sub-decks whose parent prefix already lands within <code>140 km</code> drop to <code>completionist</code>. Head-to-head Findability Poll votes solve live via a regularized <strong>Bradley-Terry</strong> model in D1.
+          </p>
+        </div>
+
+        <div class="credits-section">
+          <h3>Goiás Cow Millionaire</h3>
+          <div class="hood-formula">codeDifficulty = 0.46·haystack + 0.24·studyPenalty + 0.20·rankFrac + digitBonus + landmarkAdj</div>
+          <p>
+            Decoupled from EV so central cities in small sets (17-code UK, 82-code Turkey) never become <code>1,000,000</code> bosses. Decoys tighten from cross-zone (Q1–Q5) → same 1-digit zone (Q8–Q9) → <strong>4–7 nearest neighbors sharing the same 2-digit prefix</strong> (Q10–Q15). 3-digit Indonesia is Q15-only.
+          </p>
+        </div>
+
+        <div class="credits-section">
+          <h3>Geo Millionaire (107 SV Countries)</h3>
+          <p>
+            <strong>Estonian White Flowers</strong> ladder across <strong>10 archetypes</strong> (<code>2,751</code> map-visible places, <code>297</code> physical features) with basemap labels auto-stripped. Dual-axis scaling tightens both <code>fameScore</code> (<code>1.00 → 0.08</code>) and decoy distance (<code>12,000 → 58 km</code>, down to <code>17 km</code> in compact countries), enforces a strict same-country 4-pin rule on Q5–Q15, applies option-aware calibration (coast/fame matching, tourist-city recognition floor, neighbor-border odd-one-out), and smart <code>50:50</code> keeps the closest spatial rival on Q11+.
+          </p>
+        </div>
+
+        <a href="/how-it-works" class="hood-spec-cta">Open full technical spec &amp; rung tables (/how-it-works) →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Community Findability Poll Modal -->
+  <div id="pollModal" class="credits-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pollModalTitle">
+    <div class="credits-card poll-card">
+      <div class="credits-modal-head">
+        <h2 id="pollModalTitle">Community Poll · Findability</h2>
+        <button type="button" id="pollModalCloseBtn" class="popover-close" aria-label="Close poll">✕</button>
+      </div>
+      <p class="poll-question">
+        In a moving GeoGuessr round, where is it <strong>easier</strong> to find a phone number with a useful area code?
+      </p>
+      <p class="muted small-text poll-sub">
+        Think landlines / regional signs — not drowned out by nationwide mobile or toll-free numbers. Votes help tune country usefulness rankings.
+      </p>
+
+      <div class="poll-pair-grid">
+        <button type="button" id="pollCardA" class="poll-country-card">
+          <span id="pollFlagA" class="poll-flag">🇦🇷</span>
+          <span id="pollNameA" class="poll-name">Argentina</span>
+          <span id="pollCodeA" class="poll-code">+54</span>
+        </button>
+        <div class="poll-vs" aria-hidden="true">vs</div>
+        <button type="button" id="pollCardB" class="poll-country-card">
+          <span id="pollFlagB" class="poll-flag">🇷🇺</span>
+          <span id="pollNameB" class="poll-name">Russia</span>
+          <span id="pollCodeB" class="poll-code">+7</span>
+        </button>
+      </div>
+
+      <div class="poll-secondary-row">
+        <button type="button" id="pollTieBtn" class="btn btn-xs btn-secondary">≈ Roughly Equal</button>
+        <button type="button" id="pollSkipBtn" class="btn btn-xs">Skip / Unsure →</button>
+        <button type="button" id="pollStandingsToggleBtn" class="btn btn-xs btn-secondary">Standings</button>
+      </div>
+
+      <div id="pollStatusText" class="poll-status-text muted small-text" aria-live="polite"></div>
+
+      <div id="pollStandingsBox" class="poll-standings-box hidden"></div>
+    </div>
+  </div>
+
+  <noscript>
+    <main style="max-width:780px;margin:24px auto;padding:20px;font-family:system-ui,sans-serif;line-height:1.5;">
+      <h1>phonecodes.cc — GeoGuessr Phone Code Quiz &amp; Area Code Atlas</h1>
+      <p>
+        Please enable JavaScript to use the interactive vector map. phonecodes.cc is a free study atlas and quiz trainer covering
+        <strong>83 area-code countries</strong> (<strong>3,405 named area codes</strong> across <strong>794 drill decks</strong>),
+        <strong>107 international dialing codes (+Dial)</strong>, geographic numbering pattern sweeps, and <strong>Goiás Cow Millionaire</strong>.
+      </p>
+      <h2>Area-Code Countries Included</h2>
+      <p>
+        Albania (+355), Argentina (+54), Australia (+61), Austria (+43), Belgium (+32), Bolivia (+591), Bosnia (+387), Brazil (+55),
+        Bulgaria (+359), Cambodia (+855), Canada (+1), Chile (+56), China (+86), Colombia (+57), Croatia (+385), Cyprus (+357),
+        Czechia (+420), Ecuador (+593), Finland (+358), France (+33), Germany (+49), Greece (+30), Hungary (+36), Indonesia (+62),
+        Ireland (+353), Italy (+39), Japan (+81), Kazakhstan (+7), Kosovo (+383), Lithuania (+370), Malaysia (+60), Mexico (+52),
+        Montenegro (+382), Netherlands (+31), New Zealand (+64), North Macedonia (+389), Norway (+47), Peru (+51), Philippines (+63),
+        Poland (+48), Portugal (+351), Romania (+40), Russia (+7), Serbia (+381), Slovakia (+421), Slovenia (+386), South Africa (+27),
+        South Korea (+82), Spain (+34), Sri Lanka (+94), Sweden (+46), Switzerland (+41), Taiwan (+886), Thailand (+66), Turkey (+90),
+        UAE (+971), Ukraine (+380), United Kingdom (+44), United States (+1), Uruguay (+598).
+      </p>
+    </main>
+  </noscript>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+  <script type="module" src="app.js?v=20261222m"></script>
+</body>
+</html>

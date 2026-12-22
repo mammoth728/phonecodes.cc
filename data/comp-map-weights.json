@@ -1,0 +1,3034 @@
+{
+  "source": "Blended Competitive Moving map country weights: ACW (official sheet) + AMW (Vali Weights.MovingWorld) + AIW (slashpeekbot maps.json)",
+  "generatedAt": "2026-12-09T12:33:36.348Z",
+  "totals": {
+    "acwLocations": 111690,
+    "acwCountries": 133,
+    "amwTotalWeight": 110157,
+    "amwCountries": 120,
+    "aiwLocations": 109368,
+    "aiwMapLocationCount": 109395,
+    "aiwCountries": 115
+  },
+  "missingFromSources": {
+    "acw": [
+      "xk (Kosovo)"
+    ],
+    "amw": [
+      "cn (CN)"
+    ],
+    "aiw": [
+      "cn (CN)"
+    ]
+  },
+  "countries": {
+    "es-3digit": {
+      "iso": "ES",
+      "country": "Spain",
+      "editorialMapWeight": 2,
+      "acw": {
+        "count": 2201,
+        "pct": 1.971
+      },
+      "amw": {
+        "weight": 2350,
+        "pct": 2.133
+      },
+      "aiw": {
+        "count": 2339,
+        "pct": 2.139
+      },
+      "blendedWeight": 2.081
+    },
+    "al": {
+      "iso": "AL",
+      "country": "Albania",
+      "editorialMapWeight": 0.4,
+      "acw": {
+        "count": 400,
+        "pct": 0.358
+      },
+      "amw": {
+        "weight": 180,
+        "pct": 0.163
+      },
+      "aiw": {
+        "count": 179,
+        "pct": 0.164
+      },
+      "blendedWeight": 0.228
+    },
+    "ar-3digit": {
+      "iso": "AR",
+      "country": "Argentina",
+      "editorialMapWeight": 3,
+      "acw": {
+        "count": 3080,
+        "pct": 2.758
+      },
+      "amw": {
+        "weight": 3000,
+        "pct": 2.723
+      },
+      "aiw": {
+        "count": 2996,
+        "pct": 2.739
+      },
+      "blendedWeight": 2.74
+    },
+    "au": {
+      "iso": "AU",
+      "country": "Australia",
+      "editorialMapWeight": 4,
+      "acw": {
+        "count": 3430,
+        "pct": 3.071
+      },
+      "amw": {
+        "weight": 3800,
+        "pct": 3.45
+      },
+      "aiw": {
+        "count": 3786,
+        "pct": 3.462
+      },
+      "blendedWeight": 3.328
+    },
+    "at": {
+      "iso": "AT",
+      "country": "Austria",
+      "editorialMapWeight": 0.9,
+      "acw": {
+        "count": 925,
+        "pct": 0.828
+      },
+      "amw": {
+        "weight": 800,
+        "pct": 0.726
+      },
+      "aiw": {
+        "count": 793,
+        "pct": 0.725
+      },
+      "blendedWeight": 0.76
+    },
+    "be": {
+      "iso": "BE",
+      "country": "Belgium",
+      "editorialMapWeight": 0.8,
+      "acw": {
+        "count": 651,
+        "pct": 0.583
+      },
+      "amw": {
+        "weight": 500,
+        "pct": 0.454
+      },
+      "aiw": {
+        "count": 498,
+        "pct": 0.455
+      },
+      "blendedWeight": 0.497
+    },
+    "bo": {
+      "iso": "BO",
+      "country": "Bolivia",
+      "editorialMapWeight": 0.8,
+      "acw": {
+        "count": 1100,
+        "pct": 0.985
+      },
+      "amw": {
+        "weight": 525,
+        "pct": 0.477
+      },
+      "aiw": {
+        "count": 522,
+        "pct": 0.477
+      },
+      "blendedWeight": 0.646
+    },
+    "ba": {
+      "iso": "BA",
+      "country": "Bosnia & Herzegovina",
+      "editorialMapWeight": 0.45,
+      "acw": {
+        "count": 0,
+        "pct": 0
+      },
+      "amw": {
+        "weight": 450,
+        "pct": 0.409
+      },
+      "aiw": {
+        "count": 447,
+        "pct": 0.409
+      },
+      "blendedWeight": 0.273
+    },
+    "br": {
+      "iso": "BR",
+      "country": "Brazil",
+      "editorialMapWeight": 5.5,
+      "acw": {
+        "count": 3714,
+        "pct": 3.325
+      },
+      "amw": {
+        "weight": 5250,
+        "pct": 4.766
+      },
+      "aiw": {
+        "count": 5245,
+        "pct": 4.796
+      },
+      "blendedWeight": 4.296
+    },
+    "bg": {
+      "iso": "BG",
+      "country": "Bulgaria",
+      "editorialMapWeight": 1,
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 800,
+        "pct": 0.726
+      },
+      "aiw": {
+        "count": 797,
+        "pct": 0.729
+      },
+      "blendedWeight": 0.754
+    },
+    "kh": {
+      "iso": "KH",
+      "country": "Cambodia",
+      "editorialMapWeight": 0.6,
+      "acw": {
+        "count": 1200,
+        "pct": 1.074
+      },
+      "amw": {
+        "weight": 500,
+        "pct": 0.454
+      },
+      "aiw": {
+        "count": 265,
+        "pct": 0.242
+      },
+      "blendedWeight": 0.59
+    },
+    "ca": {
+      "iso": "CA",
+      "country": "Canada",
+      "editorialMapWeight": 2.5,
+      "acw": {
+        "count": 3500,
+        "pct": 3.134
+      },
+      "amw": {
+        "weight": 3700,
+        "pct": 3.359
+      },
+      "aiw": {
+        "count": 3694,
+        "pct": 3.378
+      },
+      "blendedWeight": 3.29
+    },
+    "cl": {
+      "iso": "CL",
+      "country": "Chile",
+      "editorialMapWeight": 1.5,
+      "acw": {
+        "count": 1900,
+        "pct": 1.701
+      },
+      "amw": {
+        "weight": 1800,
+        "pct": 1.634
+      },
+      "aiw": {
+        "count": 1795,
+        "pct": 1.641
+      },
+      "blendedWeight": 1.659
+    },
+    "cn": {
+      "iso": "CN",
+      "country": "China",
+      "editorialMapWeight": 1.5,
+      "acw": {
+        "count": 4,
+        "pct": 0.004
+      },
+      "amw": {
+        "weight": 0,
+        "pct": 0
+      },
+      "aiw": {
+        "count": 0,
+        "pct": 0
+      },
+      "blendedWeight": 0.001
+    },
+    "co": {
+      "iso": "CO",
+      "country": "Colombia",
+      "editorialMapWeight": 1.3,
+      "acw": {
+        "count": 1905,
+        "pct": 1.706
+      },
+      "amw": {
+        "weight": 2100,
+        "pct": 1.906
+      },
+      "aiw": {
+        "count": 2093,
+        "pct": 1.914
+      },
+      "blendedWeight": 1.842
+    },
+    "hr": {
+      "iso": "HR",
+      "country": "Croatia",
+      "editorialMapWeight": 0.6,
+      "acw": {
+        "count": 750,
+        "pct": 0.672
+      },
+      "amw": {
+        "weight": 450,
+        "pct": 0.409
+      },
+      "aiw": {
+        "count": 446,
+        "pct": 0.408
+      },
+      "blendedWeight": 0.496
+    },
+    "cy": {
+      "iso": "CY",
+      "country": "Cyprus",
+      "editorialMapWeight": 0.3,
+      "acw": {
+        "count": 400,
+        "pct": 0.358
+      },
+      "amw": {
+        "weight": 100,
+        "pct": 0.091
+      },
+      "aiw": {
+        "count": 93,
+        "pct": 0.085
+      },
+      "blendedWeight": 0.178
+    },
+    "cz": {
+      "iso": "CZ",
+      "country": "Czechia",
+      "editorialMapWeight": 1,
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 800,
+        "pct": 0.726
+      },
+      "aiw": {
+        "count": 796,
+        "pct": 0.728
+      },
+      "blendedWeight": 0.753
+    },
+    "ec": {
+      "iso": "EC",
+      "country": "Ecuador",
+      "editorialMapWeight": 0.8,
+      "acw": {
+        "count": 1200,
+        "pct": 1.074
+      },
+      "amw": {
+        "weight": 850,
+        "pct": 0.772
+      },
+      "aiw": {
+        "count": 848,
+        "pct": 0.775
+      },
+      "blendedWeight": 0.874
+    },
+    "fi": {
+      "iso": "FI",
+      "country": "Finland",
+      "editorialMapWeight": 0.9,
+      "acw": {
+        "count": 1200,
+        "pct": 1.074
+      },
+      "amw": {
+        "weight": 880,
+        "pct": 0.799
+      },
+      "aiw": {
+        "count": 873,
+        "pct": 0.798
+      },
+      "blendedWeight": 0.89
+    },
+    "fr": {
+      "iso": "FR",
+      "country": "France",
+      "editorialMapWeight": 2.5,
+      "acw": {
+        "count": 2200,
+        "pct": 1.97
+      },
+      "amw": {
+        "weight": 2350,
+        "pct": 2.133
+      },
+      "aiw": {
+        "count": 2351,
+        "pct": 2.15
+      },
+      "blendedWeight": 2.084
+    },
+    "de": {
+      "iso": "DE",
+      "country": "Germany",
+      "editorialMapWeight": 1.6,
+      "acw": {
+        "count": 1755,
+        "pct": 1.571
+      },
+      "amw": {
+        "weight": 2200,
+        "pct": 1.997
+      },
+      "aiw": {
+        "count": 2192,
+        "pct": 2.004
+      },
+      "blendedWeight": 1.857
+    },
+    "gr-3digit": {
+      "iso": "GR",
+      "country": "Greece",
+      "editorialMapWeight": 0.9,
+      "acw": {
+        "count": 1290,
+        "pct": 1.155
+      },
+      "amw": {
+        "weight": 950,
+        "pct": 0.862
+      },
+      "aiw": {
+        "count": 948,
+        "pct": 0.867
+      },
+      "blendedWeight": 0.961
+    },
+    "hu": {
+      "iso": "HU",
+      "country": "Hungary",
+      "editorialMapWeight": 0.9,
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 750,
+        "pct": 0.681
+      },
+      "aiw": {
+        "count": 748,
+        "pct": 0.684
+      },
+      "blendedWeight": 0.724
+    },
+    "id": {
+      "iso": "ID",
+      "country": "Indonesia",
+      "editorialMapWeight": 2.5,
+      "acw": {
+        "count": 3031,
+        "pct": 2.714
+      },
+      "amw": {
+        "weight": 3900,
+        "pct": 3.54
+      },
+      "aiw": {
+        "count": 3886,
+        "pct": 3.553
+      },
+      "blendedWeight": 3.269
+    },
+    "ie": {
+      "iso": "IE",
+      "country": "Ireland",
+      "editorialMapWeight": 0.8,
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 550,
+        "pct": 0.499
+      },
+      "aiw": {
+        "count": 552,
+        "pct": 0.505
+      },
+      "blendedWeight": 0.603
+    },
+    "it-3digit": {
+      "iso": "IT",
+      "country": "Italy",
+      "editorialMapWeight": 1.8,
+      "acw": {
+        "count": 1805,
+        "pct": 1.616
+      },
+      "amw": {
+        "weight": 1950,
+        "pct": 1.77
+      },
+      "aiw": {
+        "count": 1945,
+        "pct": 1.778
+      },
+      "blendedWeight": 1.721
+    },
+    "jp": {
+      "iso": "JP",
+      "country": "Japan",
+      "editorialMapWeight": 3,
+      "acw": {
+        "count": 2628,
+        "pct": 2.353
+      },
+      "amw": {
+        "weight": 2800,
+        "pct": 2.542
+      },
+      "aiw": {
+        "count": 2795,
+        "pct": 2.556
+      },
+      "blendedWeight": 2.484
+    },
+    "kz": {
+      "iso": "KZ",
+      "country": "Kazakhstan",
+      "editorialMapWeight": 1,
+      "acw": {
+        "count": 750,
+        "pct": 0.672
+      },
+      "amw": {
+        "weight": 650,
+        "pct": 0.59
+      },
+      "aiw": {
+        "count": 644,
+        "pct": 0.589
+      },
+      "blendedWeight": 0.617
+    },
+    "xk": {
+      "iso": "XK",
+      "country": "Kosovo",
+      "editorialMapWeight": 0.25,
+      "acw": {
+        "count": 0,
+        "pct": 0
+      },
+      "amw": {
+        "weight": 150,
+        "pct": 0.136
+      },
+      "aiw": {
+        "count": 150,
+        "pct": 0.137
+      },
+      "blendedWeight": 0.091
+    },
+    "lt": {
+      "iso": "LT",
+      "country": "Lithuania",
+      "editorialMapWeight": 0.6,
+      "acw": {
+        "count": 600,
+        "pct": 0.537
+      },
+      "amw": {
+        "weight": 400,
+        "pct": 0.363
+      },
+      "aiw": {
+        "count": 399,
+        "pct": 0.365
+      },
+      "blendedWeight": 0.422
+    },
+    "my": {
+      "iso": "MY",
+      "country": "Malaysia",
+      "editorialMapWeight": 1,
+      "acw": {
+        "count": 1900,
+        "pct": 1.701
+      },
+      "amw": {
+        "weight": 1500,
+        "pct": 1.362
+      },
+      "aiw": {
+        "count": 1495,
+        "pct": 1.367
+      },
+      "blendedWeight": 1.477
+    },
+    "mx-3digit": {
+      "iso": "MX",
+      "country": "Mexico",
+      "editorialMapWeight": 3,
+      "acw": {
+        "count": 2900,
+        "pct": 2.596
+      },
+      "amw": {
+        "weight": 4000,
+        "pct": 3.631
+      },
+      "aiw": {
+        "count": 3995,
+        "pct": 3.653
+      },
+      "blendedWeight": 3.293
+    },
+    "me": {
+      "iso": "ME",
+      "country": "Montenegro",
+      "editorialMapWeight": 0.3,
+      "acw": {
+        "count": 330,
+        "pct": 0.295
+      },
+      "amw": {
+        "weight": 150,
+        "pct": 0.136
+      },
+      "aiw": {
+        "count": 151,
+        "pct": 0.138
+      },
+      "blendedWeight": 0.19
+    },
+    "nl": {
+      "iso": "NL",
+      "country": "Netherlands",
+      "editorialMapWeight": 0.8,
+      "acw": {
+        "count": 800,
+        "pct": 0.716
+      },
+      "amw": {
+        "weight": 600,
+        "pct": 0.545
+      },
+      "aiw": {
+        "count": 601,
+        "pct": 0.55
+      },
+      "blendedWeight": 0.604
+    },
+    "nz": {
+      "iso": "NZ",
+      "country": "New Zealand",
+      "editorialMapWeight": 1.3,
+      "acw": {
+        "count": 1300,
+        "pct": 1.164
+      },
+      "amw": {
+        "weight": 1250,
+        "pct": 1.135
+      },
+      "aiw": {
+        "count": 1218,
+        "pct": 1.114
+      },
+      "blendedWeight": 1.138
+    },
+    "mk": {
+      "iso": "MK",
+      "country": "North Macedonia",
+      "editorialMapWeight": 0.35,
+      "acw": {
+        "count": 253,
+        "pct": 0.227
+      },
+      "amw": {
+        "weight": 100,
+        "pct": 0.091
+      },
+      "aiw": {
+        "count": 100,
+        "pct": 0.091
+      },
+      "blendedWeight": 0.136
+    },
+    "no": {
+      "iso": "NO",
+      "country": "Norway",
+      "editorialMapWeight": 1,
+      "acw": {
+        "count": 1600,
+        "pct": 1.433
+      },
+      "amw": {
+        "weight": 1400,
+        "pct": 1.271
+      },
+      "aiw": {
+        "count": 1395,
+        "pct": 1.276
+      },
+      "blendedWeight": 1.327
+    },
+    "pe": {
+      "iso": "PE",
+      "country": "Peru",
+      "editorialMapWeight": 1.3,
+      "acw": {
+        "count": 1700,
+        "pct": 1.522
+      },
+      "amw": {
+        "weight": 1800,
+        "pct": 1.634
+      },
+      "aiw": {
+        "count": 1800,
+        "pct": 1.646
+      },
+      "blendedWeight": 1.601
+    },
+    "ph": {
+      "iso": "PH",
+      "country": "Philippines",
+      "editorialMapWeight": 1.2,
+      "acw": {
+        "count": 2075,
+        "pct": 1.858
+      },
+      "amw": {
+        "weight": 2750,
+        "pct": 2.496
+      },
+      "aiw": {
+        "count": 2744,
+        "pct": 2.509
+      },
+      "blendedWeight": 2.288
+    },
+    "pl": {
+      "iso": "PL",
+      "country": "Poland",
+      "editorialMapWeight": 1.5,
+      "acw": {
+        "count": 1500,
+        "pct": 1.343
+      },
+      "amw": {
+        "weight": 1200,
+        "pct": 1.089
+      },
+      "aiw": {
+        "count": 1195,
+        "pct": 1.093
+      },
+      "blendedWeight": 1.175
+    },
+    "pt": {
+      "iso": "PT",
+      "country": "Portugal",
+      "editorialMapWeight": 1,
+      "acw": {
+        "count": 800,
+        "pct": 0.716
+      },
+      "amw": {
+        "weight": 800,
+        "pct": 0.726
+      },
+      "aiw": {
+        "count": 799,
+        "pct": 0.731
+      },
+      "blendedWeight": 0.724
+    },
+    "ro": {
+      "iso": "RO",
+      "country": "Romania",
+      "editorialMapWeight": 1.2,
+      "acw": {
+        "count": 1415,
+        "pct": 1.267
+      },
+      "amw": {
+        "weight": 1200,
+        "pct": 1.089
+      },
+      "aiw": {
+        "count": 1200,
+        "pct": 1.097
+      },
+      "blendedWeight": 1.151
+    },
+    "ru-3digit": {
+      "iso": "RU",
+      "country": "Russia",
+      "editorialMapWeight": 6,
+      "acw": {
+        "count": 4310,
+        "pct": 3.859
+      },
+      "amw": {
+        "weight": 4200,
+        "pct": 3.813
+      },
+      "aiw": {
+        "count": 4190,
+        "pct": 3.831
+      },
+      "blendedWeight": 3.834
+    },
+    "rs": {
+      "iso": "RS",
+      "country": "Serbia",
+      "editorialMapWeight": 0.6,
+      "acw": {
+        "count": 600,
+        "pct": 0.537
+      },
+      "amw": {
+        "weight": 250,
+        "pct": 0.227
+      },
+      "aiw": {
+        "count": 249,
+        "pct": 0.228
+      },
+      "blendedWeight": 0.331
+    },
+    "sk": {
+      "iso": "SK",
+      "country": "Slovakia",
+      "editorialMapWeight": 0.7,
+      "acw": {
+        "count": 600,
+        "pct": 0.537
+      },
+      "amw": {
+        "weight": 650,
+        "pct": 0.59
+      },
+      "aiw": {
+        "count": 649,
+        "pct": 0.593
+      },
+      "blendedWeight": 0.573
+    },
+    "si": {
+      "iso": "SI",
+      "country": "Slovenia",
+      "editorialMapWeight": 0.4,
+      "acw": {
+        "count": 450,
+        "pct": 0.403
+      },
+      "amw": {
+        "weight": 300,
+        "pct": 0.272
+      },
+      "aiw": {
+        "count": 300,
+        "pct": 0.274
+      },
+      "blendedWeight": 0.316
+    },
+    "za": {
+      "iso": "ZA",
+      "country": "South Africa",
+      "editorialMapWeight": 2.5,
+      "acw": {
+        "count": 2750,
+        "pct": 2.462
+      },
+      "amw": {
+        "weight": 3200,
+        "pct": 2.905
+      },
+      "aiw": {
+        "count": 3195,
+        "pct": 2.921
+      },
+      "blendedWeight": 2.763
+    },
+    "kr": {
+      "iso": "KR",
+      "country": "South Korea",
+      "editorialMapWeight": 1.5,
+      "acw": {
+        "count": 1048,
+        "pct": 0.938
+      },
+      "amw": {
+        "weight": 500,
+        "pct": 0.454
+      },
+      "aiw": {
+        "count": 498,
+        "pct": 0.455
+      },
+      "blendedWeight": 0.616
+    },
+    "lk": {
+      "iso": "LK",
+      "country": "Sri Lanka",
+      "editorialMapWeight": 0.8,
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 550,
+        "pct": 0.499
+      },
+      "aiw": {
+        "count": 525,
+        "pct": 0.48
+      },
+      "blendedWeight": 0.595
+    },
+    "se": {
+      "iso": "SE",
+      "country": "Sweden",
+      "editorialMapWeight": 1.2,
+      "acw": {
+        "count": 1800,
+        "pct": 1.612
+      },
+      "amw": {
+        "weight": 1500,
+        "pct": 1.362
+      },
+      "aiw": {
+        "count": 1498,
+        "pct": 1.37
+      },
+      "blendedWeight": 1.448
+    },
+    "ch": {
+      "iso": "CH",
+      "country": "Switzerland",
+      "editorialMapWeight": 0.8,
+      "acw": {
+        "count": 708,
+        "pct": 0.634
+      },
+      "amw": {
+        "weight": 440,
+        "pct": 0.399
+      },
+      "aiw": {
+        "count": 435,
+        "pct": 0.398
+      },
+      "blendedWeight": 0.477
+    },
+    "tw": {
+      "iso": "TW",
+      "country": "Taiwan",
+      "editorialMapWeight": 1.3,
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 750,
+        "pct": 0.681
+      },
+      "aiw": {
+        "count": 751,
+        "pct": 0.687
+      },
+      "blendedWeight": 0.725
+    },
+    "th": {
+      "iso": "TH",
+      "country": "Thailand",
+      "editorialMapWeight": 1.5,
+      "acw": {
+        "count": 2300,
+        "pct": 2.059
+      },
+      "amw": {
+        "weight": 2200,
+        "pct": 1.997
+      },
+      "aiw": {
+        "count": 2196,
+        "pct": 2.008
+      },
+      "blendedWeight": 2.021
+    },
+    "tr-3digit": {
+      "iso": "TR",
+      "country": "Turkey",
+      "editorialMapWeight": 1.8,
+      "acw": {
+        "count": 1961,
+        "pct": 1.756
+      },
+      "amw": {
+        "weight": 2200,
+        "pct": 1.997
+      },
+      "aiw": {
+        "count": 2202,
+        "pct": 2.013
+      },
+      "blendedWeight": 1.922
+    },
+    "ua": {
+      "iso": "UA",
+      "country": "Ukraine",
+      "editorialMapWeight": 1.3,
+      "acw": {
+        "count": 1300,
+        "pct": 1.164
+      },
+      "amw": {
+        "weight": 800,
+        "pct": 0.726
+      },
+      "aiw": {
+        "count": 796,
+        "pct": 0.728
+      },
+      "blendedWeight": 0.873
+    },
+    "ae": {
+      "iso": "AE",
+      "country": "United Arab Emirates",
+      "editorialMapWeight": 0.7,
+      "acw": {
+        "count": 600,
+        "pct": 0.537
+      },
+      "amw": {
+        "weight": 225,
+        "pct": 0.204
+      },
+      "aiw": {
+        "count": 226,
+        "pct": 0.207
+      },
+      "blendedWeight": 0.316
+    },
+    "gb": {
+      "iso": "GB",
+      "country": "United Kingdom",
+      "editorialMapWeight": 2,
+      "acw": {
+        "count": 1700,
+        "pct": 1.522
+      },
+      "amw": {
+        "weight": 1800,
+        "pct": 1.634
+      },
+      "aiw": {
+        "count": 1796,
+        "pct": 1.642
+      },
+      "blendedWeight": 1.599
+    },
+    "us": {
+      "iso": "US",
+      "country": "United States",
+      "editorialMapWeight": 9,
+      "acw": {
+        "count": 5037,
+        "pct": 4.51
+      },
+      "amw": {
+        "weight": 8900,
+        "pct": 8.079
+      },
+      "aiw": {
+        "count": 8878,
+        "pct": 8.118
+      },
+      "blendedWeight": 6.902
+    },
+    "uy": {
+      "iso": "UY",
+      "country": "Uruguay",
+      "editorialMapWeight": 0.5,
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 475,
+        "pct": 0.431
+      },
+      "aiw": {
+        "count": 472,
+        "pct": 0.432
+      },
+      "blendedWeight": 0.556
+    }
+  },
+  "worldCountries": {
+    "es-3digit": {
+      "iso": "ES",
+      "country": "Spain",
+      "acw": {
+        "count": 2201,
+        "pct": 1.971
+      },
+      "amw": {
+        "weight": 2350,
+        "pct": 2.133
+      },
+      "aiw": {
+        "count": 2339,
+        "pct": 2.139
+      },
+      "blendedWeight": 2.081,
+      "effectiveGeoWeight": 2.081
+    },
+    "al": {
+      "iso": "AL",
+      "country": "Albania",
+      "acw": {
+        "count": 400,
+        "pct": 0.358
+      },
+      "amw": {
+        "weight": 180,
+        "pct": 0.163
+      },
+      "aiw": {
+        "count": 179,
+        "pct": 0.164
+      },
+      "blendedWeight": 0.228,
+      "effectiveGeoWeight": 0.228
+    },
+    "ar-3digit": {
+      "iso": "AR",
+      "country": "Argentina",
+      "acw": {
+        "count": 3080,
+        "pct": 2.758
+      },
+      "amw": {
+        "weight": 3000,
+        "pct": 2.723
+      },
+      "aiw": {
+        "count": 2996,
+        "pct": 2.739
+      },
+      "blendedWeight": 2.74,
+      "effectiveGeoWeight": 2.74
+    },
+    "au": {
+      "iso": "AU",
+      "country": "Australia",
+      "acw": {
+        "count": 3430,
+        "pct": 3.071
+      },
+      "amw": {
+        "weight": 3800,
+        "pct": 3.45
+      },
+      "aiw": {
+        "count": 3786,
+        "pct": 3.462
+      },
+      "blendedWeight": 3.328,
+      "effectiveGeoWeight": 3.328
+    },
+    "at": {
+      "iso": "AT",
+      "country": "Austria",
+      "acw": {
+        "count": 925,
+        "pct": 0.828
+      },
+      "amw": {
+        "weight": 800,
+        "pct": 0.726
+      },
+      "aiw": {
+        "count": 793,
+        "pct": 0.725
+      },
+      "blendedWeight": 0.76,
+      "effectiveGeoWeight": 0.76
+    },
+    "be": {
+      "iso": "BE",
+      "country": "Belgium",
+      "acw": {
+        "count": 651,
+        "pct": 0.583
+      },
+      "amw": {
+        "weight": 500,
+        "pct": 0.454
+      },
+      "aiw": {
+        "count": 498,
+        "pct": 0.455
+      },
+      "blendedWeight": 0.497,
+      "effectiveGeoWeight": 0.497
+    },
+    "bo": {
+      "iso": "BO",
+      "country": "Bolivia",
+      "acw": {
+        "count": 1100,
+        "pct": 0.985
+      },
+      "amw": {
+        "weight": 525,
+        "pct": 0.477
+      },
+      "aiw": {
+        "count": 522,
+        "pct": 0.477
+      },
+      "blendedWeight": 0.646,
+      "effectiveGeoWeight": 0.646
+    },
+    "ba": {
+      "iso": "BA",
+      "country": "Bosnia & Herzegovina",
+      "acw": {
+        "count": 0,
+        "pct": 0
+      },
+      "amw": {
+        "weight": 450,
+        "pct": 0.409
+      },
+      "aiw": {
+        "count": 447,
+        "pct": 0.409
+      },
+      "blendedWeight": 0.273,
+      "effectiveGeoWeight": 0.273
+    },
+    "br": {
+      "iso": "BR",
+      "country": "Brazil",
+      "acw": {
+        "count": 3714,
+        "pct": 3.325
+      },
+      "amw": {
+        "weight": 5250,
+        "pct": 4.766
+      },
+      "aiw": {
+        "count": 5245,
+        "pct": 4.796
+      },
+      "blendedWeight": 4.296,
+      "effectiveGeoWeight": 4.296
+    },
+    "bg": {
+      "iso": "BG",
+      "country": "Bulgaria",
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 800,
+        "pct": 0.726
+      },
+      "aiw": {
+        "count": 797,
+        "pct": 0.729
+      },
+      "blendedWeight": 0.754,
+      "effectiveGeoWeight": 0.754
+    },
+    "kh": {
+      "iso": "KH",
+      "country": "Cambodia",
+      "acw": {
+        "count": 1200,
+        "pct": 1.074
+      },
+      "amw": {
+        "weight": 500,
+        "pct": 0.454
+      },
+      "aiw": {
+        "count": 265,
+        "pct": 0.242
+      },
+      "blendedWeight": 0.59,
+      "effectiveGeoWeight": 0.59
+    },
+    "ca": {
+      "iso": "CA",
+      "country": "Canada",
+      "acw": {
+        "count": 3500,
+        "pct": 3.134
+      },
+      "amw": {
+        "weight": 3700,
+        "pct": 3.359
+      },
+      "aiw": {
+        "count": 3694,
+        "pct": 3.378
+      },
+      "blendedWeight": 3.29,
+      "effectiveGeoWeight": 3.29
+    },
+    "cl": {
+      "iso": "CL",
+      "country": "Chile",
+      "acw": {
+        "count": 1900,
+        "pct": 1.701
+      },
+      "amw": {
+        "weight": 1800,
+        "pct": 1.634
+      },
+      "aiw": {
+        "count": 1795,
+        "pct": 1.641
+      },
+      "blendedWeight": 1.659,
+      "effectiveGeoWeight": 1.659
+    },
+    "cn": {
+      "iso": "CN",
+      "country": "China",
+      "acw": {
+        "count": 4,
+        "pct": 0.004
+      },
+      "amw": {
+        "weight": 0,
+        "pct": 0
+      },
+      "aiw": {
+        "count": 0,
+        "pct": 0
+      },
+      "blendedWeight": 0.001,
+      "effectiveGeoWeight": 1.5
+    },
+    "co": {
+      "iso": "CO",
+      "country": "Colombia",
+      "acw": {
+        "count": 1905,
+        "pct": 1.706
+      },
+      "amw": {
+        "weight": 2100,
+        "pct": 1.906
+      },
+      "aiw": {
+        "count": 2093,
+        "pct": 1.914
+      },
+      "blendedWeight": 1.842,
+      "effectiveGeoWeight": 1.842
+    },
+    "hr": {
+      "iso": "HR",
+      "country": "Croatia",
+      "acw": {
+        "count": 750,
+        "pct": 0.672
+      },
+      "amw": {
+        "weight": 450,
+        "pct": 0.409
+      },
+      "aiw": {
+        "count": 446,
+        "pct": 0.408
+      },
+      "blendedWeight": 0.496,
+      "effectiveGeoWeight": 0.496
+    },
+    "cy": {
+      "iso": "CY",
+      "country": "Cyprus",
+      "acw": {
+        "count": 400,
+        "pct": 0.358
+      },
+      "amw": {
+        "weight": 100,
+        "pct": 0.091
+      },
+      "aiw": {
+        "count": 93,
+        "pct": 0.085
+      },
+      "blendedWeight": 0.178,
+      "effectiveGeoWeight": 0.178
+    },
+    "cz": {
+      "iso": "CZ",
+      "country": "Czechia",
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 800,
+        "pct": 0.726
+      },
+      "aiw": {
+        "count": 796,
+        "pct": 0.728
+      },
+      "blendedWeight": 0.753,
+      "effectiveGeoWeight": 0.753
+    },
+    "ec": {
+      "iso": "EC",
+      "country": "Ecuador",
+      "acw": {
+        "count": 1200,
+        "pct": 1.074
+      },
+      "amw": {
+        "weight": 850,
+        "pct": 0.772
+      },
+      "aiw": {
+        "count": 848,
+        "pct": 0.775
+      },
+      "blendedWeight": 0.874,
+      "effectiveGeoWeight": 0.874
+    },
+    "fi": {
+      "iso": "FI",
+      "country": "Finland",
+      "acw": {
+        "count": 1200,
+        "pct": 1.074
+      },
+      "amw": {
+        "weight": 880,
+        "pct": 0.799
+      },
+      "aiw": {
+        "count": 873,
+        "pct": 0.798
+      },
+      "blendedWeight": 0.89,
+      "effectiveGeoWeight": 0.89
+    },
+    "fr": {
+      "iso": "FR",
+      "country": "France",
+      "acw": {
+        "count": 2200,
+        "pct": 1.97
+      },
+      "amw": {
+        "weight": 2350,
+        "pct": 2.133
+      },
+      "aiw": {
+        "count": 2351,
+        "pct": 2.15
+      },
+      "blendedWeight": 2.084,
+      "effectiveGeoWeight": 2.084
+    },
+    "de": {
+      "iso": "DE",
+      "country": "Germany",
+      "acw": {
+        "count": 1755,
+        "pct": 1.571
+      },
+      "amw": {
+        "weight": 2200,
+        "pct": 1.997
+      },
+      "aiw": {
+        "count": 2192,
+        "pct": 2.004
+      },
+      "blendedWeight": 1.857,
+      "effectiveGeoWeight": 1.857
+    },
+    "gr-3digit": {
+      "iso": "GR",
+      "country": "Greece",
+      "acw": {
+        "count": 1290,
+        "pct": 1.155
+      },
+      "amw": {
+        "weight": 950,
+        "pct": 0.862
+      },
+      "aiw": {
+        "count": 948,
+        "pct": 0.867
+      },
+      "blendedWeight": 0.961,
+      "effectiveGeoWeight": 0.961
+    },
+    "hu": {
+      "iso": "HU",
+      "country": "Hungary",
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 750,
+        "pct": 0.681
+      },
+      "aiw": {
+        "count": 748,
+        "pct": 0.684
+      },
+      "blendedWeight": 0.724,
+      "effectiveGeoWeight": 0.724
+    },
+    "id": {
+      "iso": "ID",
+      "country": "Indonesia",
+      "acw": {
+        "count": 3031,
+        "pct": 2.714
+      },
+      "amw": {
+        "weight": 3900,
+        "pct": 3.54
+      },
+      "aiw": {
+        "count": 3886,
+        "pct": 3.553
+      },
+      "blendedWeight": 3.269,
+      "effectiveGeoWeight": 3.269
+    },
+    "ie": {
+      "iso": "IE",
+      "country": "Ireland",
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 550,
+        "pct": 0.499
+      },
+      "aiw": {
+        "count": 552,
+        "pct": 0.505
+      },
+      "blendedWeight": 0.603,
+      "effectiveGeoWeight": 0.603
+    },
+    "it-3digit": {
+      "iso": "IT",
+      "country": "Italy",
+      "acw": {
+        "count": 1805,
+        "pct": 1.616
+      },
+      "amw": {
+        "weight": 1950,
+        "pct": 1.77
+      },
+      "aiw": {
+        "count": 1945,
+        "pct": 1.778
+      },
+      "blendedWeight": 1.721,
+      "effectiveGeoWeight": 1.721
+    },
+    "jp": {
+      "iso": "JP",
+      "country": "Japan",
+      "acw": {
+        "count": 2628,
+        "pct": 2.353
+      },
+      "amw": {
+        "weight": 2800,
+        "pct": 2.542
+      },
+      "aiw": {
+        "count": 2795,
+        "pct": 2.556
+      },
+      "blendedWeight": 2.484,
+      "effectiveGeoWeight": 2.484
+    },
+    "kz": {
+      "iso": "KZ",
+      "country": "Kazakhstan",
+      "acw": {
+        "count": 750,
+        "pct": 0.672
+      },
+      "amw": {
+        "weight": 650,
+        "pct": 0.59
+      },
+      "aiw": {
+        "count": 644,
+        "pct": 0.589
+      },
+      "blendedWeight": 0.617,
+      "effectiveGeoWeight": 0.617
+    },
+    "xk": {
+      "iso": "XK",
+      "country": "Kosovo",
+      "acw": {
+        "count": 0,
+        "pct": 0
+      },
+      "amw": {
+        "weight": 150,
+        "pct": 0.136
+      },
+      "aiw": {
+        "count": 150,
+        "pct": 0.137
+      },
+      "blendedWeight": 0.091,
+      "effectiveGeoWeight": 0.091
+    },
+    "lt": {
+      "iso": "LT",
+      "country": "Lithuania",
+      "acw": {
+        "count": 600,
+        "pct": 0.537
+      },
+      "amw": {
+        "weight": 400,
+        "pct": 0.363
+      },
+      "aiw": {
+        "count": 399,
+        "pct": 0.365
+      },
+      "blendedWeight": 0.422,
+      "effectiveGeoWeight": 0.422
+    },
+    "my": {
+      "iso": "MY",
+      "country": "Malaysia",
+      "acw": {
+        "count": 1900,
+        "pct": 1.701
+      },
+      "amw": {
+        "weight": 1500,
+        "pct": 1.362
+      },
+      "aiw": {
+        "count": 1495,
+        "pct": 1.367
+      },
+      "blendedWeight": 1.477,
+      "effectiveGeoWeight": 1.477
+    },
+    "mx-3digit": {
+      "iso": "MX",
+      "country": "Mexico",
+      "acw": {
+        "count": 2900,
+        "pct": 2.596
+      },
+      "amw": {
+        "weight": 4000,
+        "pct": 3.631
+      },
+      "aiw": {
+        "count": 3995,
+        "pct": 3.653
+      },
+      "blendedWeight": 3.293,
+      "effectiveGeoWeight": 3.293
+    },
+    "me": {
+      "iso": "ME",
+      "country": "Montenegro",
+      "acw": {
+        "count": 330,
+        "pct": 0.295
+      },
+      "amw": {
+        "weight": 150,
+        "pct": 0.136
+      },
+      "aiw": {
+        "count": 151,
+        "pct": 0.138
+      },
+      "blendedWeight": 0.19,
+      "effectiveGeoWeight": 0.19
+    },
+    "nl": {
+      "iso": "NL",
+      "country": "Netherlands",
+      "acw": {
+        "count": 800,
+        "pct": 0.716
+      },
+      "amw": {
+        "weight": 600,
+        "pct": 0.545
+      },
+      "aiw": {
+        "count": 601,
+        "pct": 0.55
+      },
+      "blendedWeight": 0.604,
+      "effectiveGeoWeight": 0.604
+    },
+    "nz": {
+      "iso": "NZ",
+      "country": "New Zealand",
+      "acw": {
+        "count": 1300,
+        "pct": 1.164
+      },
+      "amw": {
+        "weight": 1250,
+        "pct": 1.135
+      },
+      "aiw": {
+        "count": 1218,
+        "pct": 1.114
+      },
+      "blendedWeight": 1.138,
+      "effectiveGeoWeight": 1.138
+    },
+    "mk": {
+      "iso": "MK",
+      "country": "North Macedonia",
+      "acw": {
+        "count": 253,
+        "pct": 0.227
+      },
+      "amw": {
+        "weight": 100,
+        "pct": 0.091
+      },
+      "aiw": {
+        "count": 100,
+        "pct": 0.091
+      },
+      "blendedWeight": 0.136,
+      "effectiveGeoWeight": 0.136
+    },
+    "no": {
+      "iso": "NO",
+      "country": "Norway",
+      "acw": {
+        "count": 1600,
+        "pct": 1.433
+      },
+      "amw": {
+        "weight": 1400,
+        "pct": 1.271
+      },
+      "aiw": {
+        "count": 1395,
+        "pct": 1.276
+      },
+      "blendedWeight": 1.327,
+      "effectiveGeoWeight": 1.327
+    },
+    "pe": {
+      "iso": "PE",
+      "country": "Peru",
+      "acw": {
+        "count": 1700,
+        "pct": 1.522
+      },
+      "amw": {
+        "weight": 1800,
+        "pct": 1.634
+      },
+      "aiw": {
+        "count": 1800,
+        "pct": 1.646
+      },
+      "blendedWeight": 1.601,
+      "effectiveGeoWeight": 1.601
+    },
+    "ph": {
+      "iso": "PH",
+      "country": "Philippines",
+      "acw": {
+        "count": 2075,
+        "pct": 1.858
+      },
+      "amw": {
+        "weight": 2750,
+        "pct": 2.496
+      },
+      "aiw": {
+        "count": 2744,
+        "pct": 2.509
+      },
+      "blendedWeight": 2.288,
+      "effectiveGeoWeight": 2.288
+    },
+    "pl": {
+      "iso": "PL",
+      "country": "Poland",
+      "acw": {
+        "count": 1500,
+        "pct": 1.343
+      },
+      "amw": {
+        "weight": 1200,
+        "pct": 1.089
+      },
+      "aiw": {
+        "count": 1195,
+        "pct": 1.093
+      },
+      "blendedWeight": 1.175,
+      "effectiveGeoWeight": 1.175
+    },
+    "pt": {
+      "iso": "PT",
+      "country": "Portugal",
+      "acw": {
+        "count": 800,
+        "pct": 0.716
+      },
+      "amw": {
+        "weight": 800,
+        "pct": 0.726
+      },
+      "aiw": {
+        "count": 799,
+        "pct": 0.731
+      },
+      "blendedWeight": 0.724,
+      "effectiveGeoWeight": 0.724
+    },
+    "ro": {
+      "iso": "RO",
+      "country": "Romania",
+      "acw": {
+        "count": 1415,
+        "pct": 1.267
+      },
+      "amw": {
+        "weight": 1200,
+        "pct": 1.089
+      },
+      "aiw": {
+        "count": 1200,
+        "pct": 1.097
+      },
+      "blendedWeight": 1.151,
+      "effectiveGeoWeight": 1.151
+    },
+    "ru-3digit": {
+      "iso": "RU",
+      "country": "Russia",
+      "acw": {
+        "count": 4310,
+        "pct": 3.859
+      },
+      "amw": {
+        "weight": 4200,
+        "pct": 3.813
+      },
+      "aiw": {
+        "count": 4190,
+        "pct": 3.831
+      },
+      "blendedWeight": 3.834,
+      "effectiveGeoWeight": 3.834
+    },
+    "rs": {
+      "iso": "RS",
+      "country": "Serbia",
+      "acw": {
+        "count": 600,
+        "pct": 0.537
+      },
+      "amw": {
+        "weight": 250,
+        "pct": 0.227
+      },
+      "aiw": {
+        "count": 249,
+        "pct": 0.228
+      },
+      "blendedWeight": 0.331,
+      "effectiveGeoWeight": 0.331
+    },
+    "sk": {
+      "iso": "SK",
+      "country": "Slovakia",
+      "acw": {
+        "count": 600,
+        "pct": 0.537
+      },
+      "amw": {
+        "weight": 650,
+        "pct": 0.59
+      },
+      "aiw": {
+        "count": 649,
+        "pct": 0.593
+      },
+      "blendedWeight": 0.573,
+      "effectiveGeoWeight": 0.573
+    },
+    "si": {
+      "iso": "SI",
+      "country": "Slovenia",
+      "acw": {
+        "count": 450,
+        "pct": 0.403
+      },
+      "amw": {
+        "weight": 300,
+        "pct": 0.272
+      },
+      "aiw": {
+        "count": 300,
+        "pct": 0.274
+      },
+      "blendedWeight": 0.316,
+      "effectiveGeoWeight": 0.316
+    },
+    "za": {
+      "iso": "ZA",
+      "country": "South Africa",
+      "acw": {
+        "count": 2750,
+        "pct": 2.462
+      },
+      "amw": {
+        "weight": 3200,
+        "pct": 2.905
+      },
+      "aiw": {
+        "count": 3195,
+        "pct": 2.921
+      },
+      "blendedWeight": 2.763,
+      "effectiveGeoWeight": 2.763
+    },
+    "kr": {
+      "iso": "KR",
+      "country": "South Korea",
+      "acw": {
+        "count": 1048,
+        "pct": 0.938
+      },
+      "amw": {
+        "weight": 500,
+        "pct": 0.454
+      },
+      "aiw": {
+        "count": 498,
+        "pct": 0.455
+      },
+      "blendedWeight": 0.616,
+      "effectiveGeoWeight": 0.616
+    },
+    "lk": {
+      "iso": "LK",
+      "country": "Sri Lanka",
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 550,
+        "pct": 0.499
+      },
+      "aiw": {
+        "count": 525,
+        "pct": 0.48
+      },
+      "blendedWeight": 0.595,
+      "effectiveGeoWeight": 0.595
+    },
+    "se": {
+      "iso": "SE",
+      "country": "Sweden",
+      "acw": {
+        "count": 1800,
+        "pct": 1.612
+      },
+      "amw": {
+        "weight": 1500,
+        "pct": 1.362
+      },
+      "aiw": {
+        "count": 1498,
+        "pct": 1.37
+      },
+      "blendedWeight": 1.448,
+      "effectiveGeoWeight": 1.448
+    },
+    "ch": {
+      "iso": "CH",
+      "country": "Switzerland",
+      "acw": {
+        "count": 708,
+        "pct": 0.634
+      },
+      "amw": {
+        "weight": 440,
+        "pct": 0.399
+      },
+      "aiw": {
+        "count": 435,
+        "pct": 0.398
+      },
+      "blendedWeight": 0.477,
+      "effectiveGeoWeight": 0.477
+    },
+    "tw": {
+      "iso": "TW",
+      "country": "Taiwan",
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 750,
+        "pct": 0.681
+      },
+      "aiw": {
+        "count": 751,
+        "pct": 0.687
+      },
+      "blendedWeight": 0.725,
+      "effectiveGeoWeight": 0.725
+    },
+    "th": {
+      "iso": "TH",
+      "country": "Thailand",
+      "acw": {
+        "count": 2300,
+        "pct": 2.059
+      },
+      "amw": {
+        "weight": 2200,
+        "pct": 1.997
+      },
+      "aiw": {
+        "count": 2196,
+        "pct": 2.008
+      },
+      "blendedWeight": 2.021,
+      "effectiveGeoWeight": 2.021
+    },
+    "tr-3digit": {
+      "iso": "TR",
+      "country": "Turkey",
+      "acw": {
+        "count": 1961,
+        "pct": 1.756
+      },
+      "amw": {
+        "weight": 2200,
+        "pct": 1.997
+      },
+      "aiw": {
+        "count": 2202,
+        "pct": 2.013
+      },
+      "blendedWeight": 1.922,
+      "effectiveGeoWeight": 1.922
+    },
+    "ua": {
+      "iso": "UA",
+      "country": "Ukraine",
+      "acw": {
+        "count": 1300,
+        "pct": 1.164
+      },
+      "amw": {
+        "weight": 800,
+        "pct": 0.726
+      },
+      "aiw": {
+        "count": 796,
+        "pct": 0.728
+      },
+      "blendedWeight": 0.873,
+      "effectiveGeoWeight": 0.873
+    },
+    "ae": {
+      "iso": "AE",
+      "country": "United Arab Emirates",
+      "acw": {
+        "count": 600,
+        "pct": 0.537
+      },
+      "amw": {
+        "weight": 225,
+        "pct": 0.204
+      },
+      "aiw": {
+        "count": 226,
+        "pct": 0.207
+      },
+      "blendedWeight": 0.316,
+      "effectiveGeoWeight": 0.316
+    },
+    "gb": {
+      "iso": "GB",
+      "country": "United Kingdom",
+      "acw": {
+        "count": 1700,
+        "pct": 1.522
+      },
+      "amw": {
+        "weight": 1800,
+        "pct": 1.634
+      },
+      "aiw": {
+        "count": 1796,
+        "pct": 1.642
+      },
+      "blendedWeight": 1.599,
+      "effectiveGeoWeight": 1.599
+    },
+    "us": {
+      "iso": "US",
+      "country": "United States",
+      "acw": {
+        "count": 5037,
+        "pct": 4.51
+      },
+      "amw": {
+        "weight": 8900,
+        "pct": 8.079
+      },
+      "aiw": {
+        "count": 8878,
+        "pct": 8.118
+      },
+      "blendedWeight": 6.902,
+      "effectiveGeoWeight": 6.902
+    },
+    "uy": {
+      "iso": "UY",
+      "country": "Uruguay",
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 475,
+        "pct": 0.431
+      },
+      "aiw": {
+        "count": 472,
+        "pct": 0.432
+      },
+      "blendedWeight": 0.556,
+      "effectiveGeoWeight": 0.556
+    },
+    "dk": {
+      "iso": "DK",
+      "country": "Denmark",
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 600,
+        "pct": 0.545
+      },
+      "aiw": {
+        "count": 598,
+        "pct": 0.547
+      },
+      "blendedWeight": 0.633,
+      "effectiveGeoWeight": 0.633
+    },
+    "ee": {
+      "iso": "EE",
+      "country": "Estonia",
+      "acw": {
+        "count": 600,
+        "pct": 0.537
+      },
+      "amw": {
+        "weight": 400,
+        "pct": 0.363
+      },
+      "aiw": {
+        "count": 397,
+        "pct": 0.363
+      },
+      "blendedWeight": 0.421,
+      "effectiveGeoWeight": 0.421
+    },
+    "lv": {
+      "iso": "LV",
+      "country": "Latvia",
+      "acw": {
+        "count": 600,
+        "pct": 0.537
+      },
+      "amw": {
+        "weight": 400,
+        "pct": 0.363
+      },
+      "aiw": {
+        "count": 399,
+        "pct": 0.365
+      },
+      "blendedWeight": 0.422,
+      "effectiveGeoWeight": 0.422
+    },
+    "is": {
+      "iso": "IS",
+      "country": "Iceland",
+      "acw": {
+        "count": 650,
+        "pct": 0.582
+      },
+      "amw": {
+        "weight": 350,
+        "pct": 0.318
+      },
+      "aiw": {
+        "count": 347,
+        "pct": 0.317
+      },
+      "blendedWeight": 0.406,
+      "effectiveGeoWeight": 0.406
+    },
+    "lu": {
+      "iso": "LU",
+      "country": "Luxembourg",
+      "acw": {
+        "count": 225,
+        "pct": 0.201
+      },
+      "amw": {
+        "weight": 75,
+        "pct": 0.068
+      },
+      "aiw": {
+        "count": 75,
+        "pct": 0.069
+      },
+      "blendedWeight": 0.113,
+      "effectiveGeoWeight": 0.113
+    },
+    "mt": {
+      "iso": "MT",
+      "country": "Malta",
+      "acw": {
+        "count": 230,
+        "pct": 0.206
+      },
+      "amw": {
+        "weight": 35,
+        "pct": 0.032
+      },
+      "aiw": {
+        "count": 35,
+        "pct": 0.032
+      },
+      "blendedWeight": 0.09,
+      "effectiveGeoWeight": 0.09
+    },
+    "ad": {
+      "iso": "AD",
+      "country": "Andorra",
+      "acw": {
+        "count": 125,
+        "pct": 0.112
+      },
+      "amw": {
+        "weight": 15,
+        "pct": 0.014
+      },
+      "aiw": {
+        "count": 15,
+        "pct": 0.014
+      },
+      "blendedWeight": 0.047,
+      "effectiveGeoWeight": 0.08
+    },
+    "mc": {
+      "iso": "MC",
+      "country": "Monaco",
+      "acw": {
+        "count": 40,
+        "pct": 0.036
+      },
+      "amw": {
+        "weight": 1,
+        "pct": 0.001
+      },
+      "aiw": {
+        "count": 1,
+        "pct": 0.001
+      },
+      "blendedWeight": 0.013,
+      "effectiveGeoWeight": 0.08
+    },
+    "sm": {
+      "iso": "SM",
+      "country": "San Marino",
+      "acw": {
+        "count": 125,
+        "pct": 0.112
+      },
+      "amw": {
+        "weight": 15,
+        "pct": 0.014
+      },
+      "aiw": {
+        "count": 15,
+        "pct": 0.014
+      },
+      "blendedWeight": 0.047,
+      "effectiveGeoWeight": 0.08
+    },
+    "fo": {
+      "iso": "FO",
+      "country": "Faroe Islands",
+      "acw": {
+        "count": 175,
+        "pct": 0.157
+      },
+      "amw": {
+        "weight": 20,
+        "pct": 0.018
+      },
+      "aiw": {
+        "count": 20,
+        "pct": 0.018
+      },
+      "blendedWeight": 0.064,
+      "effectiveGeoWeight": 0.08
+    },
+    "gi": {
+      "iso": "GI",
+      "country": "Gibraltar",
+      "acw": {
+        "count": 30,
+        "pct": 0.027
+      },
+      "amw": {
+        "weight": 5,
+        "pct": 0.005
+      },
+      "aiw": {
+        "count": 5,
+        "pct": 0.005
+      },
+      "blendedWeight": 0.012,
+      "effectiveGeoWeight": 0.08
+    },
+    "ge": {
+      "iso": "GE",
+      "country": "Georgia",
+      "acw": {
+        "count": 0,
+        "pct": 0
+      },
+      "amw": {
+        "weight": 550,
+        "pct": 0.499
+      },
+      "aiw": {
+        "count": 543,
+        "pct": 0.496
+      },
+      "blendedWeight": 0.332,
+      "effectiveGeoWeight": 0.332
+    },
+    "sg": {
+      "iso": "SG",
+      "country": "Singapore",
+      "acw": {
+        "count": 175,
+        "pct": 0.157
+      },
+      "amw": {
+        "weight": 80,
+        "pct": 0.073
+      },
+      "aiw": {
+        "count": 80,
+        "pct": 0.073
+      },
+      "blendedWeight": 0.101,
+      "effectiveGeoWeight": 0.101
+    },
+    "hk": {
+      "iso": "HK",
+      "country": "Hong Kong",
+      "acw": {
+        "count": 225,
+        "pct": 0.201
+      },
+      "amw": {
+        "weight": 110,
+        "pct": 0.1
+      },
+      "aiw": {
+        "count": 109,
+        "pct": 0.1
+      },
+      "blendedWeight": 0.134,
+      "effectiveGeoWeight": 0.134
+    },
+    "mo": {
+      "iso": "MO",
+      "country": "Macau",
+      "acw": {
+        "count": 60,
+        "pct": 0.054
+      },
+      "amw": {
+        "weight": 0,
+        "pct": 0
+      },
+      "aiw": {
+        "count": 0,
+        "pct": 0
+      },
+      "blendedWeight": 0.018,
+      "effectiveGeoWeight": 0.08
+    },
+    "in": {
+      "iso": "IN",
+      "country": "India",
+      "acw": {
+        "count": 1794,
+        "pct": 1.606
+      },
+      "amw": {
+        "weight": 3000,
+        "pct": 2.723
+      },
+      "aiw": {
+        "count": 2996,
+        "pct": 2.739
+      },
+      "blendedWeight": 2.356,
+      "effectiveGeoWeight": 2.356
+    },
+    "bd": {
+      "iso": "BD",
+      "country": "Bangladesh",
+      "acw": {
+        "count": 898,
+        "pct": 0.804
+      },
+      "amw": {
+        "weight": 1250,
+        "pct": 1.135
+      },
+      "aiw": {
+        "count": 1218,
+        "pct": 1.114
+      },
+      "blendedWeight": 1.018,
+      "effectiveGeoWeight": 1.018
+    },
+    "bt": {
+      "iso": "BT",
+      "country": "Bhutan",
+      "acw": {
+        "count": 400,
+        "pct": 0.358
+      },
+      "amw": {
+        "weight": 120,
+        "pct": 0.109
+      },
+      "aiw": {
+        "count": 60,
+        "pct": 0.055
+      },
+      "blendedWeight": 0.174,
+      "effectiveGeoWeight": 0.174
+    },
+    "np": {
+      "iso": "NP",
+      "country": "Nepal",
+      "acw": {
+        "count": 125,
+        "pct": 0.112
+      },
+      "amw": {
+        "weight": 700,
+        "pct": 0.635
+      },
+      "aiw": {
+        "count": 700,
+        "pct": 0.64
+      },
+      "blendedWeight": 0.462,
+      "effectiveGeoWeight": 0.462
+    },
+    "la": {
+      "iso": "LA",
+      "country": "Laos",
+      "acw": {
+        "count": 150,
+        "pct": 0.134
+      },
+      "amw": {
+        "weight": 65,
+        "pct": 0.059
+      },
+      "aiw": {
+        "count": 64,
+        "pct": 0.059
+      },
+      "blendedWeight": 0.084,
+      "effectiveGeoWeight": 0.084
+    },
+    "vn": {
+      "iso": "VN",
+      "country": "Vietnam",
+      "acw": {
+        "count": 0,
+        "pct": 0
+      },
+      "amw": {
+        "weight": 1700,
+        "pct": 1.543
+      },
+      "aiw": {
+        "count": 1688,
+        "pct": 1.543
+      },
+      "blendedWeight": 1.029,
+      "effectiveGeoWeight": 1.029
+    },
+    "mn": {
+      "iso": "MN",
+      "country": "Mongolia",
+      "acw": {
+        "count": 250,
+        "pct": 0.224
+      },
+      "amw": {
+        "weight": 400,
+        "pct": 0.363
+      },
+      "aiw": {
+        "count": 388,
+        "pct": 0.355
+      },
+      "blendedWeight": 0.314,
+      "effectiveGeoWeight": 0.314
+    },
+    "kg": {
+      "iso": "KG",
+      "country": "Kyrgyzstan",
+      "acw": {
+        "count": 600,
+        "pct": 0.537
+      },
+      "amw": {
+        "weight": 150,
+        "pct": 0.136
+      },
+      "aiw": {
+        "count": 150,
+        "pct": 0.137
+      },
+      "blendedWeight": 0.27,
+      "effectiveGeoWeight": 0.27
+    },
+    "il": {
+      "iso": "IL",
+      "country": "Israel",
+      "acw": {
+        "count": 550,
+        "pct": 0.492
+      },
+      "amw": {
+        "weight": 200,
+        "pct": 0.182
+      },
+      "aiw": {
+        "count": 198,
+        "pct": 0.181
+      },
+      "blendedWeight": 0.285,
+      "effectiveGeoWeight": 0.285
+    },
+    "jo": {
+      "iso": "JO",
+      "country": "Jordan",
+      "acw": {
+        "count": 450,
+        "pct": 0.403
+      },
+      "amw": {
+        "weight": 110,
+        "pct": 0.1
+      },
+      "aiw": {
+        "count": 109,
+        "pct": 0.1
+      },
+      "blendedWeight": 0.201,
+      "effectiveGeoWeight": 0.201
+    },
+    "qa": {
+      "iso": "QA",
+      "country": "Qatar",
+      "acw": {
+        "count": 350,
+        "pct": 0.313
+      },
+      "amw": {
+        "weight": 100,
+        "pct": 0.091
+      },
+      "aiw": {
+        "count": 100,
+        "pct": 0.091
+      },
+      "blendedWeight": 0.165,
+      "effectiveGeoWeight": 0.165
+    },
+    "om": {
+      "iso": "OM",
+      "country": "Oman",
+      "acw": {
+        "count": 1199,
+        "pct": 1.074
+      },
+      "amw": {
+        "weight": 400,
+        "pct": 0.363
+      },
+      "aiw": {
+        "count": 400,
+        "pct": 0.366
+      },
+      "blendedWeight": 0.601,
+      "effectiveGeoWeight": 0.601
+    },
+    "lb": {
+      "iso": "LB",
+      "country": "Lebanon",
+      "acw": {
+        "count": 66,
+        "pct": 0.059
+      },
+      "amw": {
+        "weight": 3,
+        "pct": 0.003
+      },
+      "aiw": {
+        "count": 0,
+        "pct": 0
+      },
+      "blendedWeight": 0.021,
+      "effectiveGeoWeight": 0.08
+    },
+    "gt": {
+      "iso": "GT",
+      "country": "Guatemala",
+      "acw": {
+        "count": 900,
+        "pct": 0.806
+      },
+      "amw": {
+        "weight": 450,
+        "pct": 0.409
+      },
+      "aiw": {
+        "count": 441,
+        "pct": 0.403
+      },
+      "blendedWeight": 0.539,
+      "effectiveGeoWeight": 0.539
+    },
+    "pa": {
+      "iso": "PA",
+      "country": "Panama",
+      "acw": {
+        "count": 548,
+        "pct": 0.491
+      },
+      "amw": {
+        "weight": 450,
+        "pct": 0.409
+      },
+      "aiw": {
+        "count": 424,
+        "pct": 0.388
+      },
+      "blendedWeight": 0.429,
+      "effectiveGeoWeight": 0.429
+    },
+    "cr": {
+      "iso": "CR",
+      "country": "Costa Rica",
+      "acw": {
+        "count": 600,
+        "pct": 0.537
+      },
+      "amw": {
+        "weight": 450,
+        "pct": 0.409
+      },
+      "aiw": {
+        "count": 449,
+        "pct": 0.411
+      },
+      "blendedWeight": 0.452,
+      "effectiveGeoWeight": 0.452
+    },
+    "py": {
+      "iso": "PY",
+      "country": "Paraguay",
+      "acw": {
+        "count": 2,
+        "pct": 0.002
+      },
+      "amw": {
+        "weight": 625,
+        "pct": 0.567
+      },
+      "aiw": {
+        "count": 609,
+        "pct": 0.557
+      },
+      "blendedWeight": 0.375,
+      "effectiveGeoWeight": 0.375
+    },
+    "gl": {
+      "iso": "GL",
+      "country": "Greenland",
+      "acw": {
+        "count": 150,
+        "pct": 0.134
+      },
+      "amw": {
+        "weight": 75,
+        "pct": 0.068
+      },
+      "aiw": {
+        "count": 75,
+        "pct": 0.069
+      },
+      "blendedWeight": 0.09,
+      "effectiveGeoWeight": 0.09
+    },
+    "cw": {
+      "iso": "CW",
+      "country": "Curaçao",
+      "acw": {
+        "count": 125,
+        "pct": 0.112
+      },
+      "amw": {
+        "weight": 20,
+        "pct": 0.018
+      },
+      "aiw": {
+        "count": 20,
+        "pct": 0.018
+      },
+      "blendedWeight": 0.049,
+      "effectiveGeoWeight": 0.08
+    },
+    "bw": {
+      "iso": "BW",
+      "country": "Botswana",
+      "acw": {
+        "count": 550,
+        "pct": 0.492
+      },
+      "amw": {
+        "weight": 400,
+        "pct": 0.363
+      },
+      "aiw": {
+        "count": 393,
+        "pct": 0.359
+      },
+      "blendedWeight": 0.405,
+      "effectiveGeoWeight": 0.405
+    },
+    "sz": {
+      "iso": "SZ",
+      "country": "Eswatini",
+      "acw": {
+        "count": 350,
+        "pct": 0.313
+      },
+      "amw": {
+        "weight": 150,
+        "pct": 0.136
+      },
+      "aiw": {
+        "count": 150,
+        "pct": 0.137
+      },
+      "blendedWeight": 0.195,
+      "effectiveGeoWeight": 0.195
+    },
+    "ls": {
+      "iso": "LS",
+      "country": "Lesotho",
+      "acw": {
+        "count": 250,
+        "pct": 0.224
+      },
+      "amw": {
+        "weight": 125,
+        "pct": 0.113
+      },
+      "aiw": {
+        "count": 125,
+        "pct": 0.114
+      },
+      "blendedWeight": 0.15,
+      "effectiveGeoWeight": 0.15
+    },
+    "na": {
+      "iso": "NA",
+      "country": "Namibia",
+      "acw": {
+        "count": 300,
+        "pct": 0.269
+      },
+      "amw": {
+        "weight": 450,
+        "pct": 0.409
+      },
+      "aiw": {
+        "count": 451,
+        "pct": 0.412
+      },
+      "blendedWeight": 0.363,
+      "effectiveGeoWeight": 0.363
+    },
+    "gh": {
+      "iso": "GH",
+      "country": "Ghana",
+      "acw": {
+        "count": 1214,
+        "pct": 1.087
+      },
+      "amw": {
+        "weight": 600,
+        "pct": 0.545
+      },
+      "aiw": {
+        "count": 599,
+        "pct": 0.548
+      },
+      "blendedWeight": 0.727,
+      "effectiveGeoWeight": 0.727
+    },
+    "ng": {
+      "iso": "NG",
+      "country": "Nigeria",
+      "acw": {
+        "count": 940,
+        "pct": 0.842
+      },
+      "amw": {
+        "weight": 1250,
+        "pct": 1.135
+      },
+      "aiw": {
+        "count": 1242,
+        "pct": 1.136
+      },
+      "blendedWeight": 1.038,
+      "effectiveGeoWeight": 1.038
+    },
+    "ke": {
+      "iso": "KE",
+      "country": "Kenya",
+      "acw": {
+        "count": 1649,
+        "pct": 1.476
+      },
+      "amw": {
+        "weight": 1350,
+        "pct": 1.226
+      },
+      "aiw": {
+        "count": 1332,
+        "pct": 1.218
+      },
+      "blendedWeight": 1.307,
+      "effectiveGeoWeight": 1.307
+    },
+    "ug": {
+      "iso": "UG",
+      "country": "Uganda",
+      "acw": {
+        "count": 200,
+        "pct": 0.179
+      },
+      "amw": {
+        "weight": 50,
+        "pct": 0.045
+      },
+      "aiw": {
+        "count": 29,
+        "pct": 0.027
+      },
+      "blendedWeight": 0.084,
+      "effectiveGeoWeight": 0.084
+    },
+    "rw": {
+      "iso": "RW",
+      "country": "Rwanda",
+      "acw": {
+        "count": 300,
+        "pct": 0.269
+      },
+      "amw": {
+        "weight": 350,
+        "pct": 0.318
+      },
+      "aiw": {
+        "count": 350,
+        "pct": 0.32
+      },
+      "blendedWeight": 0.302,
+      "effectiveGeoWeight": 0.302
+    },
+    "sn": {
+      "iso": "SN",
+      "country": "Senegal",
+      "acw": {
+        "count": 969,
+        "pct": 0.868
+      },
+      "amw": {
+        "weight": 720,
+        "pct": 0.654
+      },
+      "aiw": {
+        "count": 721,
+        "pct": 0.659
+      },
+      "blendedWeight": 0.727,
+      "effectiveGeoWeight": 0.727
+    },
+    "tn": {
+      "iso": "TN",
+      "country": "Tunisia",
+      "acw": {
+        "count": 500,
+        "pct": 0.448
+      },
+      "amw": {
+        "weight": 150,
+        "pct": 0.136
+      },
+      "aiw": {
+        "count": 151,
+        "pct": 0.138
+      },
+      "blendedWeight": 0.241,
+      "effectiveGeoWeight": 0.241
+    },
+    "mg": {
+      "iso": "MG",
+      "country": "Madagascar",
+      "acw": {
+        "count": 15,
+        "pct": 0.013
+      },
+      "amw": {
+        "weight": 10,
+        "pct": 0.009
+      },
+      "aiw": {
+        "count": 10,
+        "pct": 0.009
+      },
+      "blendedWeight": 0.01,
+      "effectiveGeoWeight": 0.08
+    },
+    "st": {
+      "iso": "ST",
+      "country": "São Tomé & Príncipe",
+      "acw": {
+        "count": 12,
+        "pct": 0.011
+      },
+      "amw": {
+        "weight": 0,
+        "pct": 0
+      },
+      "aiw": {
+        "count": 0,
+        "pct": 0
+      },
+      "blendedWeight": 0.004,
+      "effectiveGeoWeight": 0.08
+    }
+  }
+}

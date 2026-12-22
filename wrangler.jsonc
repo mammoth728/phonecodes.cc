@@ -1,0 +1,12 @@
+{
+  "name": "areacodesgg",
+  "pages_build_output_dir": ".",
+  "compatibility_date": "2026-12-06",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "areacodesgg-poll",
+      "database_id": "9866951e-c057-45a5-83bf-74fa1471fc9b"
+    }
+  ]
+}
