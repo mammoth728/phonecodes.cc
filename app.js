@@ -3,6 +3,8 @@ import {
   getSharedLeadingPrefix,
   getTypicalCodeLen,
 } from './lib/map-core.js';
+import { DEFAULT_RANK_BY_SLUG } from './lib/poll-stats.js';
+import { fetchPollStandings } from './src/poll.js';
 import { onRouteChange, parseRoute, setRoute } from './src/router.js';
 import { createSheetController } from './src/sheet.js';
 import { getDueDecks } from './src/srs.js';
@@ -102,6 +104,7 @@ const maplibregl = window.maplibregl;
 const state = {
   tab: 'explore', // 'explore' | 'learn' | 'millionaire' | 'geo-millionaire' | 'progress'
   countries: [],
+  liveCountryRank: new Map(DEFAULT_RANK_BY_SLUG),
   worldCountries: [],
   geoMillionaireData: null,
   episodes: [],
@@ -398,6 +401,7 @@ const progressModalsUi = createProgressModalsUI({
   els,
   deps: {
     setTab,
+    applyLivePollOrder,
     renderCampaignUI: (...args) => renderCampaignUI(...args),
     renderArcadeTable: (...args) => renderArcadeTable(...args),
     renderSidebar: (...args) => renderSidebar(...args),
@@ -587,6 +591,22 @@ const {
   renderSearchResults,
 } = atlasUi;
 
+function applyLivePollOrder(pollData) {
+  const list = pollData?.countries;
+  if (!Array.isArray(list) || !list.length) return;
+  const nextRank = new Map(DEFAULT_RANK_BY_SLUG);
+  list.forEach((c, idx) => {
+    if (c?.slug) nextRank.set(c.slug, idx + 1);
+  });
+  state.liveCountryRank = nextRank;
+  if (state.tab === 'explore' && !state.countryEntry) {
+    renderSidebar();
+    updateWorldCountryBadgeVisibility();
+  } else if (state.tab === 'learn' && state.learnPanelMode === 'campaign') {
+    renderCampaignUI();
+  }
+}
+
 function populateCountrySelect(selectEl, { includeAllOption = false } = {}) {
   if (!selectEl) return;
   const allOpt = includeAllOption ? '<option value="">All countries</option>' : '';
@@ -720,6 +740,7 @@ async function setTab(tab, { updateUrl = true } = {}) {
       .sort(
         (a, b) =>
           (a.episode === 6 ? 1.5 : a.episode) - (b.episode === 6 ? 1.5 : b.episode) ||
+          (state.liveCountryRank?.get(a.slug) ?? 999) - (state.liveCountryRank?.get(b.slug) ?? 999) ||
           (b.deckEvScore || 0) - (a.deckEvScore || 0) ||
           a.levelNum - b.levelNum
       )[0];
@@ -1227,7 +1248,17 @@ async function applyRoute(route, { initial = false } = {}) {
       }
     }
     if (!route.slug && !state.countryEntry && state.decks.length) {
-      const firstCore = state.decks.find((d) => d.evTierBadge === 'core') || state.decks[0];
+      const firstCore =
+        state.decks
+          .filter((d) => d.evTierBadge === 'core' && d.selector?.type !== 'world-calling-codes')
+          .sort(
+            (a, b) =>
+              (a.episode === 6 ? 1.5 : a.episode) - (b.episode === 6 ? 1.5 : b.episode) ||
+              (state.liveCountryRank?.get(a.slug) ?? 999) - (state.liveCountryRank?.get(b.slug) ?? 999) ||
+              a.levelNum - b.levelNum
+          )[0] ||
+        state.decks.find((d) => d.selector?.type !== 'world-calling-codes') ||
+        state.decks[0];
       await startDeck(firstCore.id, { updateUrl: false });
       return;
     }
@@ -1325,9 +1356,10 @@ async function init() {
   const initialRoute = parseRoute();
   await applyRoute(initialRoute, { initial: true });
 
-  // Warm decks metadata after first paint so Train due-badge hydrates without blocking startup
+  // Warm decks metadata & live community poll ordering after first paint without blocking startup
   setTimeout(() => {
     ensureDecksLoaded().catch(() => {});
+    fetchPollStandings().then(applyLivePollOrder).catch(() => {});
   }, 700);
 
   onRouteChange((nextRoute) => {

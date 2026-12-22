@@ -17,6 +17,7 @@ interface CountryEntry {
   noZoneView?: boolean;
   noNumericPattern?: boolean;
   evTier?: number;
+  defaultRank?: number;
   evKnapsack?: number;
   evValue?: number;
   learnScore?: number | null;

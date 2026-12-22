@@ -22,7 +22,8 @@
     "evValue": 48.98,
     "evKnapsack": 7369.9,
     "signNote": "Signs show a leading 0 and area code: 011 4123-4567 = Buenos Aires. Mobiles add 15 after the area code.",
-    "findability": 0.55
+    "findability": 0.55,
+    "defaultRank": 12
   },
   {
     "slug": "au",
@@ -46,7 +47,8 @@
     "learnScore": 59,
     "evValue": 159.06,
     "evKnapsack": 23814.4,
-    "findability": 0.7
+    "findability": 0.7,
+    "defaultRank": 25
   },
   {
     "slug": "br",
@@ -70,7 +72,8 @@
     "evValue": 260.27,
     "evKnapsack": 28647.4,
     "signNote": "Signs show (11) 3456-7890 or 0xx. The 2-digit area code is in brackets: 11 = Sao Paulo, 21 = Rio.",
-    "findability": 0.95
+    "findability": 0.95,
+    "defaultRank": 1
   },
   {
     "slug": "ca",
@@ -88,14 +91,15 @@
     "sourceUrl": "https://geo.emily.bz/map-quiz/canada/phone-codes",
     "flag": "🇨🇦",
     "callingCode": "+1",
-    "evTier": 1,
+    "evTier": 2,
     "svRating": "Very High",
     "ignoreNote": "800/888/877/866/855/844/833 (toll-free) — mobiles share each province's 3-digit area code, with no numeric East-West digit order",
     "starterRank": 12,
     "learnScore": null,
     "evValue": 155.35,
     "evKnapsack": 24279.5,
-    "findability": 0.95
+    "findability": 0.95,
+    "defaultRank": 6
   },
   {
     "slug": "cn",
@@ -120,7 +124,8 @@
     "evValue": 6.36,
     "evKnapsack": 965.3,
     "signNote": "Signs show a leading 0: 010-1234 5678 = Beijing, 021 = Shanghai, 020 = Guangzhou. Mobiles start with 1 and have 11 digits.",
-    "findability": 0.7
+    "findability": 0.7,
+    "defaultRank": 29
   },
   {
     "slug": "fr",
@@ -144,7 +149,8 @@
     "evValue": 75.4,
     "evKnapsack": 9340.1,
     "signNote": "Numbers always start with 0 and are written in pairs: 01 23 45 67 89. 01 = Paris region, 02 NW, 03 NE, 04 SE, 05 SW.",
-    "findability": 0.85
+    "findability": 0.85,
+    "defaultRank": 5
   },
   {
     "slug": "gr-3digit",
@@ -167,7 +173,8 @@
     "learnScore": 46,
     "evValue": 18.41,
     "evKnapsack": 3190.2,
-    "findability": 0.88
+    "findability": 0.88,
+    "defaultRank": 17
   },
   {
     "slug": "it-3digit",
@@ -192,7 +199,8 @@
     "evValue": 42.96,
     "evKnapsack": 5818.1,
     "signNote": "Italian landline area codes keep the leading 0 even from abroad: 06 = Rome, 02 = Milan, 081 = Naples.",
-    "findability": 0.92
+    "findability": 0.92,
+    "defaultRank": 10
   },
   {
     "slug": "jp",
@@ -216,7 +224,8 @@
     "evValue": 76.44,
     "evKnapsack": 8319.1,
     "signNote": "Signs show a leading 0 and hyphens: 03-1234-5678 = Tokyo, 06 = Osaka. Mobiles start 070/080/090.",
-    "findability": 0.85
+    "findability": 0.85,
+    "defaultRank": 2
   },
   {
     "slug": "kz",
@@ -240,7 +249,8 @@
     "evValue": 31.09,
     "evKnapsack": 3847,
     "signNote": "Shares +7 with Russia. Signs often show a leading 8: 8 (727) 123-45-67 = Almaty.",
-    "findability": 0.6
+    "findability": 0.6,
+    "defaultRank": 21
   },
   {
     "slug": "mx-3digit",
@@ -265,7 +275,8 @@
     "evValue": 50.82,
     "evKnapsack": 9106,
     "signNote": "Since 2019 numbers are 10 digits with no prefix: 55 1234 5678 = Mexico City, 81 = Monterrey, 33 = Guadalajara.",
-    "findability": 0.95
+    "findability": 0.95,
+    "defaultRank": 9
   },
   {
     "slug": "nz",
@@ -288,7 +299,8 @@
     "learnScore": 80,
     "evValue": 539.86,
     "evKnapsack": 14458.4,
-    "findability": 0.75
+    "findability": 0.75,
+    "defaultRank": 22
   },
   {
     "slug": "pt",
@@ -312,7 +324,8 @@
     "evValue": 47.45,
     "evKnapsack": 4006.1,
     "signNote": "No trunk prefix: 9 digits, landlines start with 2: 21 = Lisbon, 22 = Porto.",
-    "findability": 0.6
+    "findability": 0.6,
+    "defaultRank": 13
   },
   {
     "slug": "ru-3digit",
@@ -337,7 +350,8 @@
     "evValue": 88.88,
     "evKnapsack": 10825.7,
     "signNote": "Signs often show a leading 8 instead of +7: 8 (495) 123-45-67 = Moscow. The area code is in brackets.",
-    "findability": 0.65
+    "findability": 0.65,
+    "defaultRank": 4
   },
   {
     "slug": "za",
@@ -360,7 +374,8 @@
     "learnScore": 47,
     "evValue": 123.09,
     "evKnapsack": 15801.5,
-    "findability": 0.8
+    "findability": 0.8,
+    "defaultRank": 3
   },
   {
     "slug": "kr",
@@ -384,7 +399,8 @@
     "evValue": 24.19,
     "evKnapsack": 2885.2,
     "signNote": "Signs show a leading 0: 02-123-4567 = Seoul, 051 = Busan. Mobiles start with 010.",
-    "findability": 0.75
+    "findability": 0.75,
+    "defaultRank": 19
   },
   {
     "slug": "es-3digit",
@@ -408,7 +424,8 @@
     "evValue": 63.64,
     "evKnapsack": 9706.8,
     "signNote": "No trunk prefix: the area code is part of the 9 digits: 91 123 45 67 = Madrid, 93 = Barcelona. Landlines start with 8 or 9.",
-    "findability": 0.82
+    "findability": 0.82,
+    "defaultRank": 7
   },
   {
     "slug": "tw",
@@ -431,7 +448,8 @@
     "learnScore": 76,
     "evValue": 28.2,
     "evKnapsack": 3366.8,
-    "findability": 0.7
+    "findability": 0.7,
+    "defaultRank": 18
   },
   {
     "slug": "tr-3digit",
@@ -456,7 +474,8 @@
     "evValue": 22.37,
     "evKnapsack": 3310,
     "signNote": "Signs show a leading 0 and brackets: (0212) 123 45 67 = Istanbul Europe, (0216) = Istanbul Asia, (0312) = Ankara.",
-    "findability": 0.68
+    "findability": 0.68,
+    "defaultRank": 16
   },
   {
     "slug": "ua",
@@ -480,7 +499,8 @@
     "evValue": 36.13,
     "evKnapsack": 4172.7,
     "signNote": "Signs show a leading 0 (044 123 45 67 = Kyiv) or +380 44 123 45 67. A leading 8 means Russia/Kazakhstan, not Ukraine.",
-    "findability": 0.7
+    "findability": 0.7,
+    "defaultRank": 11
   },
   {
     "slug": "at",
@@ -503,7 +523,8 @@
     "learnScore": 78,
     "evValue": 134.42,
     "evKnapsack": 5106.7,
-    "findability": 0.75
+    "findability": 0.75,
+    "defaultRank": 36
   },
   {
     "slug": "be",
@@ -526,7 +547,8 @@
     "learnScore": 49,
     "evValue": 5.11,
     "evKnapsack": 618.5,
-    "findability": 0.6
+    "findability": 0.6,
+    "defaultRank": 31
   },
   {
     "slug": "bw",
@@ -550,7 +572,8 @@
     "findability": 0.25,
     "learnScore": 53,
     "evValue": 64.51,
-    "evKnapsack": 2036.1
+    "evKnapsack": 2036.1,
+    "defaultRank": 51
   },
   {
     "slug": "bg",
@@ -574,7 +597,8 @@
     "evValue": 7.31,
     "evKnapsack": 1024,
     "findability": 0.24,
-    "signNote": "Signs show 02 Sofia, 032 Plovdiv, 052 Varna, 056 Burgas — mobiles start 087/088/089."
+    "signNote": "Signs show 02 Sofia, 032 Plovdiv, 052 Varna, 056 Burgas — mobiles start 087/088/089.",
+    "defaultRank": 28
   },
   {
     "slug": "cl",
@@ -597,7 +621,8 @@
     "learnScore": 56,
     "evValue": 123.59,
     "evKnapsack": 15197,
-    "findability": 0.7
+    "findability": 0.7,
+    "defaultRank": 33
   },
   {
     "slug": "hr",
@@ -620,7 +645,8 @@
     "learnScore": 46,
     "evValue": 44.8,
     "evKnapsack": 1469.7,
-    "findability": 0.5
+    "findability": 0.5,
+    "defaultRank": 37
   },
   {
     "slug": "cy",
@@ -643,7 +669,8 @@
     "learnScore": 74,
     "evValue": 8.61,
     "evKnapsack": 337.2,
-    "findability": 0.65
+    "findability": 0.65,
+    "defaultRank": 41
   },
   {
     "slug": "cz",
@@ -666,7 +693,8 @@
     "learnScore": 63,
     "evValue": 11.4,
     "evKnapsack": 1448.7,
-    "findability": 0.4
+    "findability": 0.4,
+    "defaultRank": 35
   },
   {
     "slug": "fi",
@@ -689,7 +717,8 @@
     "learnScore": 42,
     "evValue": 45.32,
     "evKnapsack": 4840.8,
-    "findability": 0.6
+    "findability": 0.6,
+    "defaultRank": 38
   },
   {
     "slug": "de",
@@ -713,7 +742,8 @@
     "evValue": 33.4,
     "evKnapsack": 4342.8,
     "signNote": "Signs show a leading 0 then the area code: 030 1234567 = Berlin, 089 = Munich, 040 = Hamburg.",
-    "findability": 0.82
+    "findability": 0.82,
+    "defaultRank": 8
   },
   {
     "slug": "hu",
@@ -736,7 +766,8 @@
     "learnScore": 73,
     "evValue": 36.24,
     "evKnapsack": 2575.9,
-    "findability": 0.6
+    "findability": 0.6,
+    "defaultRank": 39
   },
   {
     "slug": "ie",
@@ -759,7 +790,8 @@
     "learnScore": 42,
     "evValue": 14.13,
     "evKnapsack": 1999.3,
-    "findability": 0.6
+    "findability": 0.6,
+    "defaultRank": 24
   },
   {
     "slug": "il",
@@ -783,7 +815,8 @@
     "findability": 0.72,
     "learnScore": 35,
     "evValue": 73.31,
-    "evKnapsack": 2547.7
+    "evKnapsack": 2547.7,
+    "defaultRank": 43
   },
   {
     "slug": "jo",
@@ -807,7 +840,8 @@
     "findability": 0.38,
     "learnScore": 64,
     "evValue": 58.07,
-    "evKnapsack": 1375.7
+    "evKnapsack": 1375.7,
+    "defaultRank": 55
   },
   {
     "slug": "lt",
@@ -832,7 +866,8 @@
     "learnScore": 51,
     "evValue": 4.33,
     "evKnapsack": 707.6,
-    "findability": 0.45
+    "findability": 0.45,
+    "defaultRank": 46
   },
   {
     "slug": "my",
@@ -855,7 +890,8 @@
     "learnScore": 65,
     "evValue": 51.41,
     "evKnapsack": 6240.4,
-    "findability": 0.6
+    "findability": 0.6,
+    "defaultRank": 48
   },
   {
     "slug": "nl",
@@ -878,7 +914,8 @@
     "learnScore": 52,
     "evValue": 5.17,
     "evKnapsack": 701.8,
-    "findability": 0.7
+    "findability": 0.7,
+    "defaultRank": 26
   },
   {
     "slug": "om",
@@ -902,7 +939,8 @@
     "findability": 0.28,
     "learnScore": 75,
     "evValue": 47.88,
-    "evKnapsack": 1488.1
+    "evKnapsack": 1488.1,
+    "defaultRank": 56
   },
   {
     "slug": "py",
@@ -926,7 +964,8 @@
     "findability": 0.25,
     "learnScore": 66,
     "evValue": 14.48,
-    "evKnapsack": 1824.8
+    "evKnapsack": 1824.8,
+    "defaultRank": 42
   },
   {
     "slug": "pl",
@@ -949,7 +988,8 @@
     "learnScore": 52,
     "evValue": 29.37,
     "evKnapsack": 3543.4,
-    "findability": 0.76
+    "findability": 0.76,
+    "defaultRank": 14
   },
   {
     "slug": "ro",
@@ -972,7 +1012,8 @@
     "learnScore": 73,
     "evValue": 26.63,
     "evKnapsack": 2861.2,
-    "findability": 0.6
+    "findability": 0.6,
+    "defaultRank": 27
   },
   {
     "slug": "rs",
@@ -995,7 +1036,8 @@
     "learnScore": 51,
     "evValue": 3.44,
     "evKnapsack": 485.9,
-    "findability": 0.5
+    "findability": 0.5,
+    "defaultRank": 32
   },
   {
     "slug": "sk",
@@ -1018,7 +1060,8 @@
     "learnScore": 70,
     "evValue": 7.17,
     "evKnapsack": 884.3,
-    "findability": 0.4
+    "findability": 0.4,
+    "defaultRank": 23
   },
   {
     "slug": "si",
@@ -1041,7 +1084,8 @@
     "learnScore": 56,
     "evValue": 11.2,
     "evKnapsack": 417,
-    "findability": 0.3
+    "findability": 0.3,
+    "defaultRank": 62
   },
   {
     "slug": "lk",
@@ -1064,7 +1108,8 @@
     "learnScore": 59,
     "evValue": 12.79,
     "evKnapsack": 1559.4,
-    "findability": 0.6
+    "findability": 0.6,
+    "defaultRank": 40
   },
   {
     "slug": "se",
@@ -1087,7 +1132,8 @@
     "learnScore": 62,
     "evValue": 165.73,
     "evKnapsack": 7946.9,
-    "findability": 0.6
+    "findability": 0.6,
+    "defaultRank": 34
   },
   {
     "slug": "ch",
@@ -1110,7 +1156,8 @@
     "learnScore": 75,
     "evValue": 10.23,
     "evKnapsack": 1203.8,
-    "findability": 0.7
+    "findability": 0.7,
+    "defaultRank": 47
   },
   {
     "slug": "th",
@@ -1133,7 +1180,8 @@
     "learnScore": 69,
     "evValue": 105.95,
     "evKnapsack": 11660.2,
-    "findability": 0.75
+    "findability": 0.75,
+    "defaultRank": 20
   },
   {
     "slug": "tn",
@@ -1157,7 +1205,8 @@
     "findability": 0.3,
     "learnScore": 71,
     "evValue": 30.91,
-    "evKnapsack": 1985
+    "evKnapsack": 1985,
+    "defaultRank": 49
   },
   {
     "slug": "ae",
@@ -1180,7 +1229,8 @@
     "learnScore": 83,
     "evValue": 35.2,
     "evKnapsack": 1108.8,
-    "findability": 0.65
+    "findability": 0.65,
+    "defaultRank": 57
   },
   {
     "slug": "gb",
@@ -1205,7 +1255,8 @@
     "evValue": 61.77,
     "evKnapsack": 9033.6,
     "signNote": "Signs show a leading 0: 020 7946 0000 = London, or +44 20 7946 0000 without the 0.",
-    "findability": 0.7
+    "findability": 0.7,
+    "defaultRank": 15
   },
   {
     "slug": "us",
@@ -1229,7 +1280,8 @@
     "learnScore": null,
     "evValue": 59.16,
     "evKnapsack": 7986.9,
-    "findability": 1
+    "findability": 1,
+    "defaultRank": 30
   },
   {
     "slug": "al",
@@ -1253,7 +1305,8 @@
     "learnScore": 54,
     "evValue": 0.59,
     "evKnapsack": 45.8,
-    "findability": 0.15
+    "findability": 0.15,
+    "defaultRank": 66
   },
   {
     "slug": "bd",
@@ -1277,7 +1330,8 @@
     "findability": 0.14,
     "learnScore": 39,
     "evValue": 21.03,
-    "evKnapsack": 630
+    "evKnapsack": 630,
+    "defaultRank": 74
   },
   {
     "slug": "bt",
@@ -1301,7 +1355,8 @@
     "findability": 0.22,
     "learnScore": 49,
     "evValue": 14.6,
-    "evKnapsack": 362.8
+    "evKnapsack": 362.8,
+    "defaultRank": 77
   },
   {
     "slug": "bo",
@@ -1324,7 +1379,8 @@
     "learnScore": 66,
     "evValue": 59.92,
     "evKnapsack": 578.6,
-    "findability": 0.16
+    "findability": 0.16,
+    "defaultRank": 79
   },
   {
     "slug": "ba",
@@ -1348,7 +1404,8 @@
     "learnScore": 62,
     "evValue": 2.88,
     "evKnapsack": 205.9,
-    "findability": 0.35
+    "findability": 0.35,
+    "defaultRank": 44
   },
   {
     "slug": "kh",
@@ -1371,7 +1428,8 @@
     "learnScore": 73,
     "evValue": 3.92,
     "evKnapsack": 248.9,
-    "findability": 0.15
+    "findability": 0.15,
+    "defaultRank": 80
   },
   {
     "slug": "co",
@@ -1394,7 +1452,8 @@
     "learnScore": 57,
     "evValue": 27.29,
     "evKnapsack": 1227.8,
-    "findability": 0.12
+    "findability": 0.12,
+    "defaultRank": 71
   },
   {
     "slug": "ec",
@@ -1417,7 +1476,8 @@
     "learnScore": 43,
     "evValue": 36.89,
     "evKnapsack": 946.9,
-    "findability": 0.18
+    "findability": 0.18,
+    "defaultRank": 72
   },
   {
     "slug": "ge",
@@ -1441,7 +1501,8 @@
     "findability": 0.24,
     "learnScore": 50,
     "evValue": 14.61,
-    "evKnapsack": 829.9
+    "evKnapsack": 829.9,
+    "defaultRank": 53
   },
   {
     "slug": "gh",
@@ -1465,7 +1526,8 @@
     "findability": 0.16,
     "learnScore": 72,
     "evValue": 20.07,
-    "evKnapsack": 879
+    "evKnapsack": 879,
+    "defaultRank": 60
   },
   {
     "slug": "in",
@@ -1489,7 +1551,8 @@
     "findability": 0.22,
     "learnScore": 57,
     "evValue": 24.49,
-    "evKnapsack": 1504.2
+    "evKnapsack": 1504.2,
+    "defaultRank": 52
   },
   {
     "slug": "id",
@@ -1513,7 +1576,8 @@
     "learnScore": 58,
     "evValue": 15.09,
     "evKnapsack": 1249,
-    "findability": 0.18
+    "findability": 0.18,
+    "defaultRank": 75
   },
   {
     "slug": "ke",
@@ -1537,7 +1601,8 @@
     "findability": 0.16,
     "learnScore": 63,
     "evValue": 10.57,
-    "evKnapsack": 742.2
+    "evKnapsack": 742.2,
+    "defaultRank": 59
   },
   {
     "slug": "xk",
@@ -1562,7 +1627,8 @@
     "learnScore": 76,
     "evValue": 1.2,
     "evKnapsack": 35.7,
-    "findability": 0.25
+    "findability": 0.25,
+    "defaultRank": 67
   },
   {
     "slug": "kg",
@@ -1586,7 +1652,8 @@
     "findability": 0.28,
     "learnScore": 36,
     "evValue": 21.16,
-    "evKnapsack": 1035.8
+    "evKnapsack": 1035.8,
+    "defaultRank": 68
   },
   {
     "slug": "la",
@@ -1610,7 +1677,8 @@
     "findability": 0.22,
     "learnScore": 76,
     "evValue": 13.38,
-    "evKnapsack": 848.4
+    "evKnapsack": 848.4,
+    "defaultRank": 78
   },
   {
     "slug": "lb",
@@ -1634,7 +1702,8 @@
     "findability": 0.26,
     "learnScore": 37,
     "evValue": 10.74,
-    "evKnapsack": 284.5
+    "evKnapsack": 284.5,
+    "defaultRank": 83
   },
   {
     "slug": "mg",
@@ -1658,7 +1727,8 @@
     "findability": 0.12,
     "learnScore": 34,
     "evValue": 8.91,
-    "evKnapsack": 406.7
+    "evKnapsack": 406.7,
+    "defaultRank": 82
   },
   {
     "slug": "mn",
@@ -1682,7 +1752,8 @@
     "findability": 0.24,
     "learnScore": 61,
     "evValue": 14.16,
-    "evKnapsack": 1174.3
+    "evKnapsack": 1174.3,
+    "defaultRank": 61
   },
   {
     "slug": "me",
@@ -1707,7 +1778,8 @@
     "learnScore": 61,
     "evValue": 2.32,
     "evKnapsack": 112.3,
-    "findability": 0.3
+    "findability": 0.3,
+    "defaultRank": 63
   },
   {
     "slug": "na",
@@ -1731,7 +1803,8 @@
     "findability": 0.25,
     "learnScore": 77,
     "evValue": 49.53,
-    "evKnapsack": 1457.1
+    "evKnapsack": 1457.1,
+    "defaultRank": 50
   },
   {
     "slug": "np",
@@ -1755,7 +1828,8 @@
     "findability": 0.2,
     "learnScore": 85,
     "evValue": 31.1,
-    "evKnapsack": 797.3
+    "evKnapsack": 797.3,
+    "defaultRank": 73
   },
   {
     "slug": "ng",
@@ -1779,7 +1853,8 @@
     "findability": 0.12,
     "learnScore": 56,
     "evValue": 12.19,
-    "evKnapsack": 820.5
+    "evKnapsack": 820.5,
+    "defaultRank": 65
   },
   {
     "slug": "mk",
@@ -1804,7 +1879,8 @@
     "learnScore": 66,
     "evValue": 1.25,
     "evKnapsack": 67.7,
-    "findability": 0.3
+    "findability": 0.3,
+    "defaultRank": 64
   },
   {
     "slug": "no",
@@ -1827,7 +1903,8 @@
     "learnScore": 78,
     "evValue": 18.37,
     "evKnapsack": 1175.9,
-    "findability": 0.2
+    "findability": 0.2,
+    "defaultRank": 45
   },
   {
     "slug": "pa",
@@ -1851,7 +1928,8 @@
     "findability": 0.25,
     "learnScore": 76,
     "evValue": 85.54,
-    "evKnapsack": 1072.7
+    "evKnapsack": 1072.7,
+    "defaultRank": 58
   },
   {
     "slug": "pe",
@@ -1874,7 +1952,8 @@
     "learnScore": 47,
     "evValue": 24.73,
     "evKnapsack": 1645.8,
-    "findability": 0.16
+    "findability": 0.16,
+    "defaultRank": 69
   },
   {
     "slug": "ph",
@@ -1897,7 +1976,8 @@
     "learnScore": 42,
     "evValue": 27.03,
     "evKnapsack": 1878.8,
-    "findability": 0.18
+    "findability": 0.18,
+    "defaultRank": 70
   },
   {
     "slug": "ug",
@@ -1921,7 +2001,8 @@
     "findability": 0.12,
     "learnScore": 65,
     "evValue": 6.67,
-    "evKnapsack": 389.2
+    "evKnapsack": 389.2,
+    "defaultRank": 81
   },
   {
     "slug": "uy",
@@ -1945,7 +2026,8 @@
     "learnScore": 74,
     "evValue": 6.81,
     "evKnapsack": 480.6,
-    "findability": 0.5
+    "findability": 0.5,
+    "defaultRank": 76
   },
   {
     "slug": "vn",
@@ -1969,6 +2051,7 @@
     "findability": 0.22,
     "learnScore": 61,
     "evValue": 18.37,
-    "evKnapsack": 1637.4
+    "evKnapsack": 1637.4,
+    "defaultRank": 54
   }
 ]

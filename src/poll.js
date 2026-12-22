@@ -145,13 +145,13 @@ export async function fetchPollStandings() {
 
 export function renderPollStandingsMarkup(data, countries = [], lastVote = null) {
   const bySlug = new Map(countries.map((c) => [c.slug, c]));
-  const rows = (data.countries || []).filter((c) => c.appearances > 0);
+  const rows = data.countries || [];
   const totalTies =
     Number.isFinite(data.totalTies)
       ? data.totalTies
       : Math.round(rows.reduce((sum, r) => sum + (Number(r.ties) || 0), 0) / 2);
   const tieSummary = totalTies > 0 ? ` (${totalTies} tie${totalTies === 1 ? '' : 's'})` : '';
-  const header = `<div class="poll-standings-head"><span>${data.totalVotes} community vote${data.totalVotes === 1 ? '' : 's'}${tieSummary} · ${data.uniqueVoters} voter${data.uniqueVoters === 1 ? '' : 's'}</span><span class="muted">W–L–T · Score</span></div>`;
+  const header = `<div class="poll-standings-head"><span>${data.totalVotes} live vote${data.totalVotes === 1 ? '' : 's'}${tieSummary} · ${data.uniqueVoters} voter${data.uniqueVoters === 1 ? '' : 's'} · 300-vote prior</span><span class="muted">W–L–T · Score</span></div>`;
   if (!rows.length) {
     return `${header}<p class="muted small-text" style="margin:6px 0 0;">No votes yet — cast the first one!</p>`;
   }
@@ -180,7 +180,12 @@ export function renderPollStandingsMarkup(data, countries = [], lastVote = null)
     const meta = bySlug.get(r.slug);
     const isVoted = votedSet.has(r.slug);
     const tieCount = Number(r.ties) || 0;
-    const recordStr = tieCount > 0 ? `${r.wins}W–${r.losses}L–${tieCount}T` : `${r.wins}W–${r.losses}L`;
+    const recordStr =
+      r.appearances > 0
+        ? tieCount > 0
+          ? `${r.wins}W–${r.losses}L–${tieCount}T`
+          : `${r.wins}W–${r.losses}L`
+        : 'prior';
 
     let badgeHtml = '';
     if (isVoted && lastVote) {

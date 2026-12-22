@@ -8,7 +8,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildGroups } from '../lib/map-core.js';
-import { canonicalizePair, computePollStandings, normalizeVotePayload, VALID_SLUGS } from '../lib/poll-stats.js';
+import {
+  canonicalizePair,
+  computePollStandings,
+  DEFAULT_COUNTRY_ORDER,
+  DEFAULT_COUNTRY_TIERS,
+  normalizeVotePayload,
+  PRIOR_VIRTUAL_VOTES,
+  VALID_SLUGS,
+} from '../lib/poll-stats.js';
 import { normalizeFeedbackPayload } from '../lib/feedback.js';
 import { normalizePlayPayload } from '../lib/play-stats.js';
 import { normalizeDeckPlayPayload } from '../lib/deck-stats.js';
@@ -915,13 +923,38 @@ async function testPollStats() {
   const newSlugVote = normalizeVotePayload({ voterId: 'v-123456789', slugA: 'in', slugB: 'bw', choice: 'a_easier', source: 'improve' });
   assert.equal(newSlugVote.ok, true, 'Newly added country slugs (in vs bw) must be accepted by /api/poll');
 
-  // Verify live standings markup surfaces ties and highlights last-voted countries even in the middle
+  // Verify curated 300-vote Bradley-Terry prior matches DEFAULT_COUNTRY_ORDER at 0 votes and bends under consensus
+  assert.equal(DEFAULT_COUNTRY_ORDER.length, 83, 'DEFAULT_COUNTRY_ORDER must cover 83 countries');
+  assert.equal(
+    DEFAULT_COUNTRY_TIERS.t1.length + DEFAULT_COUNTRY_TIERS.t2.length + DEFAULT_COUNTRY_TIERS.t3.length,
+    83,
+    'DEFAULT_COUNTRY_TIERS must partition all 83 countries'
+  );
+  assert.equal(PRIOR_VIRTUAL_VOTES, 300, 'Expected 300 virtual prior votes');
+  const priorOnly = computePollStandings([]);
+  assert.deepEqual(
+    priorOnly.map((s) => s.slug),
+    DEFAULT_COUNTRY_ORDER,
+    'Zero live votes must reproduce DEFAULT_COUNTRY_ORDER exactly'
+  );
+  const oneUpset = computePollStandings([{ slug_a: 'br', slug_b: 'nz', a_easier: 0, b_easier: 1, ties: 0 }]);
+  assert.ok(
+    oneUpset.findIndex((s) => s.slug === 'br') < oneUpset.findIndex((s) => s.slug === 'nz'),
+    'A single upset (nz > br) should not flip br below nz against the 300-vote prior'
+  );
+  const strongConsensus = computePollStandings([{ slug_a: 'br', slug_b: 'nz', a_easier: 0, b_easier: 15, ties: 0 }]);
+  assert.ok(
+    strongConsensus.findIndex((s) => s.slug === 'nz') < strongConsensus.findIndex((s) => s.slug === 'br'),
+    'Strong consensus (nz beats br 15-0) must override the 300-vote prior'
+  );
+
+  // Verify live standings markup surfaces ties, prior rows, and highlights last-voted countries even in the middle
   const syntheticStandings = Array.from({ length: 18 }, (_, i) => ({
     slug: i === 9 ? 'br' : i === 10 ? 'co' : `c${i}`,
-    wins: 18 - i,
-    losses: i,
+    wins: i === 17 ? 0 : 18 - i,
+    losses: i === 17 ? 0 : i,
     ties: i === 9 || i === 10 ? 2 : 0,
-    appearances: 20,
+    appearances: i === 17 ? 0 : 20,
     btScore: 90 - i * 3,
   }));
   const tieHtml = renderPollStandingsMarkup(
@@ -929,13 +962,15 @@ async function testPollStats() {
     countriesData,
     { slugA: 'br', slugB: 'co', choice: 'tie', deltas: new Map([['br', 1], ['co', -1]]) }
   );
-  assert.ok(tieHtml.includes('42 community votes (2 ties)'), 'Standings header should show tie count');
+  assert.ok(tieHtml.includes('42 live votes (2 ties)'), 'Standings header should show live votes and tie count');
+  assert.ok(tieHtml.includes('300-vote prior'), 'Standings header should mention 300-vote prior');
   assert.ok(tieHtml.includes('9W–9L–2T'), 'Standings row should show W-L-T when ties > 0');
+  assert.ok(tieHtml.includes('>prior · <strong>'), 'Zero-appearance prior rows should display prior');
   assert.ok(tieHtml.includes('is-just-voted'), 'Middle-ranked just-voted countries should be surfaced & highlighted');
   assert.ok(tieHtml.includes('≈ tie (+1)'), 'Tie badge should show ≈ tie with delta');
   assert.ok(tieHtml.includes('≈ tie (-1)'), 'Tie badge should show negative delta on tie');
 
-  console.log(`✓ poll stats (${countriesData.length}/${VALID_SLUGS.size} slugs synced + canonicalization + Bradley-Terry: br=${bySlug.get('br').btScore} > tr=${bySlug.get('tr-3digit').btScore} > co=${bySlug.get('co').btScore})`);
+  console.log(`✓ poll stats (${countriesData.length}/${VALID_SLUGS.size} slugs synced + 300-vote prior + Bradley-Terry: br=${bySlug.get('br').btScore} > tr=${bySlug.get('tr-3digit').btScore} > co=${bySlug.get('co').btScore})`);
 }
 
 async function testFeedbackValidation() {

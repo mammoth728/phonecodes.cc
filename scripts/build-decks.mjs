@@ -8,6 +8,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { buildGroups } from '../lib/map-core.js';
+import {
+  DEFAULT_COUNTRY_ORDER,
+  DEFAULT_COUNTRY_TIERS,
+  DEFAULT_RANK_BY_SLUG,
+} from '../lib/poll-stats.js';
 import { getCountryContinent } from '../src/regions.js';
 
 const EPISODES = [
@@ -44,30 +49,8 @@ const EPISODES = [
   },
 ];
 
-const EPISODE_1_PRIORITY = [
-  'br',
-  'jp',
-  'za',
-  'fr',
-  'ru-3digit',
-  'mx-3digit',
-  'it-3digit',
-  'tr-3digit',
-  'ar-3digit',
-  'es-3digit',
-  'de',
-  'pl',
-  'pt',
-  'tw',
-  'kr',
-  'ua',
-  'gr-3digit',
-  'kz',
-  'ca',
-  'gb',
-  'au',
-  'nz',
-];
+const EPISODE_1_CORE_SET = new Set([...DEFAULT_COUNTRY_TIERS.t1, 'ca', 'gb']);
+const EPISODE_1_PRIORITY = DEFAULT_COUNTRY_ORDER.filter((slug) => EPISODE_1_CORE_SET.has(slug));
 
 const EPISODE_1_STAPLES = new Set(EPISODE_1_PRIORITY);
 
@@ -195,7 +178,7 @@ async function main() {
 
     baseScoreBySlug.set(
       entry.slug,
-      tierMult * (0.55 * (entry.evKnapsack || 0) + 0.45 * mapW * find * 4200)
+      10000 - (DEFAULT_RANK_BY_SLUG.get(entry.slug) || 99) * 100
     );
 
     const mainF = quiz.features.filter((f) => !f.inset && Array.isArray(f.label));
@@ -1109,8 +1092,8 @@ async function main() {
     const epDecks = rawDecks
       .filter((d) => d.episode === ep.id)
       .sort((a, b) => {
-        const wa = a.slug === 'world' ? 0 : 1;
-        const wb = b.slug === 'world' ? 0 : 1;
+        const wa = a.slug === 'world' ? 1 : 0;
+        const wb = b.slug === 'world' ? 1 : 0;
         if (wa !== wb) return wa - wb;
         if (ep.id === 2) {
           const td = (a.metrics.evTier || 2) - (b.metrics.evTier || 2);

@@ -4,6 +4,7 @@ import {
   getFeatureColor,
   shadeHex,
 } from '../lib/map-core.js';
+import { DEFAULT_RANK_BY_SLUG } from '../lib/poll-stats.js';
 import { CONTINENT_FILTERS, getCountryContinent } from './regions.js';
 import { normalizeSearchText } from './deck-search.js';
 import { setRoute } from './router.js';
@@ -781,12 +782,15 @@ export function createAtlasUI({ state, els, maplibregl, deps }) {
   }
 
   // Hide lower-priority badges that would sit on top of a higher-priority one.
+  function getCountryRank(slug) {
+    return state.liveCountryRank?.get(slug) ?? DEFAULT_RANK_BY_SLUG.get(slug) ?? 999;
+  }
+
   function cullOverlappingWorldBadges() {
     if (!state.map) return;
-    const rank = new Map(state.countries.map((c) => [c.slug, c.evKnapsack ?? c.evValue ?? 0]));
     const markers = state.worldCountryMarkers
       .filter((m) => !m.getElement().classList.contains('hidden'))
-      .sort((a, b) => (rank.get(b._worldSlug) || 0) - (rank.get(a._worldSlug) || 0));
+      .sort((a, b) => getCountryRank(a._worldSlug) - getCountryRank(b._worldSlug));
     const zoom = state.map.getZoom();
     const w = zoom < 2.6 ? 62 : 74;
     const h = zoom < 2.6 ? 24 : 28;
@@ -1153,9 +1157,7 @@ export function createAtlasUI({ state, els, maplibregl, deps }) {
       baseList.sort((a, b) => a.country.localeCompare(b.country));
     } else {
       baseList.sort(
-        (a, b) =>
-          (b.evKnapsack ?? b.evValue ?? 0) - (a.evKnapsack ?? a.evValue ?? 0) ||
-          a.country.localeCompare(b.country)
+        (a, b) => getCountryRank(a.slug) - getCountryRank(b.slug) || a.country.localeCompare(b.country)
       );
     }
 

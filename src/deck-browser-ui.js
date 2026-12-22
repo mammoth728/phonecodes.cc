@@ -1,4 +1,5 @@
 import { buildGroups } from '../lib/map-core.js';
+import { DEFAULT_RANK_BY_SLUG } from '../lib/poll-stats.js';
 import { normalizeSearchText, searchDecks } from './deck-search.js';
 import { setRoute } from './router.js';
 import {
@@ -519,6 +520,9 @@ export function createDeckBrowserUI({ state, els, deps }) {
 
     let visibleDecks = [];
 
+    const getCountryRank = (slug) =>
+      slug === 'world' ? 1000 : state.liveCountryRank?.get(slug) ?? DEFAULT_RANK_BY_SLUG.get(slug) ?? 999;
+
     if (q) {
       visibleDecks = searchDecks(state.decks, state.campaignSearch);
       if (els.startSpeedrunBtn) {
@@ -691,7 +695,7 @@ export function createDeckBrowserUI({ state, els, deps }) {
         .sort(
           (a, b) =>
             (a.episode === 6 ? 1.5 : a.episode) - (b.episode === 6 ? 1.5 : b.episode) ||
-            (b.deckEvScore || 0) - (a.deckEvScore || 0) ||
+            getCountryRank(a.slug) - getCountryRank(b.slug) ||
             a.levelNum - b.levelNum
         );
       const coreCleared = coreDecks.filter((d) => (deckStats[d.id]?.clears || 0) > 0).length;
@@ -714,7 +718,11 @@ export function createDeckBrowserUI({ state, els, deps }) {
         els.startSpeedrunBtn.classList.remove('hidden');
         els.startSpeedrunBtn.textContent = '⚡ Speedrun this set';
       }
-      const epDecks = state.decks.filter((d) => d.episode === activeEp.id);
+      const rawEpDecks = state.decks.filter((d) => d.episode === activeEp.id);
+      const epDecks =
+        activeEp.id === 1 || activeEp.id === 2 || activeEp.id === 5
+          ? [...rawEpDecks].sort((a, b) => getCountryRank(a.slug) - getCountryRank(b.slug) || a.levelNum - b.levelNum)
+          : rawEpDecks;
       const clearedCount = epDecks.filter((d) => (deckStats[d.id]?.clears || 0) > 0).length;
       const earnedStars = epDecks.reduce((acc, d) => acc + (deckStats[d.id]?.stars || 0), 0);
 

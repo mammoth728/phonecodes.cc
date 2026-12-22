@@ -22,6 +22,7 @@ export function createProgressModalsUI({
 }) {
   const {
     setTab,
+    applyLivePollOrder,
     renderCampaignUI,
     renderArcadeTable,
     renderSidebar,
@@ -42,8 +43,9 @@ export function createProgressModalsUI({
     skippedKeys: pollUiState.skippedKeys,
     getSource: () => pollUiState.source || 'modal',
     shouldRefreshStandings: () => pollUiState.standingsOpen,
-    onVoted: () => {
+    onVoted: (res) => {
       pollUiState.votesThisSession += 1;
+      applyLivePollOrder(res);
     },
     elements: {
       cardA: els.pollCardA,
@@ -445,8 +447,9 @@ export function createProgressModalsUI({
       skippedKeys: pollUiState.skippedKeys,
       getSource: () => 'improve',
       shouldRefreshStandings: () => true,
-      onVoted: () => {
+      onVoted: (res) => {
         pollUiState.votesThisSession += 1;
+        applyLivePollOrder(res);
       },
       elements: {
         cardA: document.getElementById('improvePollCardA'),
@@ -536,7 +539,17 @@ export function createProgressModalsUI({
     });
 
     document.getElementById('progressStartBtn')?.addEventListener('click', () => {
-      const firstCore = state.decks.find((d) => d.evTierBadge === 'core') || state.decks[0];
+      const firstCore =
+        state.decks
+          .filter((d) => d.evTierBadge === 'core' && d.selector?.type !== 'world-calling-codes')
+          .sort(
+            (a, b) =>
+              (a.episode === 6 ? 1.5 : a.episode) - (b.episode === 6 ? 1.5 : b.episode) ||
+              (state.liveCountryRank?.get(a.slug) ?? 999) - (state.liveCountryRank?.get(b.slug) ?? 999) ||
+              a.levelNum - b.levelNum
+          )[0] ||
+        state.decks.find((d) => d.selector?.type !== 'world-calling-codes') ||
+        state.decks[0];
       startDeck(firstCore?.id || 'br:d1', { updateUrl: true });
     });
 
