@@ -22,7 +22,7 @@ Interactive GeoGuessr phone area-code atlas, trainer, and dual Millionaire quiz 
 2. **Decoupled Millionaire engines:** `src/geo-millionaire.js` MUST NOT import from `./millionaire.js` or `./millionaire-tables.js` — both engines share helpers exclusively via `src/millionaire-shared.js`.
 3. **Workers helpers live in `lib/`, never `functions/api/`:** Cloudflare Pages Functions compiles files inside `functions/` as HTTP routes, so shared API helpers live in `lib/api-utils.js`.
 4. **Lazy startup data:** `state.placeIndex` MUST initialize to `null` (not a truthy object) so `ensurePlaceIndexLoaded()` fetches `data/place-index.json` on demand.
-5. **Cache busting:** Whenever editing `app.js`, `styles.css`, or `src/millionaire.js`, bump the `?v=...` query string in `index.html` (and `src/millionaire-ui.js` for `./millionaire.js`).
+5. **Cache busting:** Cloudflare serves `.js` modules with a 4-hour browser cache (`max-age=14400`). Whenever editing `app.js`, `styles.css`, `src/*.js`, or `lib/*.js`, bump the `?v=...` version token across `index.html` (`app.js`, `<script type="importmap">`, and `styles.css` if changed) and the dynamic imports in `src/millionaire-ui.js`. `scripts/test-all.mjs` verifies that every `src/*.js` and `lib/*.js` file is mapped in the `index.html` import map with the same `?v=...` token as `app.js`.
 
 ## Verification & Deploy
 

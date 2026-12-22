@@ -1644,7 +1644,32 @@ function testUiModuleIntegrity() {
     );
   }
 
-  console.log(`✓ UI module integrity (${checkedImports} imports, ${checkedDeps} deps, ${seenEls.size} unique els, 0 unbound calls)`);
+  // Verify index.html importmap cache-busts every src/*.js and lib/*.js module with app.js's ?v=... token
+  const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const appVerMatch = indexHtml.match(/<script\s+type="module"\s+src="app\.js\?v=([^"]+)"/);
+  assert.ok(appVerMatch, 'index.html must load app.js?v=<ver> as a module');
+  const appVer = appVerMatch[1];
+  const importMapMatch = indexHtml.match(/<script\s+type="importmap">\s*([\s\S]*?)\s*<\/script>/);
+  assert.ok(importMapMatch, 'index.html must include a <script type="importmap"> block');
+  assert.ok(
+    importMapMatch.index < appVerMatch.index,
+    '<script type="importmap"> must appear before <script type="module" src="app.js?v=...">'
+  );
+  const importMap = JSON.parse(importMapMatch[1]);
+  const mappedImports = importMap?.imports || {};
+  const requiredModules = [
+    ...fs.readdirSync(path.join(root, 'lib')).filter((f) => f.endsWith('.js')).map((f) => `./lib/${f}`),
+    ...fs.readdirSync(path.join(root, 'src')).filter((f) => f.endsWith('.js')).map((f) => `./src/${f}`),
+  ];
+  for (const modPath of requiredModules) {
+    assert.equal(
+      mappedImports[modPath],
+      `${modPath}?v=${appVer}`,
+      `index.html importmap must map ${modPath} -> ${modPath}?v=${appVer} (got ${mappedImports[modPath]})`
+    );
+  }
+
+  console.log(`✓ UI module integrity (${checkedImports} imports, ${checkedDeps} deps, ${seenEls.size} unique els, ${requiredModules.length} importmap entries @ v=${appVer}, 0 unbound calls)`);
 }
 
 function testAppHelpers() {
